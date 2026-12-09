@@ -24,7 +24,8 @@ public class GpgConfig {
 		/** Value for openpgp */
 		OPENPGP("openpgp"), //$NON-NLS-1$
 		/** Value for x509 */
-		X509("x509"); //$NON-NLS-1$
+		X509("x509"), //$NON-NLS-1$
+		SSH("ssh");
 
 		private final String configValue;
 
@@ -49,6 +50,8 @@ public class GpgConfig {
 
 	private final String program;
 
+	private final String sshDefaultKeyCommand;
+
 	private final boolean signCommits;
 
 	private final boolean signAllTags;
@@ -71,6 +74,7 @@ public class GpgConfig {
 		keyFormat = format;
 		signingKey = keySpec;
 		program = gpgProgram;
+		sshDefaultKeyCommand = null;
 		signCommits = true;
 		signAllTags = false;
 		forceAnnotated = false;
@@ -91,11 +95,15 @@ public class GpgConfig {
 
 		String exe = config.getString(ConfigConstants.CONFIG_GPG_SECTION,
 				keyFormat.toConfigValue(), ConfigConstants.CONFIG_KEY_PROGRAM);
-		if (exe == null) {
+		if (exe == null && GpgFormat.OPENPGP.equals(keyFormat)) {
 			exe = config.getString(ConfigConstants.CONFIG_GPG_SECTION, null,
 					ConfigConstants.CONFIG_KEY_PROGRAM);
 		}
 		program = exe;
+		sshDefaultKeyCommand = config.getString(
+				ConfigConstants.CONFIG_GPG_SECTION,
+				ConfigConstants.CONFIG_SSH_SUBSECTION,
+				ConfigConstants.CONFIG_KEY_SSH_DEFAULT_KEY_COMMAND);
 		signCommits = config.getBoolean(ConfigConstants.CONFIG_COMMIT_SECTION,
 				ConfigConstants.CONFIG_KEY_GPGSIGN, false);
 		signAllTags = config.getBoolean(ConfigConstants.CONFIG_TAG_SECTION,
@@ -115,14 +123,18 @@ public class GpgConfig {
 
 	/**
 	 * Retrieves the value of the configured GPG program to use, as defined by
-	 * gpg.openpgp.program, gpg.x509.program (depending on the defined
-	 * {@link #getKeyFormat() format}), or gpg.program.
+	 * gpg.openpgp.program, gpg.x509.program, gpg.ssh.program (depending on the
+	 * defined {@link #getKeyFormat() format}), or gpg.program (openpgp only).
 	 *
 	 * @return the program string configured, or {@code null} if none
 	 * @since 5.11
 	 */
 	public String getProgram() {
 		return program;
+	}
+
+	public String getSshDefaultKeyCommand() {
+		return sshDefaultKeyCommand;
 	}
 
 	/**
