@@ -92,6 +92,8 @@ public final class ConfigConstants {
 	 */
 	public static final String CONFIG_GPG_SECTION = "gpg";
 
+	public static final String CONFIG_SSH_SUBSECTION = "ssh";
+
 	/**
 	 * The "protocol" section
 	 * @since 5.9
@@ -110,6 +112,8 @@ public final class ConfigConstants {
 	 * @since 5.11
 	 */
 	public static final String CONFIG_KEY_PROGRAM = "program";
+
+	public static final String CONFIG_KEY_SSH_DEFAULT_KEY_COMMAND = "defaultKeyCommand";
 
 	/**
 	 * The "signingKey" key
