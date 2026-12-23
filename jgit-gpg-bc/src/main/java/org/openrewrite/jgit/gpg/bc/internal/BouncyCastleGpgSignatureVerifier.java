@@ -291,20 +291,20 @@ public class BouncyCastleGpgSignatureVerifier implements GpgSignatureVerifier {
 		}
 		int trust = packet[0] & 0x0F;
 		switch (trust) {
-		case 0: // No determined/set
-		case 1: // Trust expired; i.e., calculation outdated or key expired
-		case 2: // Undefined: not enough information to set
-			return TrustLevel.UNKNOWN;
-		case 3:
-			return TrustLevel.NEVER;
-		case 4:
-			return TrustLevel.MARGINAL;
-		case 5:
-			return TrustLevel.FULL;
-		case 6:
-			return TrustLevel.ULTIMATE;
-		default:
-			return TrustLevel.UNKNOWN;
+			case 0: // No determined/set
+			case 1: // Trust expired; i.e., calculation outdated or key expired
+			case 2: // Undefined: not enough information to set
+				return TrustLevel.UNKNOWN;
+			case 3:
+				return TrustLevel.NEVER;
+			case 4:
+				return TrustLevel.MARGINAL;
+			case 5:
+				return TrustLevel.FULL;
+			case 6:
+				return TrustLevel.ULTIMATE;
+			default:
+				return TrustLevel.UNKNOWN;
 		}
 	}
 

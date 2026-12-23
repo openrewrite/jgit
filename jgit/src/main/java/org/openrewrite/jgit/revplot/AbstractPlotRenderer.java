@@ -126,7 +126,7 @@ public abstract class AbstractPlotRenderer<TLane extends PlotLane, TColor> {
 			int nonForkingChildren = commit.getChildCount()
 					- commit.forkingOffLanes.length;
 			if (nonForkingChildren > 0)
-						drawLine(myColor, myLaneX, 0, myLaneX, dotY, LINE_WIDTH);
+				drawLine(myColor, myLaneX, 0, myLaneX, dotY, LINE_WIDTH);
 		}
 
 		if (commit.has(RevFlag.UNINTERESTING))
@@ -137,7 +137,7 @@ public abstract class AbstractPlotRenderer<TLane extends PlotLane, TColor> {
 		int textx = Math.max(maxCenter + LANE_WIDTH / 2, dotX + dotSize) + 8;
 		int n = commit.refs.length;
 		for (int i = 0; i < n; ++i) {
-			textx += drawLabel(textx + dotSize, h/2, commit.refs[i]);
+			textx += drawLabel(textx + dotSize, h / 2, commit.refs[i]);
 		}
 
 		final String msg = commit.getShortMessage();

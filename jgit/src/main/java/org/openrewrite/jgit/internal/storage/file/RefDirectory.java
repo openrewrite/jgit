@@ -186,7 +186,7 @@ public class RefDirectory extends RefDatabase {
 		logsRefsDir = fs.resolve(gitDir, LOGS + '/' + R_REFS);
 		packedRefsFile = fs.resolve(gitDir, PACKED_REFS);
 
-		looseRefs.set(RefList.<LooseRef> emptyList());
+		looseRefs.set(RefList.<LooseRef>emptyList());
 		packedRefs.set(NO_PACKED_REFS);
 	}
 
@@ -230,7 +230,7 @@ public class RefDirectory extends RefDatabase {
 	}
 
 	private void clearReferences() {
-		looseRefs.set(RefList.<LooseRef> emptyList());
+		looseRefs.set(RefList.<LooseRef>emptyList());
 		packedRefs.set(NO_PACKED_REFS);
 	}
 
@@ -345,7 +345,7 @@ public class RefDirectory extends RefDatabase {
 		fireRefsChanged();
 
 		RefList.Builder<Ref> symbolic = scan.symbolic;
-		for (int idx = 0; idx < symbolic.size();) {
+		for (int idx = 0; idx < symbolic.size(); ) {
 			final Ref symbolicRef = symbolic.get(idx);
 			final Ref resolvedRef = resolve(symbolicRef, 0, prefix, loose, packed);
 			if (resolvedRef != null && resolvedRef.getObjectId() != null) {
@@ -898,9 +898,9 @@ public class RefDirectory extends RefDatabase {
 			final FileSnapshot snapshot = FileSnapshot.save(packedRefsFile);
 			final MessageDigest digest = Constants.newMessageDigest();
 			try (BufferedReader br = new BufferedReader(new InputStreamReader(
-					new DigestInputStream(new FileInputStream(packedRefsFile),
-							digest),
-					UTF_8))) {
+						 new DigestInputStream(new FileInputStream(packedRefsFile),
+								 digest),
+						 UTF_8))) {
 				try {
 					return new PackedRefList(parsePackedRefs(br), snapshot,
 							ObjectId.fromRaw(digest.digest()));
@@ -1153,11 +1153,11 @@ public class RefDirectory extends RefDatabase {
 	private static boolean isSymRef(byte[] buf, int n) {
 		if (n < 6)
 			return false;
-		return /**/buf[0] == 'r' //
-				&& buf[1] == 'e' //
-				&& buf[2] == 'f' //
-				&& buf[3] == ':' //
-				&& buf[4] == ' ';
+		return /**/ buf[0] == 'r' //
+						&& buf[1] == 'e' //
+						&& buf[2] == 'f' //
+						&& buf[3] == ':' //
+						&& buf[4] == ' ';
 	}
 
 	/**

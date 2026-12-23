@@ -202,7 +202,7 @@ abstract class BasePackConnection extends BaseConnection {
 	private boolean readAdvertisedRefsImpl() throws IOException {
 		final Map<String, Ref> avail = new LinkedHashMap<>();
 		final Map<String, String> symRefs = new LinkedHashMap<>();
-		for (boolean first = true;; first = false) {
+		for (boolean first = true; ; first = false) {
 			String line;
 
 			if (first) {
@@ -324,7 +324,7 @@ abstract class BasePackConnection extends BaseConnection {
 		pckOut.end();
 		final Map<String, Ref> avail = new LinkedHashMap<>();
 		final Map<String, String> symRefs = new LinkedHashMap<>();
-		for (;;) {
+		for (; ; ) {
 			String line = readLine();
 			if (line == null) {
 				break;
@@ -381,7 +381,7 @@ abstract class BasePackConnection extends BaseConnection {
 		// pair, the key may be a command name, and the value a space-separated
 		// list of capabilities for that command. We still store it in the same
 		// map as for protocol v0/v1. Protocol v2 code has to account for this.
-		for (;;) {
+		for (; ; ) {
 			String line = readLine();
 			if (line == null) {
 				break;

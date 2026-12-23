@@ -57,5 +57,5 @@ public abstract class ObjectFilter {
 	 */
 	public abstract boolean include(ObjectWalk walker, AnyObjectId objid)
 			throws MissingObjectException, IncorrectObjectTypeException,
-			       IOException;
+			IOException;
 }

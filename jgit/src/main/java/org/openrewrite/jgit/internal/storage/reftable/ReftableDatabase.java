@@ -252,7 +252,7 @@ public abstract class ReftableDatabase {
 		try {
 			Reftable table = reader();
 			try (RefCursor rc = RefDatabase.ALL.equals(prefix) ? table.allRefs()
-					: table.seekRefsWithPrefix(prefix)) {
+						 : table.seekRefsWithPrefix(prefix)) {
 				while (rc.next()) {
 					Ref ref = table.resolve(rc.getRef());
 					if (ref != null && ref.getObjectId() != null) {

@@ -166,33 +166,33 @@ public abstract class TransportProtocol {
 
 		for (URIishField field : getRequiredFields()) {
 			switch (field) {
-			case USER:
-				if (uri.getUser() == null || uri.getUser().length() == 0)
-					return false;
-				break;
+				case USER:
+					if (uri.getUser() == null || uri.getUser().length() == 0)
+						return false;
+					break;
 
-			case PASS:
-				if (uri.getPass() == null || uri.getPass().length() == 0)
-					return false;
-				break;
+				case PASS:
+					if (uri.getPass() == null || uri.getPass().length() == 0)
+						return false;
+					break;
 
-			case HOST:
-				if (uri.getHost() == null || uri.getHost().length() == 0)
-					return false;
-				break;
+				case HOST:
+					if (uri.getHost() == null || uri.getHost().length() == 0)
+						return false;
+					break;
 
-			case PORT:
-				if (uri.getPort() <= 0)
-					return false;
-				break;
+				case PORT:
+					if (uri.getPort() <= 0)
+						return false;
+					break;
 
-			case PATH:
-				if (uri.getPath() == null || uri.getPath().length() == 0)
-					return false;
-				break;
+				case PATH:
+					if (uri.getPath() == null || uri.getPath().length() == 0)
+						return false;
+					break;
 
-			default:
-				return false;
+				default:
+					return false;
 			}
 		}
 

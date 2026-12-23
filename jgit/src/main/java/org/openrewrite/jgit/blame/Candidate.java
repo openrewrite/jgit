@@ -156,7 +156,7 @@ class Candidate {
 		Region aTail = null;
 		Region bTail = null;
 
-		for (int eIdx = 0; eIdx < editList.size();) {
+		for (int eIdx = 0; eIdx < editList.size(); ) {
 			// If there are no more regions left, neither side has any
 			// more responsibility for the result. Remaining edits can
 			// be safely ignored.
@@ -298,10 +298,10 @@ class Candidate {
 			t = add(t, this, a);
 			t.next = n;
 		} else /* b != null */{
-			Region n = b.next;
-			t = add(t, this, b);
-			t.next = n;
-		}
+				Region n = b.next;
+				t = add(t, this, b);
+				t.next = n;
+			}
 	}
 
 	/** {@inheritDoc} */

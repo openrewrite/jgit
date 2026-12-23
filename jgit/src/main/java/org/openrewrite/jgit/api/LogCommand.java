@@ -254,7 +254,7 @@ public class LogCommand extends GitCommand<Iterable<RevCommit>> {
 	 */
 	public LogCommand all() throws IOException {
 		for (Ref ref : getRepository().getRefDatabase().getRefs()) {
-			if(!ref.isPeeled())
+			if (!ref.isPeeled())
 				ref = getRepository().getRefDatabase().peel(ref);
 
 			ObjectId objectId = ref.getPeeledObjectId();
@@ -350,7 +350,7 @@ public class LogCommand extends GitCommand<Iterable<RevCommit>> {
 		} catch (IOException e) {
 			throw new JGitInternalException(MessageFormat.format(
 					JGitText.get().exceptionOccurredDuringAddingOfOptionToALogCommand
-					, start), e);
+			, start), e);
 		}
 	}
 

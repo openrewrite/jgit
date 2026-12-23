@@ -115,37 +115,37 @@ public class CombinedHunkHeader extends HunkHeader {
 			}
 
 			switch (buf[c]) {
-			case ' ':
-			case '-':
-			case '+':
-				break;
+				case ' ':
+				case '-':
+				case '+':
+					break;
 
-			default:
-				// Line can't possibly be part of this hunk; the first
-				// ancestor information isn't recognizable.
-				//
-				break SCAN;
+				default:
+					// Line can't possibly be part of this hunk; the first
+					// ancestor information isn't recognizable.
+					//
+					break SCAN;
 			}
 
 			int localcontext = 0;
 			for (int ancestor = 0; ancestor < old.length; ancestor++) {
 				switch (buf[c + ancestor]) {
-				case ' ':
-					localcontext++;
-					old[ancestor].nContext++;
-					continue;
+					case ' ':
+						localcontext++;
+						old[ancestor].nContext++;
+						continue;
 
-				case '-':
-					old[ancestor].nDeleted++;
-					continue;
+					case '-':
+						old[ancestor].nDeleted++;
+						continue;
 
-				case '+':
-					old[ancestor].nAdded++;
-					nAdded++;
-					continue;
+					case '+':
+						old[ancestor].nAdded++;
+						nAdded++;
+						continue;
 
-				default:
-					break SCAN;
+					default:
+						break SCAN;
 				}
 			}
 			if (localcontext == old.length)
@@ -198,35 +198,35 @@ public class CombinedHunkHeader extends HunkHeader {
 			}
 
 			switch (buf[ptr]) {
-			case ' ':
-			case '-':
-			case '+':
-				break;
+				case ' ':
+				case '-':
+				case '+':
+					break;
 
-			default:
-				// Line can't possibly be part of this hunk; the first
-				// ancestor information isn't recognizable.
-				//
-				break SCAN;
+				default:
+					// Line can't possibly be part of this hunk; the first
+					// ancestor information isn't recognizable.
+					//
+					break SCAN;
 			}
 
 			int delcnt = 0;
 			for (int ancestor = 0; ancestor < old.length; ancestor++) {
 				switch (buf[ptr + ancestor]) {
-				case '-':
-					delcnt++;
-					out[ancestor].write(buf, ptr, eol - ptr);
-					continue;
+					case '-':
+						delcnt++;
+						out[ancestor].write(buf, ptr, eol - ptr);
+						continue;
 
-				case ' ':
-					out[ancestor].write(buf, ptr, eol - ptr);
-					continue;
+					case ' ':
+						out[ancestor].write(buf, ptr, eol - ptr);
+						continue;
 
-				case '+':
-					continue;
+					case '+':
+						continue;
 
-				default:
-					break SCAN;
+					default:
+						break SCAN;
 				}
 			}
 			if (delcnt < old.length) {
@@ -257,36 +257,36 @@ public class CombinedHunkHeader extends HunkHeader {
 			}
 
 			switch (buf[ptr]) {
-			case ' ':
-			case '-':
-			case '+':
-				break;
+				case ' ':
+				case '-':
+				case '+':
+					break;
 
-			default:
-				// Line can't possibly be part of this hunk; the first
-				// ancestor information isn't recognizable.
-				//
-				break SCAN;
+				default:
+					// Line can't possibly be part of this hunk; the first
+					// ancestor information isn't recognizable.
+					//
+					break SCAN;
 			}
 
 			boolean copied = false;
 			for (int ancestor = 0; ancestor < old.length; ancestor++) {
 				switch (buf[ptr + ancestor]) {
-				case ' ':
-				case '-':
-					if (copied)
-						skipLine(text, offsets, ancestor);
-					else {
-						copyLine(sb, text, offsets, ancestor);
-						copied = true;
-					}
-					continue;
+					case ' ':
+					case '-':
+						if (copied)
+							skipLine(text, offsets, ancestor);
+						else {
+							copyLine(sb, text, offsets, ancestor);
+							copied = true;
+						}
+						continue;
 
-				case '+':
-					continue;
+					case '+':
+						continue;
 
-				default:
-					break SCAN;
+					default:
+						break SCAN;
 				}
 			}
 			if (!copied) {

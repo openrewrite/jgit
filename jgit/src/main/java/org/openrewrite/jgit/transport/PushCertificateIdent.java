@@ -232,7 +232,7 @@ public class PushCertificateIdent {
 	@Override
 	public boolean equals(Object o) {
 		return (o instanceof PushCertificateIdent)
-			&& raw.equals(((PushCertificateIdent) o).raw);
+				&& raw.equals(((PushCertificateIdent) o).raw);
 	}
 
 	/** {@inheritDoc} */
@@ -249,8 +249,8 @@ public class PushCertificateIdent {
 		fmt = new SimpleDateFormat("EEE MMM d HH:mm:ss yyyy Z", Locale.US);
 		fmt.setTimeZone(getTimeZone());
 		return getClass().getSimpleName()
-			+ "[raw=\"" + raw + "\","
-			+ " userId=\"" + userId + "\","
-			+ " " + fmt.format(Long.valueOf(when)) + "]";
+				+ "[raw=\"" + raw + "\","
+				+ " userId=\"" + userId + "\","
+				+ " " + fmt.format(Long.valueOf(when)) + "]";
 	}
 }

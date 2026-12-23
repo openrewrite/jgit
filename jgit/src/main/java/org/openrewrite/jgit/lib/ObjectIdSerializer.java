@@ -98,12 +98,12 @@ public class ObjectIdSerializer {
 	public static ObjectId read(InputStream in) throws IOException {
 		byte marker = (byte) in.read();
 		switch (marker) {
-		case NULL_MARKER:
-			return null;
-		case NON_NULL_MARKER:
-			return readWithoutMarker(in);
-		default:
-			throw new IOException("Invalid flag before ObjectId: " + marker); //$NON-NLS-1$
+			case NULL_MARKER:
+				return null;
+			case NON_NULL_MARKER:
+				return readWithoutMarker(in);
+			default:
+				throw new IOException("Invalid flag before ObjectId: " + marker); //$NON-NLS-1$
 		}
 	}
 

@@ -395,7 +395,7 @@ public final class DfsBlockCache {
 
 			Ref<DfsBlock> ref = new Ref<>(key, position, v.size(), v);
 			ref.hot = true;
-			for (;;) {
+			for (; ; ) {
 				HashEntry n = new HashEntry(clean(e2), ref);
 				if (table.compareAndSet(slot, e2, n)) {
 					break;
@@ -528,7 +528,7 @@ public final class DfsBlockCache {
 			ref.hot = true;
 			// Reserve after loading to get the size of the object
 			reserveSpace(ref.size, key);
-			for (;;) {
+			for (; ; ) {
 				HashEntry n = new HashEntry(clean(e2), ref);
 				if (table.compareAndSet(slot, e2, n)) {
 					break;
@@ -569,7 +569,7 @@ public final class DfsBlockCache {
 
 			ref = new Ref<>(key, pos, size, v);
 			ref.hot = true;
-			for (;;) {
+			for (; ; ) {
 				HashEntry n = new HashEntry(clean(e2), ref);
 				if (table.compareAndSet(slot, e2, n)) {
 					break;

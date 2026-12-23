@@ -86,7 +86,7 @@ public class SubmoduleValidator {
 			// Since Path class is platform dependent, we manually check '/' and
 			// '\\' patterns here.
 			throw new SubmoduleValidationException(MessageFormat
-					.format(JGitText.get().invalidNameContainsDotDot, name),
+							.format(JGitText.get().invalidNameContainsDotDot, name),
 					GITMODULES_NAME);
 		}
 

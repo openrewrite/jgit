@@ -198,6 +198,7 @@ public class Pack implements Iterable<PackIndex.MutableEntry> {
 		}
 		return idx;
 	}
+
 	/**
 	 * Get the File object which locates this pack on disk.
 	 *
@@ -307,7 +308,7 @@ public class Pack implements Iterable<PackIndex.MutableEntry> {
 		try {
 			return idx().iterator();
 		} catch (IOException e) {
-			return Collections.<PackIndex.MutableEntry> emptyList().iterator();
+			return Collections.<PackIndex.MutableEntry>emptyList().iterator();
 		}
 	}
 
@@ -783,7 +784,7 @@ public class Pack implements Iterable<PackIndex.MutableEntry> {
 			int type = Constants.OBJ_BAD;
 			boolean cached = false;
 
-			SEARCH: for (;;) {
+			SEARCH: for (; ; ) {
 				readFully(pos, ib, 0, 20, curs);
 				int c = ib[0] & 0xff;
 				final int typeCode = (c >> 4) & 7;
@@ -797,73 +798,73 @@ public class Pack implements Iterable<PackIndex.MutableEntry> {
 				}
 
 				switch (typeCode) {
-				case Constants.OBJ_COMMIT:
-				case Constants.OBJ_TREE:
-				case Constants.OBJ_BLOB:
-				case Constants.OBJ_TAG: {
-					if (delta != null || sz < curs.getStreamFileThreshold()) {
-						data = decompress(pos + p, (int) sz, curs);
+					case Constants.OBJ_COMMIT:
+					case Constants.OBJ_TREE:
+					case Constants.OBJ_BLOB:
+					case Constants.OBJ_TAG: {
+						if (delta != null || sz < curs.getStreamFileThreshold()) {
+							data = decompress(pos + p, (int) sz, curs);
+						}
+
+						if (delta != null) {
+							type = typeCode;
+							break SEARCH;
+						}
+
+						if (data != null) {
+							return new ObjectLoader.SmallObject(typeCode, data);
+						}
+						return new LargePackedWholeObject(typeCode, sz, pos, p,
+								this, curs.db);
 					}
 
-					if (delta != null) {
-						type = typeCode;
-						break SEARCH;
-					}
-
-					if (data != null) {
-						return new ObjectLoader.SmallObject(typeCode, data);
-					}
-					return new LargePackedWholeObject(typeCode, sz, pos, p,
-							this, curs.db);
-				}
-
-				case Constants.OBJ_OFS_DELTA: {
-					c = ib[p++] & 0xff;
-					long base = c & 127;
-					while ((c & 128) != 0) {
-						base += 1;
+					case Constants.OBJ_OFS_DELTA: {
 						c = ib[p++] & 0xff;
-						base <<= 7;
-						base += (c & 127);
+						long base = c & 127;
+						while ((c & 128) != 0) {
+							base += 1;
+							c = ib[p++] & 0xff;
+							base <<= 7;
+							base += (c & 127);
+						}
+						base = pos - base;
+						delta = new Delta(delta, pos, (int) sz, p, base);
+						if (sz != delta.deltaSize)
+							break SEARCH;
+
+						DeltaBaseCache.Entry e = curs.getDeltaBaseCache().get(this, base);
+						if (e != null) {
+							type = e.type;
+							data = e.data;
+							cached = true;
+							break SEARCH;
+						}
+						pos = base;
+						continue SEARCH;
 					}
-					base = pos - base;
-					delta = new Delta(delta, pos, (int) sz, p, base);
-					if (sz != delta.deltaSize)
-						break SEARCH;
 
-					DeltaBaseCache.Entry e = curs.getDeltaBaseCache().get(this, base);
-					if (e != null) {
-						type = e.type;
-						data = e.data;
-						cached = true;
-						break SEARCH;
+					case Constants.OBJ_REF_DELTA: {
+						readFully(pos + p, ib, 0, 20, curs);
+						long base = findDeltaBase(ObjectId.fromRaw(ib));
+						delta = new Delta(delta, pos, (int) sz, p + 20, base);
+						if (sz != delta.deltaSize)
+							break SEARCH;
+
+						DeltaBaseCache.Entry e = curs.getDeltaBaseCache().get(this, base);
+						if (e != null) {
+							type = e.type;
+							data = e.data;
+							cached = true;
+							break SEARCH;
+						}
+						pos = base;
+						continue SEARCH;
 					}
-					pos = base;
-					continue SEARCH;
-				}
 
-				case Constants.OBJ_REF_DELTA: {
-					readFully(pos + p, ib, 0, 20, curs);
-					long base = findDeltaBase(ObjectId.fromRaw(ib));
-					delta = new Delta(delta, pos, (int) sz, p + 20, base);
-					if (sz != delta.deltaSize)
-						break SEARCH;
-
-					DeltaBaseCache.Entry e = curs.getDeltaBaseCache().get(this, base);
-					if (e != null) {
-						type = e.type;
-						data = e.data;
-						cached = true;
-						break SEARCH;
-					}
-					pos = base;
-					continue SEARCH;
-				}
-
-				default:
-					throw new IOException(MessageFormat.format(
-							JGitText.get().unknownObjectType,
-							Integer.valueOf(typeCode)));
+					default:
+						throw new IOException(MessageFormat.format(
+								JGitText.get().unknownObjectType,
+								Integer.valueOf(typeCode)));
 				}
 			}
 
@@ -966,47 +967,47 @@ public class Pack implements Iterable<PackIndex.MutableEntry> {
 
 	int getObjectType(WindowCursor curs, long pos) throws IOException {
 		final byte[] ib = curs.tempId;
-		for (;;) {
+		for (; ; ) {
 			readFully(pos, ib, 0, 20, curs);
 			int c = ib[0] & 0xff;
 			final int type = (c >> 4) & 7;
 
 			switch (type) {
-			case Constants.OBJ_COMMIT:
-			case Constants.OBJ_TREE:
-			case Constants.OBJ_BLOB:
-			case Constants.OBJ_TAG:
-				return type;
+				case Constants.OBJ_COMMIT:
+				case Constants.OBJ_TREE:
+				case Constants.OBJ_BLOB:
+				case Constants.OBJ_TAG:
+					return type;
 
-			case Constants.OBJ_OFS_DELTA: {
-				int p = 1;
-				while ((c & 0x80) != 0)
+				case Constants.OBJ_OFS_DELTA: {
+					int p = 1;
+					while ((c & 0x80) != 0)
+						c = ib[p++] & 0xff;
 					c = ib[p++] & 0xff;
-				c = ib[p++] & 0xff;
-				long ofs = c & 127;
-				while ((c & 128) != 0) {
-					ofs += 1;
-					c = ib[p++] & 0xff;
-					ofs <<= 7;
-					ofs += (c & 127);
+					long ofs = c & 127;
+					while ((c & 128) != 0) {
+						ofs += 1;
+						c = ib[p++] & 0xff;
+						ofs <<= 7;
+						ofs += (c & 127);
+					}
+					pos = pos - ofs;
+					continue;
 				}
-				pos = pos - ofs;
-				continue;
-			}
 
-			case Constants.OBJ_REF_DELTA: {
-				int p = 1;
-				while ((c & 0x80) != 0)
-					c = ib[p++] & 0xff;
-				readFully(pos + p, ib, 0, 20, curs);
-				pos = findDeltaBase(ObjectId.fromRaw(ib));
-				continue;
-			}
+				case Constants.OBJ_REF_DELTA: {
+					int p = 1;
+					while ((c & 0x80) != 0)
+						c = ib[p++] & 0xff;
+					readFully(pos + p, ib, 0, 20, curs);
+					pos = findDeltaBase(ObjectId.fromRaw(ib));
+					continue;
+				}
 
-			default:
-				throw new IOException(
-						MessageFormat.format(JGitText.get().unknownObjectType,
-								Integer.valueOf(type)));
+				default:
+					throw new IOException(
+							MessageFormat.format(JGitText.get().unknownObjectType,
+									Integer.valueOf(type)));
 			}
 		}
 	}
@@ -1034,26 +1035,26 @@ public class Pack implements Iterable<PackIndex.MutableEntry> {
 
 		long deltaAt;
 		switch (type) {
-		case Constants.OBJ_COMMIT:
-		case Constants.OBJ_TREE:
-		case Constants.OBJ_BLOB:
-		case Constants.OBJ_TAG:
-			return sz;
+			case Constants.OBJ_COMMIT:
+			case Constants.OBJ_TREE:
+			case Constants.OBJ_BLOB:
+			case Constants.OBJ_TAG:
+				return sz;
 
-		case Constants.OBJ_OFS_DELTA:
-			c = ib[p++] & 0xff;
-			while ((c & 128) != 0)
+			case Constants.OBJ_OFS_DELTA:
 				c = ib[p++] & 0xff;
-			deltaAt = pos + p;
-			break;
+				while ((c & 128) != 0)
+					c = ib[p++] & 0xff;
+				deltaAt = pos + p;
+				break;
 
-		case Constants.OBJ_REF_DELTA:
-			deltaAt = pos + p + 20;
-			break;
+			case Constants.OBJ_REF_DELTA:
+				deltaAt = pos + p + 20;
+				break;
 
-		default:
-			throw new IOException(MessageFormat.format(
-					JGitText.get().unknownObjectType, Integer.valueOf(type)));
+			default:
+				throw new IOException(MessageFormat.format(
+						JGitText.get().unknownObjectType, Integer.valueOf(type)));
 		}
 
 		try {
@@ -1081,37 +1082,37 @@ public class Pack implements Iterable<PackIndex.MutableEntry> {
 
 		long len = (findEndOffset(pos) - pos);
 		switch (typeCode) {
-		case Constants.OBJ_COMMIT:
-		case Constants.OBJ_TREE:
-		case Constants.OBJ_BLOB:
-		case Constants.OBJ_TAG:
-			return LocalObjectRepresentation.newWhole(this, pos, len - p);
+			case Constants.OBJ_COMMIT:
+			case Constants.OBJ_TREE:
+			case Constants.OBJ_BLOB:
+			case Constants.OBJ_TAG:
+				return LocalObjectRepresentation.newWhole(this, pos, len - p);
 
-		case Constants.OBJ_OFS_DELTA: {
-			c = ib[p++] & 0xff;
-			long ofs = c & 127;
-			while ((c & 128) != 0) {
-				ofs += 1;
+			case Constants.OBJ_OFS_DELTA: {
 				c = ib[p++] & 0xff;
-				ofs <<= 7;
-				ofs += (c & 127);
+				long ofs = c & 127;
+				while ((c & 128) != 0) {
+					ofs += 1;
+					c = ib[p++] & 0xff;
+					ofs <<= 7;
+					ofs += (c & 127);
+				}
+				ofs = pos - ofs;
+				return LocalObjectRepresentation.newDelta(this, pos, len - p, ofs);
 			}
-			ofs = pos - ofs;
-			return LocalObjectRepresentation.newDelta(this, pos, len - p, ofs);
-		}
 
-		case Constants.OBJ_REF_DELTA: {
-			len -= p;
-			len -= Constants.OBJECT_ID_LENGTH;
-			readFully(pos + p, ib, 0, 20, curs);
-			ObjectId id = ObjectId.fromRaw(ib);
-			return LocalObjectRepresentation.newDelta(this, pos, len, id);
-		}
+			case Constants.OBJ_REF_DELTA: {
+				len -= p;
+				len -= Constants.OBJECT_ID_LENGTH;
+				readFully(pos + p, ib, 0, 20, curs);
+				ObjectId id = ObjectId.fromRaw(ib);
+				return LocalObjectRepresentation.newDelta(this, pos, len, id);
+			}
 
-		default:
-			throw new IOException(
-					MessageFormat.format(JGitText.get().unknownObjectType,
-							Integer.valueOf(typeCode)));
+			default:
+				throw new IOException(
+						MessageFormat.format(JGitText.get().unknownObjectType,
+								Integer.valueOf(typeCode)));
 		}
 	}
 

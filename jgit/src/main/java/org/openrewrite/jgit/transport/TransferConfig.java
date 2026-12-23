@@ -160,9 +160,9 @@ public class TransferConfig {
 		allowInvalidPersonIdent = rc.getBoolean(FSCK, "allowInvalidPersonIdent",
 				false);
 		safeForWindows = rc.getBoolean(FSCK, "safeForWindows",
-						SystemReader.getInstance().isWindows());
+				SystemReader.getInstance().isWindows());
 		safeForMacOS = rc.getBoolean(FSCK, "safeForMacOS",
-						SystemReader.getInstance().isMacOS());
+				SystemReader.getInstance().isMacOS());
 
 		ignore = EnumSet.noneOf(ObjectChecker.ErrorType.class);
 		EnumSet<ObjectChecker.ErrorType> set = EnumSet
@@ -179,13 +179,13 @@ public class TransferConfig {
 			ObjectChecker.ErrorType id = FsckKeyNameHolder.parse(key);
 			if (id != null) {
 				switch (rc.getEnum(FSCK, null, key, FsckMode.ERROR)) {
-				case ERROR:
-					ignore.remove(id);
-					break;
-				case WARN:
-				case IGNORE:
-					ignore.add(id);
-					break;
+					case ERROR:
+						ignore.remove(id);
+						break;
+					case WARN:
+					case IGNORE:
+						ignore.add(id);
+						break;
 				}
 				set.add(id);
 			}
@@ -245,11 +245,11 @@ public class TransferConfig {
 			return null;
 		}
 		return new ObjectChecker()
-			.setIgnore(ignore)
-			.setAllowInvalidPersonIdent(allowInvalidPersonIdent)
-			.setSafeForWindows(safeForWindows)
-			.setSafeForMacOS(safeForMacOS)
-			.setSkipList(skipList());
+				.setIgnore(ignore)
+				.setAllowInvalidPersonIdent(allowInvalidPersonIdent)
+				.setSafeForWindows(safeForWindows)
+				.setSafeForMacOS(safeForMacOS)
+				.setSkipList(skipList());
 	}
 
 	private ObjectIdSet skipList() {

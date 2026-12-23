@@ -117,14 +117,14 @@ class ObjectDirectoryInserter extends ObjectInserter {
 			File tmp, ObjectId id, boolean createDuplicate)
 			throws IOException {
 		switch (db.insertUnpackedObject(tmp, id, createDuplicate)) {
-		case INSERTED:
-		case EXISTS_PACKED:
-		case EXISTS_LOOSE:
-			return id;
+			case INSERTED:
+			case EXISTS_PACKED:
+			case EXISTS_LOOSE:
+				return id;
 
-		case FAILURE:
-		default:
-			break;
+			case FAILURE:
+			default:
+				break;
 		}
 
 		final File dst = db.fileFor(id);

@@ -55,7 +55,7 @@ public interface ReachabilityChecker {
 	 */
 	@Deprecated
 	default Optional<RevCommit> areAllReachable(Collection<RevCommit> targets,
-                       Collection<RevCommit> starters) throws MissingObjectException,
+			Collection<RevCommit> starters) throws MissingObjectException,
 			IncorrectObjectTypeException, IOException {
 		return areAllReachable(targets, starters.stream());
 	}

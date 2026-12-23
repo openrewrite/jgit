@@ -90,7 +90,7 @@ class UnpackedObjectCache {
 
 		boolean add(AnyObjectId toAdd) {
 			int i = index(toAdd);
-			for (int n = 0; n < MAX_CHAIN;) {
+			for (int n = 0; n < MAX_CHAIN; ) {
 				ObjectId obj = ids.get(i);
 				if (obj == null) {
 					if (ids.compareAndSet(i, null, toAdd.copy())) {

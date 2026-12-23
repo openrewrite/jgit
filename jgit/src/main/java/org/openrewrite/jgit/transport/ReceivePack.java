@@ -1325,7 +1325,7 @@ public class ReceivePack {
 		PushCertificateParser certParser = getPushCertificateParser();
 		boolean firstPkt = true;
 		try {
-			for (;;) {
+			for (; ; ) {
 				String line;
 				try {
 					line = pck.readString();
@@ -1415,7 +1415,7 @@ public class ReceivePack {
 	void readPostCommands(PacketLineIn in) throws IOException {
 		if (usePushOptions) {
 			pushOptions = new ArrayList<>(4);
-			for (;;) {
+			for (; ; ) {
 				String option = in.readString();
 				if (PacketLineIn.isEnd(option)) {
 					break;
@@ -1849,39 +1849,39 @@ public class ReceivePack {
 					r.append(cmd.getMessage());
 				} else {
 					switch (cmd.getResult()) {
-					case NOT_ATTEMPTED:
-						r.append("server bug; ref not processed"); //$NON-NLS-1$
-						break;
+						case NOT_ATTEMPTED:
+							r.append("server bug; ref not processed"); //$NON-NLS-1$
+							break;
 
-					case REJECTED_NOCREATE:
-						r.append("creation prohibited"); //$NON-NLS-1$
-						break;
+						case REJECTED_NOCREATE:
+							r.append("creation prohibited"); //$NON-NLS-1$
+							break;
 
-					case REJECTED_NODELETE:
-						r.append("deletion prohibited"); //$NON-NLS-1$
-						break;
+						case REJECTED_NODELETE:
+							r.append("deletion prohibited"); //$NON-NLS-1$
+							break;
 
-					case REJECTED_NONFASTFORWARD:
-						r.append("non-fast forward"); //$NON-NLS-1$
-						break;
+						case REJECTED_NONFASTFORWARD:
+							r.append("non-fast forward"); //$NON-NLS-1$
+							break;
 
-					case REJECTED_CURRENT_BRANCH:
-						r.append("branch is currently checked out"); //$NON-NLS-1$
-						break;
+						case REJECTED_CURRENT_BRANCH:
+							r.append("branch is currently checked out"); //$NON-NLS-1$
+							break;
 
-					case REJECTED_OTHER_REASON:
-						r.append("unspecified reason"); //$NON-NLS-1$
-						break;
+						case REJECTED_OTHER_REASON:
+							r.append("unspecified reason"); //$NON-NLS-1$
+							break;
 
-					case LOCK_FAILURE:
-						r.append("failed to lock"); //$NON-NLS-1$
-						break;
+						case LOCK_FAILURE:
+							r.append("failed to lock"); //$NON-NLS-1$
+							break;
 
-					case REJECTED_MISSING_OBJECT:
-					case OK:
-						// We shouldn't have reached this case (see 'ok' case
-						// above and if-statement above).
-						throw new AssertionError();
+						case REJECTED_MISSING_OBJECT:
+						case OK:
+							// We shouldn't have reached this case (see 'ok' case
+							// above and if-statement above).
+							throw new AssertionError();
 					}
 				}
 

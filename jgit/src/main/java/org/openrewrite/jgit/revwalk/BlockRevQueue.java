@@ -36,7 +36,7 @@ abstract class BlockRevQueue extends AbstractRevQueue {
 		free = new BlockFreeList();
 		outputType = s.outputType();
 		s.shareFreeList(this);
-		for (;;) {
+		for (; ; ) {
 			final RevCommit c = s.next();
 			if (c == null)
 				break;

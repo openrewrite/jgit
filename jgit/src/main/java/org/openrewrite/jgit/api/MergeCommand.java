@@ -164,12 +164,12 @@ public class MergeCommand extends GitCommand<MergeResult> {
 			 */
 			public static Merge valueOf(FastForwardMode ffMode) {
 				switch (ffMode) {
-				case NO_FF:
-					return FALSE;
-				case FF_ONLY:
-					return ONLY;
-				default:
-					return TRUE;
+					case NO_FF:
+						return FALSE;
+					case FF_ONLY:
+						return ONLY;
+					default:
+						return TRUE;
 				}
 			}
 		}
@@ -184,12 +184,12 @@ public class MergeCommand extends GitCommand<MergeResult> {
 		 */
 		public static FastForwardMode valueOf(FastForwardMode.Merge ffMode) {
 			switch (ffMode) {
-			case FALSE:
-				return NO_FF;
-			case ONLY:
-				return FF_ONLY;
-			default:
-				return FF;
+				case FALSE:
+					return NO_FF;
+				case ONLY:
+					return FF_ONLY;
+				default:
+					return FF;
 			}
 		}
 	}
@@ -264,7 +264,7 @@ public class MergeCommand extends GitCommand<MergeResult> {
 							JGitText.get().commitOnRepoWithoutHEADCurrentlyNotSupported);
 				setCallable(false);
 				return new MergeResult(srcCommit, srcCommit, new ObjectId[] {
-						null, srcCommit }, MergeStatus.FAST_FORWARD,
+								null, srcCommit }, MergeStatus.FAST_FORWARD,
 						mergeStrategy, null, null);
 			}
 
@@ -273,7 +273,7 @@ public class MergeCommand extends GitCommand<MergeResult> {
 			if (revWalk.isMergedInto(srcCommit, headCommit)) {
 				setCallable(false);
 				return new MergeResult(headCommit, srcCommit, new ObjectId[] {
-						headCommit, srcCommit },
+								headCommit, srcCommit },
 						MergeStatus.ALREADY_UP_TO_DATE, mergeStrategy, null, null);
 			} else if (revWalk.isMergedInto(headCommit, srcCommit)
 					&& fastForwardMode != FastForwardMode.NO_FF) {
@@ -305,7 +305,7 @@ public class MergeCommand extends GitCommand<MergeResult> {
 				}
 				setCallable(false);
 				return new MergeResult(newHead, base, new ObjectId[] {
-						headCommit, srcCommit }, mergeStatus, mergeStrategy,
+								headCommit, srcCommit }, mergeStatus, mergeStrategy,
 						null, msg);
 			} else {
 				if (fastForwardMode == FastForwardMode.FF_ONLY) {
@@ -319,7 +319,7 @@ public class MergeCommand extends GitCommand<MergeResult> {
 						mergeMessage = message;
 					else
 						mergeMessage = new MergeMessageFormatter().format(
-							commits, head);
+								commits, head);
 					repo.writeMergeCommitMsg(mergeMessage);
 					repo.writeMergeHeads(Arrays.asList(ref.getObjectId()));
 				} else {
@@ -415,7 +415,7 @@ public class MergeCommand extends GitCommand<MergeResult> {
 			}
 		} catch (org.openrewrite.jgit.errors.CheckoutConflictException e) {
 			List<String> conflicts = (dco == null) ? Collections
-					.<String> emptyList() : dco.getConflicts();
+					.<String>emptyList() : dco.getConflicts();
 			throw new CheckoutConflictException(conflicts, e);
 		} catch (IOException e) {
 			throw new JGitInternalException(
@@ -435,9 +435,9 @@ public class MergeCommand extends GitCommand<MergeResult> {
 			throw new InvalidMergeHeadsException(
 					commits.isEmpty() ? JGitText.get().noMergeHeadSpecified
 							: MessageFormat.format(
-									JGitText.get().mergeStrategyDoesNotSupportHeads,
-									mergeStrategy.getName(),
-									Integer.valueOf(commits.size())));
+							JGitText.get().mergeStrategyDoesNotSupportHeads,
+							mergeStrategy.getName(),
+							Integer.valueOf(commits.size())));
 	}
 
 	/**
@@ -463,17 +463,17 @@ public class MergeCommand extends GitCommand<MergeResult> {
 		refUpdate.setExpectedOldObjectId(oldHeadID);
 		Result rc = refUpdate.update();
 		switch (rc) {
-		case NEW:
-		case FAST_FORWARD:
-			return;
-		case REJECTED:
-		case LOCK_FAILURE:
-			throw new ConcurrentRefUpdateException(
-					JGitText.get().couldNotLockHEAD, refUpdate.getRef(), rc);
-		default:
-			throw new JGitInternalException(MessageFormat.format(
-					JGitText.get().updatingRefFailed, Constants.HEAD,
-					newHeadId.toString(), rc));
+			case NEW:
+			case FAST_FORWARD:
+				return;
+			case REJECTED:
+			case LOCK_FAILURE:
+				throw new ConcurrentRefUpdateException(
+						JGitText.get().couldNotLockHEAD, refUpdate.getRef(), rc);
+			default:
+				throw new JGitInternalException(MessageFormat.format(
+						JGitText.get().updatingRefFailed, Constants.HEAD,
+						newHeadId.toString(), rc));
 		}
 	}
 

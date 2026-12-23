@@ -48,7 +48,7 @@ public class DateRevQueue extends AbstractRevQueue {
 	DateRevQueue(Generator s) throws MissingObjectException,
 			IncorrectObjectTypeException, IOException {
 		super(s.firstParent);
-		for (;;) {
+		for (; ; ) {
 			final RevCommit c = s.next();
 			if (c == null)
 				break;

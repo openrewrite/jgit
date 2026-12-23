@@ -227,7 +227,7 @@ public class ReftableReader extends Reftable implements AutoCloseable {
 			// search between blocks. Scan over blocks instead.
 			BlockReader block = readBlock(startPos, endPos);
 
-			for (;;) {
+			for (; ; ) {
 				if (block == null || block.type() != LOG_BLOCK_TYPE) {
 					return null;
 				}
@@ -277,8 +277,8 @@ public class ReftableReader extends Reftable implements AutoCloseable {
 			} else if (cmp == 0) {
 				break;
 			} else /* if (cmp > 0) */ {
-				low = mid + 1;
-			}
+					low = mid + 1;
+				}
 		} while (low < end);
 		return block;
 	}
@@ -482,7 +482,7 @@ public class ReftableReader extends Reftable implements AutoCloseable {
 
 		@Override
 		public boolean next() throws IOException {
-			for (;;) {
+			for (; ; ) {
 				if (block == null || block.type() != REF_BLOCK_TYPE) {
 					return false;
 				} else if (!block.next()) {
@@ -558,7 +558,7 @@ public class ReftableReader extends Reftable implements AutoCloseable {
 
 		@Override
 		public boolean next() throws IOException {
-			for (;;) {
+			for (; ; ) {
 				if (block == null || block.type() != LOG_BLOCK_TYPE) {
 					return false;
 				} else if (!block.next()) {
@@ -666,7 +666,7 @@ public class ReftableReader extends Reftable implements AutoCloseable {
 
 		@Override
 		public boolean next() throws IOException {
-			for (;;) {
+			for (; ; ) {
 				if (block == null || block.type() != REF_BLOCK_TYPE) {
 					return false;
 				} else if (!block.next()) {
@@ -704,7 +704,7 @@ public class ReftableReader extends Reftable implements AutoCloseable {
 		 * expect it to be efficient).
 		 */
 		public void seekPastPrefix(String prefixName) throws IOException {
-		    throw new UnsupportedOperationException();
+			throw new UnsupportedOperationException();
 		}
 
 		@Override

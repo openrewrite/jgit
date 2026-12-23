@@ -183,7 +183,7 @@ public class GarbageCollectCommand extends GitCommand<Properties> {
 				}
 			} else if (repo instanceof DfsRepository) {
 				DfsGarbageCollector gc =
-					new DfsGarbageCollector((DfsRepository) repo);
+						new DfsGarbageCollector((DfsRepository) repo);
 				gc.setPackConfig(pconfig);
 				gc.pack(monitor);
 				return new Properties();

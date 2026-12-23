@@ -27,11 +27,11 @@ public class RebaseResult {
 		 * Rebase was successful, HEAD points to the new commit
 		 */
 		OK {
-			@Override
-			public boolean isSuccessful() {
-				return true;
-			}
-		},
+		@Override
+		public boolean isSuccessful() {
+			return true;
+		}
+	},
 		/**
 		 * Aborted; the original HEAD was restored
 		 */
@@ -164,7 +164,7 @@ public class RebaseResult {
 	static final RebaseResult NOTHING_TO_COMMIT_RESULT = new RebaseResult(
 			Status.NOTHING_TO_COMMIT);
 
-	static final RebaseResult INTERACTIVE_PREPARED_RESULT =  new RebaseResult(
+	static final RebaseResult INTERACTIVE_PREPARED_RESULT = new RebaseResult(
 			Status.INTERACTIVE_PREPARED);
 
 	static final RebaseResult STASH_APPLY_CONFLICTS_RESULT = new RebaseResult(

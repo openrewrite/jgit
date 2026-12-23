@@ -93,7 +93,7 @@ public class BouncyCastleGpgSigner extends GpgSigner
 					JGitText.get().onlyOpenPgpSupportedForSigning);
 		}
 		try (BouncyCastleGpgKeyPassphrasePrompt passphrasePrompt = new BouncyCastleGpgKeyPassphrasePrompt(
-				credentialsProvider)) {
+					 credentialsProvider)) {
 			BouncyCastleGpgKey gpgKey = locateSigningKey(gpgSigningKey,
 					committer, passphrasePrompt);
 			return gpgKey != null;
@@ -142,10 +142,10 @@ public class BouncyCastleGpgSigner extends GpgSigner
 					JGitText.get().onlyOpenPgpSupportedForSigning);
 		}
 		try (BouncyCastleGpgKeyPassphrasePrompt passphrasePrompt = new BouncyCastleGpgKeyPassphrasePrompt(
-				credentialsProvider)) {
+					 credentialsProvider)) {
 			BouncyCastleGpgKey gpgKey = locateSigningKey(gpgSigningKey,
 					committer,
-						passphrasePrompt);
+					passphrasePrompt);
 			PGPSecretKey secretKey = gpgKey.getSecretKey();
 			if (secretKey == null) {
 				throw new JGitInternalException(
@@ -178,7 +178,7 @@ public class BouncyCastleGpgSigner extends GpgSigner
 					new JcaPGPContentSignerBuilder(
 							publicKey.getAlgorithm(),
 							HashAlgorithmTags.SHA256).setProvider(
-									BouncyCastleProvider.PROVIDER_NAME));
+							BouncyCastleProvider.PROVIDER_NAME));
 			signatureGenerator.init(PGPSignature.BINARY_DOCUMENT, privateKey);
 			PGPSignatureSubpacketGenerator subpackets = new PGPSignatureSubpacketGenerator();
 			subpackets.setIssuerFingerprint(false, publicKey);
@@ -201,7 +201,7 @@ public class BouncyCastleGpgSigner extends GpgSigner
 					.setHashedSubpackets(subpackets.generate());
 			ByteArrayOutputStream buffer = new ByteArrayOutputStream();
 			try (BCPGOutputStream out = new BCPGOutputStream(
-					new ArmoredOutputStream(buffer))) {
+						 new ArmoredOutputStream(buffer))) {
 				signatureGenerator.update(object.build());
 				signatureGenerator.generate().encode(out);
 			}

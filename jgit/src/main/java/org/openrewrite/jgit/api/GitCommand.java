@@ -122,7 +122,7 @@ public abstract class GitCommand<T> implements Callable<T> {
 		if (!callable.get())
 			throw new IllegalStateException(MessageFormat.format(
 					JGitText.get().commandWasCalledInTheWrongState
-					, this.getClass().getName()));
+			, this.getClass().getName()));
 	}
 
 	/**

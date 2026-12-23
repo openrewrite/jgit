@@ -38,7 +38,7 @@ class ReflogReaderImpl implements ReflogReader {
 		logName = new File(db.getDirectory(), Constants.LOGS + '/' + refname);
 	}
 
-	/* (non-Javadoc)
+	/*(non-Javadoc)
 	 * @see org.openrewrite.jgit.internal.storage.file.ReflogReaader#getLastEntry()
 	 */
 	/** {@inheritDoc} */
@@ -47,7 +47,7 @@ class ReflogReaderImpl implements ReflogReader {
 		return getReverseEntry(0);
 	}
 
-	/* (non-Javadoc)
+	/*(non-Javadoc)
 	 * @see org.openrewrite.jgit.internal.storage.file.ReflogReaader#getReverseEntries()
 	 */
 	/** {@inheritDoc} */
@@ -56,7 +56,7 @@ class ReflogReaderImpl implements ReflogReader {
 		return getReverseEntries(Integer.MAX_VALUE);
 	}
 
-	/* (non-Javadoc)
+	/*(non-Javadoc)
 	 * @see org.openrewrite.jgit.internal.storage.file.ReflogReaader#getReverseEntry(int)
 	 */
 	/** {@inheritDoc} */
@@ -86,7 +86,7 @@ class ReflogReaderImpl implements ReflogReader {
 		return null;
 	}
 
-	/* (non-Javadoc)
+	/*(non-Javadoc)
 	 * @see org.openrewrite.jgit.internal.storage.file.ReflogReaader#getReverseEntries(int)
 	 */
 	/** {@inheritDoc} */

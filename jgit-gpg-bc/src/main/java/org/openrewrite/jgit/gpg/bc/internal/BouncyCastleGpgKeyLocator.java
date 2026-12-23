@@ -212,41 +212,41 @@ public class BouncyCastleGpgKeyLocator {
 		}
 		int command = toMatch.charAt(0);
 		switch (command) {
-		case '=':
-		case '<':
-		case '@':
-		case '*':
-			toMatch = toMatch.substring(1);
-			if (toMatch.isEmpty()) {
-				return false;
-			}
-			break;
-		default:
-			break;
+			case '=':
+			case '<':
+			case '@':
+			case '*':
+				toMatch = toMatch.substring(1);
+				if (toMatch.isEmpty()) {
+					return false;
+				}
+				break;
+			default:
+				break;
 		}
 		switch (command) {
-		case '=':
-			return userId.equals(toMatch);
-		case '<': {
-			int begin = userId.indexOf('<');
-			int end = userId.indexOf('>', begin + 1);
-			int stop = toMatch.indexOf('>');
-			return begin >= 0 && end > begin + 1 && stop > 0
-					&& userId.substring(begin + 1, end)
-							.equalsIgnoreCase(toMatch.substring(0, stop));
-		}
-		case '@': {
-			int begin = userId.indexOf('<');
-			int end = userId.indexOf('>', begin + 1);
-			return begin >= 0 && end > begin + 1
-					&& containsIgnoreCase(userId.substring(begin + 1, end),
-							toMatch);
-		}
-		default:
-			if (toMatch.trim().isEmpty()) {
-				return false;
+			case '=':
+				return userId.equals(toMatch);
+			case '<': {
+				int begin = userId.indexOf('<');
+				int end = userId.indexOf('>', begin + 1);
+				int stop = toMatch.indexOf('>');
+				return begin >= 0 && end > begin + 1 && stop > 0
+						&& userId.substring(begin + 1, end)
+						.equalsIgnoreCase(toMatch.substring(0, stop));
 			}
-			return containsIgnoreCase(userId, toMatch);
+			case '@': {
+				int begin = userId.indexOf('<');
+				int end = userId.indexOf('>', begin + 1);
+				return begin >= 0 && end > begin + 1
+						&& containsIgnoreCase(userId.substring(begin + 1, end),
+						toMatch);
+			}
+			default:
+				if (toMatch.trim().isEmpty()) {
+					return false;
+				}
+				return containsIgnoreCase(userId, toMatch);
 		}
 	}
 
@@ -457,7 +457,7 @@ public class BouncyCastleGpgKeyLocator {
 
 	private boolean hasKeyFiles(Path dir) {
 		try (DirectoryStream<Path> contents = Files.newDirectoryStream(dir,
-				"*.key")) { //$NON-NLS-1$
+					 "*.key")) { //$NON-NLS-1$
 			return contents.iterator().hasNext();
 		} catch (IOException e) {
 			// Not a directory, or something else
@@ -691,7 +691,7 @@ public class BouncyCastleGpgKeyLocator {
 		}
 		KeyBox keyBox;
 		try (InputStream in = new BufferedInputStream(
-				newInputStream(keyboxFile))) {
+					 newInputStream(keyboxFile))) {
 			keyBox = new JcaKeyBoxBuilder().build(in);
 		}
 		return keyBox;

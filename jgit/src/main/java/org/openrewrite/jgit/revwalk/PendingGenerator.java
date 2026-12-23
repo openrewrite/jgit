@@ -93,7 +93,7 @@ class PendingGenerator extends Generator {
 	RevCommit next() throws MissingObjectException,
 			IncorrectObjectTypeException, IOException {
 		try {
-			for (;;) {
+			for (; ; ) {
 				final RevCommit c = pending.next();
 				if (c == null) {
 					return null;

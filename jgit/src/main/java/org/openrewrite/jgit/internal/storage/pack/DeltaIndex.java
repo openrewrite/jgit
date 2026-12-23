@@ -178,7 +178,7 @@ public class DeltaIndex {
 	 */
 	public long getIndexSize() {
 		long sz = 8 /* object header */;
-		sz += 4 /* fields */* 4 /* guessed size per field */;
+		sz += 4 /* fields */ * 4 /* guessed size per field */;
 		sz += sizeOf(src);
 		sz += sizeOf(table);
 		sz += sizeOf(entries);
@@ -198,7 +198,7 @@ public class DeltaIndex {
 	}
 
 	private static int sizeOfArray(int entSize, int len) {
-		return 12 /* estimated array header size */+ (len * entSize);
+		return 12 /* estimated array header size */ + (len * entSize);
 	}
 
 	/**

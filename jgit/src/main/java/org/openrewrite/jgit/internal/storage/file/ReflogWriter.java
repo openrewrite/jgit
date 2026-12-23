@@ -238,16 +238,16 @@ public class ReflogWriter {
 				null, ConfigConstants.CONFIG_KEY_LOGALLREFUPDATES, value);
 		if (value != null) {
 			switch (value) {
-			case FALSE:
-				break;
-			case TRUE:
-				return refName.equals(HEAD) || refName.startsWith(R_HEADS)
-						|| refName.startsWith(R_REMOTES)
-						|| refName.startsWith(R_NOTES);
-			case ALWAYS:
-				return refName.equals(HEAD) || refName.startsWith(R_REFS);
-			default:
-				break;
+				case FALSE:
+					break;
+				case TRUE:
+					return refName.equals(HEAD) || refName.startsWith(R_HEADS)
+							|| refName.startsWith(R_REMOTES)
+							|| refName.startsWith(R_NOTES);
+				case ALWAYS:
+					return refName.equals(HEAD) || refName.startsWith(R_REFS);
+				default:
+					break;
 			}
 		}
 		return false;

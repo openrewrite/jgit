@@ -70,11 +70,11 @@ class BundleFetchConnection extends BaseFetchConnection {
 		bin = new BufferedInputStream(src);
 		try {
 			switch (readSignature()) {
-			case 2:
-				readBundleV2();
-				break;
-			default:
-				throw new TransportException(transport.uri, JGitText.get().notABundle);
+				case 2:
+					readBundleV2();
+					break;
+				default:
+					throw new TransportException(transport.uri, JGitText.get().notABundle);
 			}
 		} catch (TransportException err) {
 			close();
@@ -95,7 +95,7 @@ class BundleFetchConnection extends BaseFetchConnection {
 	private void readBundleV2() throws IOException {
 		final byte[] hdrbuf = new byte[1024];
 		final LinkedHashMap<String, Ref> avail = new LinkedHashMap<>();
-		for (;;) {
+		for (; ; ) {
 			String line = readLine(hdrbuf);
 			if (line.length() == 0)
 				break;
@@ -186,7 +186,7 @@ class BundleFetchConnection extends BaseFetchConnection {
 	public Collection<PackLock> getPackLocks() {
 		if (packLock != null)
 			return Collections.singleton(packLock);
-		return Collections.<PackLock> emptyList();
+		return Collections.<PackLock>emptyList();
 	}
 
 	private void verifyPrerequisites() throws TransportException {
@@ -211,7 +211,7 @@ class BundleFetchConnection extends BaseFetchConnection {
 					missing.put(p, e.getValue());
 				} catch (IOException err) {
 					throw new TransportException(transport.uri, MessageFormat
-							.format(JGitText.get().cannotReadCommit, p.name()),
+									.format(JGitText.get().cannotReadCommit, p.name()),
 							err);
 				}
 			}

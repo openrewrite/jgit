@@ -199,7 +199,7 @@ public class RebaseTodoLine {
 			String newComment) {
 		return new IllegalArgumentException(
 				MessageFormat.format(
-				JGitText.get().argumentIsNotAValidCommentString, newComment));
+						JGitText.get().argumentIsNotAValidCommentString, newComment));
 	}
 
 	/**

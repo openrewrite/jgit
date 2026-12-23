@@ -100,7 +100,7 @@ class DirCacheBasicTest {
 	}
 
 	@ParameterizedTest(name = "skipHash: {0}")
-	@ValueSource(booleans = {true, false})
+	@ValueSource(booleans = { true, false })
 	void readMissingRealIndex(boolean skipHash) throws Exception {
 		setup(skipHash);
 		final File idx = new File(db.getDirectory(), "index");
@@ -112,7 +112,7 @@ class DirCacheBasicTest {
 	}
 
 	@ParameterizedTest(name = "skipHash: {0}")
-	@ValueSource(booleans = {true, false})
+	@ValueSource(booleans = { true, false })
 	void readMissingTempIndex(boolean skipHash) throws Exception {
 		setup(skipHash);
 		final File idx = new File(db.getDirectory(), "tmp_index");
@@ -124,7 +124,7 @@ class DirCacheBasicTest {
 	}
 
 	@ParameterizedTest(name = "skipHash: {0}")
-	@ValueSource(booleans = {true, false})
+	@ValueSource(booleans = { true, false })
 	void lockMissingRealIndex(boolean skipHash) throws Exception {
 		setup(skipHash);
 		final File idx = new File(db.getDirectory(), "index");
@@ -144,7 +144,7 @@ class DirCacheBasicTest {
 	}
 
 	@ParameterizedTest(name = "skipHash: {0}")
-	@ValueSource(booleans = {true, false})
+	@ValueSource(booleans = { true, false })
 	void lockMissingTempIndex(boolean skipHash) throws Exception {
 		setup(skipHash);
 		final File idx = new File(db.getDirectory(), "tmp_index");
@@ -164,7 +164,7 @@ class DirCacheBasicTest {
 	}
 
 	@ParameterizedTest(name = "skipHash: {0}")
-	@ValueSource(booleans = {true, false})
+	@ValueSource(booleans = { true, false })
 	void writeEmptyUnlockRealIndex(boolean skipHash) throws Exception {
 		setup(skipHash);
 		final File idx = new File(db.getDirectory(), "index");
@@ -183,7 +183,7 @@ class DirCacheBasicTest {
 	}
 
 	@ParameterizedTest(name = "skipHash: {0}")
-	@ValueSource(booleans = {true, false})
+	@ValueSource(booleans = { true, false })
 	void writeEmptyCommitRealIndex(boolean skipHash) throws Exception {
 		setup(skipHash);
 		final File idx = new File(db.getDirectory(), "index");
@@ -203,7 +203,7 @@ class DirCacheBasicTest {
 	}
 
 	@ParameterizedTest(name = "skipHash: {0}")
-	@ValueSource(booleans = {true, false})
+	@ValueSource(booleans = { true, false })
 	void writeEmptyReadEmptyRealIndex(boolean skipHash) throws Exception {
 		setup(skipHash);
 		final File idx = new File(db.getDirectory(), "index");
@@ -223,7 +223,7 @@ class DirCacheBasicTest {
 	}
 
 	@ParameterizedTest(name = "skipHash: {0}")
-	@ValueSource(booleans = {true, false})
+	@ValueSource(booleans = { true, false })
 	void writeEmptyLockEmptyRealIndex(boolean skipHash) throws Exception {
 		setup(skipHash);
 		final File idx = new File(db.getDirectory(), "index");
@@ -246,7 +246,7 @@ class DirCacheBasicTest {
 	}
 
 	@ParameterizedTest(name = "skipHash: {0}")
-	@ValueSource(booleans = {true, false})
+	@ValueSource(booleans = { true, false })
 	void buildThenClear(boolean skipHash) throws Exception {
 		setup(skipHash);
 		final DirCache dc = db.readDirCache();
@@ -272,7 +272,7 @@ class DirCacheBasicTest {
 	}
 
 	@ParameterizedTest(name = "skipHash: {0}")
-	@ValueSource(booleans = {true, false})
+	@ValueSource(booleans = { true, false })
 	void detectUnmergedPaths(boolean skipHash) throws Exception {
 		setup(skipHash);
 		final DirCache dc = db.readDirCache();
@@ -301,7 +301,7 @@ class DirCacheBasicTest {
 	}
 
 	@ParameterizedTest(name = "skipHash: {0}")
-	@ValueSource(booleans = {true, false})
+	@ValueSource(booleans = { true, false })
 	void rejectInvalidWindowsPaths(boolean skipHash) throws Exception {
 		setup(skipHash);
 		SystemReader.setInstance(new OsNameSystemReader(originalSystemReader, "Linux"));

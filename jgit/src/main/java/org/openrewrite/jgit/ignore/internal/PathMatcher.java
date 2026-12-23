@@ -138,14 +138,14 @@ public class PathMatcher extends AbstractMatcher {
 
 		PatternState state = checkWildCards(segment);
 		switch (state) {
-		case LEADING_ASTERISK_ONLY:
-			return new LeadingAsteriskMatcher(segment, pathSeparator, dirOnly);
-		case TRAILING_ASTERISK_ONLY:
-			return new TrailingAsteriskMatcher(segment, pathSeparator, dirOnly);
-		case COMPLEX:
-			return new WildCardMatcher(segment, pathSeparator, dirOnly);
-		default:
-			return new NameMatcher(segment, pathSeparator, dirOnly, true);
+			case LEADING_ASTERISK_ONLY:
+				return new LeadingAsteriskMatcher(segment, pathSeparator, dirOnly);
+			case TRAILING_ASTERISK_ONLY:
+				return new TrailingAsteriskMatcher(segment, pathSeparator, dirOnly);
+			case COMPLEX:
+				return new WildCardMatcher(segment, pathSeparator, dirOnly);
+			default:
+				return new NameMatcher(segment, pathSeparator, dirOnly, true);
 		}
 	}
 

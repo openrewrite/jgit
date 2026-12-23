@@ -29,7 +29,7 @@ public class PackFile extends File {
 	private static final String PREFIX = "pack-"; //$NON-NLS-1$
 
 	private final String base; // PREFIX + id i.e.
-								// pack-0123456789012345678901234567890123456789
+	// pack-0123456789012345678901234567890123456789
 
 	private final String id; // i.e. 0123456789012345678901234567890123456789
 

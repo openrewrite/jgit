@@ -76,7 +76,7 @@ public final class FullConnectivityChecker implements ConnectivityChecker {
 		boolean markTrees = connectivityCheckInfo
 				.isCheckObjects()
 				&& !connectivityCheckInfo.getParser().getBaseObjectIds()
-						.isEmpty();
+				.isEmpty();
 		if (connectivityCheckInfo.isCheckObjects()) {
 			ow.sort(RevSort.TOPO);
 			if (!connectivityCheckInfo.getParser().getBaseObjectIds()
@@ -183,7 +183,7 @@ public final class FullConnectivityChecker implements ConnectivityChecker {
 
 			if (o instanceof RevBlob
 					&& !connectivityCheckInfo.getRepository().getObjectDatabase()
-							.has(o)) {
+					.has(o)) {
 				throw new MissingObjectException(o, Constants.TYPE_BLOB);
 			}
 		}

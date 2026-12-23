@@ -52,26 +52,26 @@ import org.openrewrite.jgit.lib.ObjectId;
  * @since 4.11
  */
 public class SubmoduleConflict extends Sequence {
-    private final ObjectId objectId;
+	private final ObjectId objectId;
 
-    /**
-     * Create a SubmoduleConflict for the given submodule object id
-     * @param objectId
+	/**
+	 * Create a SubmoduleConflict for the given submodule object id
+	 * @param objectId
      */
-    public SubmoduleConflict(ObjectId objectId) {
-        super();
-        this.objectId = objectId;
-    }
+	public SubmoduleConflict(ObjectId objectId) {
+		super();
+		this.objectId = objectId;
+	}
 
-    @Override
-    public int size() {
-        return 1;
-    }
+	@Override
+	public int size() {
+		return 1;
+	}
 
-    /**
-     * @return the object id for the conflicting submodule
-     */
-    public ObjectId getObjectId() {
-        return objectId;
-    }
+	/**
+	 * @return the object id for the conflicting submodule
+	 */
+	public ObjectId getObjectId() {
+		return objectId;
+	}
 }

@@ -28,7 +28,7 @@ public class MonotonicSystemClock implements MonotonicClock {
 
 	private static long nowMicros() {
 		long now = MILLISECONDS.toMicros(System.currentTimeMillis());
-		for (;;) {
+		for (; ; ) {
 			long o = before.get();
 			long n = Math.max(o + 1, now);
 			if (before.compareAndSet(o, n)) {

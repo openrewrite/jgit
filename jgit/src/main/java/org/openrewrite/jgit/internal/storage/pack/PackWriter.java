@@ -194,6 +194,7 @@ public class PackWriter implements AutoCloseable {
 
 	@SuppressWarnings("unchecked")
 	BlockList<ObjectToPack>[] objectsLists = new BlockList[OBJ_TAG + 1];
+
 	{
 		objectsLists[OBJ_COMMIT] = new BlockList<>();
 		objectsLists[OBJ_TREE] = new BlockList<>();
@@ -425,7 +426,7 @@ public class PackWriter implements AutoCloseable {
 	public void checkSearchForReuseTimeout() throws SearchForReuseTimeout {
 		if (checkSearchForReuseTimeout
 				&& Duration.ofMillis(System.currentTimeMillis()
-						- searchForReuseStartTimeEpoc)
+				- searchForReuseStartTimeEpoc)
 				.compareTo(searchForReuseTimeout) > 0) {
 			throw new SearchForReuseTimeout(searchForReuseTimeout);
 		}
@@ -703,8 +704,8 @@ public class PackWriter implements AutoCloseable {
 
 		for (CachedPack pack : cachedPacks) {
 			CachedPackUriProvider.PackInfo packInfo =
-				packfileUriConfig.cachedPackUriProvider.getInfo(
-					pack, packfileUriConfig.protocolsSupported);
+					packfileUriConfig.cachedPackUriProvider.getInfo(
+							pack, packfileUriConfig.protocolsSupported);
 			if (packInfo == null) {
 				objCnt += pack.getObjectCount();
 			}
@@ -1136,27 +1137,27 @@ public class PackWriter implements AutoCloseable {
 		state.phase = phase;
 		String task;
 		switch (phase) {
-		case COUNTING:
-			task = JGitText.get().countingObjects;
-			break;
-		case GETTING_SIZES:
-			task = JGitText.get().searchForSizes;
-			break;
-		case FINDING_SOURCES:
-			task = JGitText.get().searchForReuse;
-			break;
-		case COMPRESSING:
-			task = JGitText.get().compressingObjects;
-			break;
-		case WRITING:
-			task = JGitText.get().writingObjects;
-			break;
-		case BUILDING_BITMAPS:
-			task = JGitText.get().buildingBitmaps;
-			break;
-		default:
-			throw new IllegalArgumentException(
-					MessageFormat.format(JGitText.get().illegalPackingPhase, phase));
+			case COUNTING:
+				task = JGitText.get().countingObjects;
+				break;
+			case GETTING_SIZES:
+				task = JGitText.get().searchForSizes;
+				break;
+			case FINDING_SOURCES:
+				task = JGitText.get().searchForReuse;
+				break;
+			case COMPRESSING:
+				task = JGitText.get().compressingObjects;
+				break;
+			case WRITING:
+				task = JGitText.get().writingObjects;
+				break;
+			case BUILDING_BITMAPS:
+				task = JGitText.get().buildingBitmaps;
+				break;
+			default:
+				throw new IllegalArgumentException(
+						MessageFormat.format(JGitText.get().illegalPackingPhase, phase));
 		}
 		monitor.beginTask(task, (int) cnt);
 	}
@@ -1204,9 +1205,9 @@ public class PackWriter implements AutoCloseable {
 		excludeInPackLast = null;
 
 		boolean needSearchForReuse = reuseSupport != null && (
-				   reuseDeltas
-				|| config.isReuseObjects()
-				|| !cachedPacks.isEmpty());
+				reuseDeltas
+						|| config.isReuseObjects()
+						|| !cachedPacks.isEmpty());
 
 		if (compressMonitor instanceof BatchingProgressMonitor) {
 			long delay = 1000;
@@ -1224,14 +1225,14 @@ public class PackWriter implements AutoCloseable {
 
 		crc32 = new CRC32();
 		final PackOutputStream out = new PackOutputStream(
-			writeMonitor,
-			isIndexDisabled()
-				? packStream
-				: new CheckedOutputStream(packStream, crc32),
-			this);
+				writeMonitor,
+				isIndexDisabled()
+						? packStream
+						: new CheckedOutputStream(packStream, crc32),
+				this);
 
 		long objCnt = packfileUriConfig == null ? getObjectCount() :
-			getUnoffloadedObjectCount();
+				getUnoffloadedObjectCount();
 		stats.totalObjects = objCnt;
 		if (callback != null)
 			callback.setObjectCount(objCnt);
@@ -1420,7 +1421,7 @@ public class PackWriter implements AutoCloseable {
 		// bother examining those types here.
 		//
 		ObjectToPack[] list = new ObjectToPack[
-				  objectsLists[OBJ_TREE].size()
+		objectsLists[OBJ_TREE].size()
 				+ objectsLists[OBJ_BLOB].size()
 				+ edgeObjects.size()];
 		int cnt = 0;
@@ -1449,12 +1450,12 @@ public class PackWriter implements AutoCloseable {
 		final long sizingStart = System.currentTimeMillis();
 		beginPhase(PackingPhase.GETTING_SIZES, monitor, cnt);
 		AsyncObjectSizeQueue<ObjectToPack> sizeQueue = reader.getObjectSize(
-				Arrays.<ObjectToPack> asList(list).subList(0, cnt), false);
+				Arrays.<ObjectToPack>asList(list).subList(0, cnt), false);
 		try {
 			final long limit = Math.min(
 					config.getBigFileThreshold(),
 					Integer.MAX_VALUE);
-			for (;;) {
+			for (; ; ) {
 				try {
 					if (!sizeQueue.next())
 						break;
@@ -1634,7 +1635,7 @@ public class PackWriter implements AutoCloseable {
 				e1 = e;
 			} finally {
 				pool.shutdown();
-				for (;;) {
+				for (; ; ) {
 					try {
 						if (pool.awaitTermination(60, TimeUnit.SECONDS)) {
 							break;
@@ -1950,7 +1951,7 @@ public class PackWriter implements AutoCloseable {
 		// maintain any state previously set in the RevWalk.
 		AsyncRevObjectQueue q = walker.parseAny(all, true);
 		try {
-			for (;;) {
+			for (; ; ) {
 				try {
 					RevObject o = q.next();
 					if (o == null)
@@ -2108,7 +2109,7 @@ public class PackWriter implements AutoCloseable {
 					continue;
 				if (!depthSkip(o, walker)) {
 					filterAndAddObject(o, o.getType(), walker.getPathHashCode(),
-									   want);
+							want);
 				}
 				countingMonitor.update(1);
 			}
@@ -2231,7 +2232,7 @@ public class PackWriter implements AutoCloseable {
 		}
 
 		if (filterSpec.getTreeDepthLimit() < 0 ||
-			treeDepth <= filterSpec.getTreeDepthLimit()) {
+				treeDepth <= filterSpec.getTreeDepthLimit()) {
 			return false;
 		}
 
@@ -2248,11 +2249,11 @@ public class PackWriter implements AutoCloseable {
 		// Check if this object needs to be rejected, doing the cheaper
 		// checks first.
 		boolean reject =
-			(!filterSpec.allowsType(type) && !want.contains(src)) ||
-			(filterSpec.getBlobLimit() >= 0 &&
-				type == OBJ_BLOB &&
-				!want.contains(src) &&
-				reader.getObjectSize(src, OBJ_BLOB) > filterSpec.getBlobLimit());
+				(!filterSpec.allowsType(type) && !want.contains(src)) ||
+						(filterSpec.getBlobLimit() >= 0 &&
+								type == OBJ_BLOB &&
+								!want.contains(src) &&
+								reader.getObjectSize(src, OBJ_BLOB) > filterSpec.getBlobLimit());
 		if (!reject) {
 			addObject(src, type, pathHashCode);
 		}
@@ -2430,11 +2431,11 @@ public class PackWriter implements AutoCloseable {
 		// Assume 64-bit pointers, since this is just an estimate.
 		private static final long OBJECT_TO_PACK_SIZE =
 				(2 * 8)               // Object header
-				+ (2 * 8) + (2 * 8)   // ObjectToPack fields
-				+ (8 + 8)             // PackedObjectInfo fields
-				+ 8                   // ObjectIdOwnerMap fields
-				+ 40                  // AnyObjectId fields
-				+ 8;                  // Reference in BlockList
+						+ (2 * 8) + (2 * 8)   // ObjectToPack fields
+						+ (8 + 8)             // PackedObjectInfo fields
+						+ 8                   // ObjectIdOwnerMap fields
+						+ 40                  // AnyObjectId fields
+						+ 8;                  // Reference in BlockList
 
 		private final long totalDeltaSearchBytes;
 

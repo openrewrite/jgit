@@ -212,7 +212,7 @@ class PushProcess {
 				if (!(oldRev instanceof RevCommit)
 						|| !(newRev instanceof RevCommit)
 						|| !walker.isMergedInto((RevCommit) oldRev,
-								(RevCommit) newRev))
+						(RevCommit) newRev))
 					fastForward = false;
 			} catch (MissingObjectException x) {
 				fastForward = false;

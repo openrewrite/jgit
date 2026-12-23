@@ -57,7 +57,7 @@ public class StreamCopyThread extends Thread {
 	 *             the calling thread was interrupted.
 	 */
 	public void halt() throws InterruptedException {
-		for (;;) {
+		for (; ; ) {
 			join(250 /* milliseconds */);
 			if (isAlive()) {
 				done = true;
@@ -73,7 +73,7 @@ public class StreamCopyThread extends Thread {
 		try {
 			final byte[] buf = new byte[BUFFER_SIZE];
 			boolean readInterrupted = false;
-			for (;;) {
+			for (; ; ) {
 				try {
 					if (readInterrupted) {
 						synchronized (writeLock) {

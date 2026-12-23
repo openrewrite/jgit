@@ -300,7 +300,7 @@ public abstract class BasePackPushConnection extends BasePackConnection implemen
 		Set<ObjectId> newObjects = new HashSet<>();
 
 		try (PackWriter writer = new PackWriter(transport.getPackConfig(),
-				local.newObjectReader())) {
+					 local.newObjectReader())) {
 
 			for (Ref r : getRefs()) {
 				// only add objects that we actually have
@@ -363,7 +363,7 @@ public abstract class BasePackPushConnection extends BasePackConnection implemen
 			}
 			if (refNameEnd == -1)
 				throw new PackProtocolException(MessageFormat.format(JGitText.get().unexpectedReportLine2
-						, uri, refLine));
+				, uri, refLine));
 			final String refName = refLine.substring(3, refNameEnd);
 			final String message = (ok ? null : refLine
 					.substring(refNameEnd + 1));
@@ -381,7 +381,7 @@ public abstract class BasePackPushConnection extends BasePackConnection implemen
 		for (RemoteRefUpdate rru : refUpdates.values()) {
 			if (rru.getStatus() == Status.AWAITING_REPORT)
 				throw new PackProtocolException(MessageFormat.format(
-						JGitText.get().expectedReportForRefNotReceived , uri, rru.getRemoteName()));
+						JGitText.get().expectedReportForRefNotReceived, uri, rru.getRemoteName()));
 		}
 	}
 

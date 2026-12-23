@@ -248,51 +248,51 @@ public class RebaseCommand extends GitCommand<RebaseResult> {
 		checkParameters();
 		try {
 			switch (operation) {
-			case ABORT:
-				try {
-					return abort(RebaseResult.ABORTED_RESULT);
-				} catch (IOException ioe) {
-					throw new JGitInternalException(ioe.getMessage(), ioe);
-				}
-			case PROCESS_STEPS:
-			case SKIP:
-			case CONTINUE:
-				String upstreamCommitId = rebaseState.readFile(ONTO);
-				try {
-					upstreamCommitName = rebaseState.readFile(ONTO_NAME);
-				} catch (FileNotFoundException e) {
-					// Fall back to commit ID if file doesn't exist (e.g. rebase
-					// was started by C Git)
-					upstreamCommitName = upstreamCommitId;
-				}
-				this.upstreamCommit = walk.parseCommit(repo
-						.resolve(upstreamCommitId));
-				preserveMerges = rebaseState.getRewrittenDir().isDirectory();
-				break;
-			case BEGIN:
-				autoStash();
-				if (stopAfterInitialization
-						|| !walk.isMergedInto(
-								walk.parseCommit(repo.resolve(Constants.HEAD)),
-								upstreamCommit)) {
-					org.openrewrite.jgit.api.Status status = Git.wrap(repo)
-							.status().setIgnoreSubmodules(IgnoreSubmoduleMode.ALL).call();
-					if (status.hasUncommittedChanges()) {
-						List<String> list = new ArrayList<>();
-						list.addAll(status.getUncommittedChanges());
-						return RebaseResult.uncommittedChanges(list);
+				case ABORT:
+					try {
+						return abort(RebaseResult.ABORTED_RESULT);
+					} catch (IOException ioe) {
+						throw new JGitInternalException(ioe.getMessage(), ioe);
 					}
-				}
-				RebaseResult res = initFilesAndRewind();
-				if (stopAfterInitialization)
-					return RebaseResult.INTERACTIVE_PREPARED_RESULT;
-				if (res != null) {
-					autoStashApply();
-					if (rebaseState.getDir().exists())
-						FileUtils.delete(rebaseState.getDir(),
-								FileUtils.RECURSIVE);
-					return res;
-				}
+				case PROCESS_STEPS:
+				case SKIP:
+				case CONTINUE:
+					String upstreamCommitId = rebaseState.readFile(ONTO);
+					try {
+						upstreamCommitName = rebaseState.readFile(ONTO_NAME);
+					} catch (FileNotFoundException e) {
+						// Fall back to commit ID if file doesn't exist (e.g. rebase
+						// was started by C Git)
+						upstreamCommitName = upstreamCommitId;
+					}
+					this.upstreamCommit = walk.parseCommit(repo
+							.resolve(upstreamCommitId));
+					preserveMerges = rebaseState.getRewrittenDir().isDirectory();
+					break;
+				case BEGIN:
+					autoStash();
+					if (stopAfterInitialization
+							|| !walk.isMergedInto(
+							walk.parseCommit(repo.resolve(Constants.HEAD)),
+							upstreamCommit)) {
+						org.openrewrite.jgit.api.Status status = Git.wrap(repo)
+								.status().setIgnoreSubmodules(IgnoreSubmoduleMode.ALL).call();
+						if (status.hasUncommittedChanges()) {
+							List<String> list = new ArrayList<>();
+							list.addAll(status.getUncommittedChanges());
+							return RebaseResult.uncommittedChanges(list);
+						}
+					}
+					RebaseResult res = initFilesAndRewind();
+					if (stopAfterInitialization)
+						return RebaseResult.INTERACTIVE_PREPARED_RESULT;
+					if (res != null) {
+						autoStashApply();
+						if (rebaseState.getDir().exists())
+							FileUtils.delete(rebaseState.getDir(),
+									FileUtils.RECURSIVE);
+						return res;
+					}
 			}
 
 			if (monitor.isCancelled())
@@ -361,9 +361,9 @@ public class RebaseCommand extends GitCommand<RebaseResult> {
 		if (repo.getConfig().getBoolean(ConfigConstants.CONFIG_REBASE_SECTION,
 				ConfigConstants.CONFIG_KEY_AUTOSTASH, false)) {
 			String message = MessageFormat.format(
-							AUTOSTASH_MSG,
-							Repository
-									.shortenRefName(getHeadName(getHead())));
+					AUTOSTASH_MSG,
+					Repository
+							.shortenRefName(getHeadName(getHead())));
 			RevCommit stashCommit = Git.wrap(repo).stashCreate().setRef(null)
 					.setWorkingDirectoryMessage(
 							message)
@@ -418,7 +418,7 @@ public class RebaseCommand extends GitCommand<RebaseResult> {
 		if (preserveMerges
 				&& shouldPick
 				&& (Action.EDIT.equals(step.getAction()) || Action.PICK
-						.equals(step.getAction()))) {
+				.equals(step.getAction()))) {
 			writeRewrittenHashes();
 		}
 		ObjectReader or = repo.newObjectReader();
@@ -437,36 +437,36 @@ public class RebaseCommand extends GitCommand<RebaseResult> {
 		}
 		boolean isSquash = false;
 		switch (step.getAction()) {
-		case PICK:
-			return null; // continue rebase process on pick command
-		case REWORD:
-			String oldMessage = commitToPick.getFullMessage();
-			String newMessage = interactiveHandler
-					.modifyCommitMessage(oldMessage);
-			try (Git git = new Git(repo)) {
-				newHead = git.commit().setMessage(newMessage).setAmend(true)
-						.setNoVerify(true).call();
-			}
-			return null;
-		case EDIT:
-			rebaseState.createFile(AMEND, commitToPick.name());
-			return stop(commitToPick, Status.EDIT);
-		case COMMENT:
-			break;
-		case SQUASH:
-			isSquash = true;
+			case PICK:
+				return null; // continue rebase process on pick command
+			case REWORD:
+				String oldMessage = commitToPick.getFullMessage();
+				String newMessage = interactiveHandler
+						.modifyCommitMessage(oldMessage);
+				try (Git git = new Git(repo)) {
+					newHead = git.commit().setMessage(newMessage).setAmend(true)
+							.setNoVerify(true).call();
+				}
+				return null;
+			case EDIT:
+				rebaseState.createFile(AMEND, commitToPick.name());
+				return stop(commitToPick, Status.EDIT);
+			case COMMENT:
+				break;
+			case SQUASH:
+				isSquash = true;
 			//$FALL-THROUGH$
-		case FIXUP:
-			resetSoftToParent();
-			List<RebaseTodoLine> steps = repo.readRebaseTodo(
-					rebaseState.getPath(GIT_REBASE_TODO), false);
-			RebaseTodoLine nextStep = steps.isEmpty() ? null : steps.get(0);
-			File messageFixupFile = rebaseState.getFile(MESSAGE_FIXUP);
-			File messageSquashFile = rebaseState.getFile(MESSAGE_SQUASH);
-			if (isSquash && messageFixupFile.exists())
-				messageFixupFile.delete();
-			newHead = doSquashFixup(isSquash, commitToPick, nextStep,
-					messageFixupFile, messageSquashFile);
+			case FIXUP:
+				resetSoftToParent();
+				List<RebaseTodoLine> steps = repo.readRebaseTodo(
+						rebaseState.getPath(GIT_REBASE_TODO), false);
+				RebaseTodoLine nextStep = steps.isEmpty() ? null : steps.get(0);
+				File messageFixupFile = rebaseState.getFile(MESSAGE_FIXUP);
+				File messageSquashFile = rebaseState.getFile(MESSAGE_SQUASH);
+				if (isSquash && messageFixupFile.exists())
+					messageFixupFile.delete();
+				newHead = doSquashFixup(isSquash, commitToPick, nextStep,
+						messageFixupFile, messageSquashFile);
 		}
 		return null;
 	}
@@ -504,23 +504,23 @@ public class RebaseCommand extends GitCommand<RebaseResult> {
 			String ourCommitName = getOurCommitName();
 			try (Git git = new Git(repo)) {
 				CherryPickResult cherryPickResult = git.cherryPick()
-					.include(commitToPick)
-					.setOurCommitName(ourCommitName)
-					.setReflogPrefix(REFLOG_PREFIX)
-					.setStrategy(strategy)
-					.setContentMergeStrategy(contentStrategy)
-					.call();
+						.include(commitToPick)
+						.setOurCommitName(ourCommitName)
+						.setReflogPrefix(REFLOG_PREFIX)
+						.setStrategy(strategy)
+						.setContentMergeStrategy(contentStrategy)
+						.call();
 				switch (cherryPickResult.getStatus()) {
-				case FAILED:
-					if (operation == Operation.BEGIN) {
-						return abort(RebaseResult
-								.failed(cherryPickResult.getFailingPaths()));
-					}
-					return stop(commitToPick, Status.STOPPED);
-				case CONFLICTING:
-					return stop(commitToPick, Status.STOPPED);
-				case OK:
-					newHead = cherryPickResult.getNewHead();
+					case FAILED:
+						if (operation == Operation.BEGIN) {
+							return abort(RebaseResult
+									.failed(cherryPickResult.getFailingPaths()));
+						}
+						return stop(commitToPick, Status.STOPPED);
+					case CONFLICTING:
+						return stop(commitToPick, Status.STOPPED);
+					case OK:
+						newHead = cherryPickResult.getNewHead();
 				}
 			}
 		}
@@ -572,26 +572,26 @@ public class RebaseCommand extends GitCommand<RebaseResult> {
 					}
 					CherryPickResult cherryPickResult = pickCommand.call();
 					switch (cherryPickResult.getStatus()) {
-					case FAILED:
-						if (operation == Operation.BEGIN) {
-							return abort(RebaseResult.failed(
-									cherryPickResult.getFailingPaths()));
-						}
-						return stop(commitToPick, Status.STOPPED);
-					case CONFLICTING:
-						return stop(commitToPick, Status.STOPPED);
-					case OK:
-						if (isMerge) {
-							// Commit the merge (setup above using
-							// writeMergeInfo())
-							CommitCommand commit = git.commit();
-							commit.setAuthor(commitToPick.getAuthorIdent());
-							commit.setReflogComment(REFLOG_PREFIX + " " //$NON-NLS-1$
-									+ commitToPick.getShortMessage());
-							newHead = commit.call();
-						} else
-							newHead = cherryPickResult.getNewHead();
-						break;
+						case FAILED:
+							if (operation == Operation.BEGIN) {
+								return abort(RebaseResult.failed(
+										cherryPickResult.getFailingPaths()));
+							}
+							return stop(commitToPick, Status.STOPPED);
+						case CONFLICTING:
+							return stop(commitToPick, Status.STOPPED);
+						case OK:
+							if (isMerge) {
+								// Commit the merge (setup above using
+								// writeMergeInfo())
+								CommitCommand commit = git.commit();
+								commit.setAuthor(commitToPick.getAuthorIdent());
+								commit.setReflogComment(REFLOG_PREFIX + " " //$NON-NLS-1$
+										+ commitToPick.getShortMessage());
+								newHead = commit.call();
+							} else
+								newHead = cherryPickResult.getNewHead();
+							break;
 					}
 				} else {
 					// Use the merge strategy to redo merges, which had some of
@@ -719,7 +719,7 @@ public class RebaseCommand extends GitCommand<RebaseResult> {
 					previousCommit.getFullMessage());
 			if (!isSquash)
 				initializeSquashFixupFile(MESSAGE_FIXUP,
-					previousCommit.getFullMessage());
+						previousCommit.getFullMessage());
 		}
 		String currSquashMessage = rebaseState
 				.readFile(MESSAGE_SQUASH);
@@ -827,14 +827,14 @@ public class RebaseCommand extends GitCommand<RebaseResult> {
 
 	private static String getOrdinal(int count) {
 		switch (count % 10) {
-		case 1:
-			return "st"; //$NON-NLS-1$
-		case 2:
-			return "nd"; //$NON-NLS-1$
-		case 3:
-			return "rd"; //$NON-NLS-1$
-		default:
-			return "th"; //$NON-NLS-1$
+			case 1:
+				return "st"; //$NON-NLS-1$
+			case 2:
+				return "nd"; //$NON-NLS-1$
+			case 3:
+				return "rd"; //$NON-NLS-1$
+			default:
+				return "th"; //$NON-NLS-1$
 		}
 	}
 
@@ -883,26 +883,26 @@ public class RebaseCommand extends GitCommand<RebaseResult> {
 					+ onto.getName(), false);
 			Result res = rup.forceUpdate();
 			switch (res) {
-			case FAST_FORWARD:
-			case FORCED:
-			case NO_CHANGE:
-				break;
-			default:
-				throw new JGitInternalException(
-						JGitText.get().updatingHeadFailed);
+				case FAST_FORWARD:
+				case FORCED:
+				case NO_CHANGE:
+					break;
+				default:
+					throw new JGitInternalException(
+							JGitText.get().updatingHeadFailed);
 			}
 			rup = repo.updateRef(Constants.HEAD);
 			rup.setRefLogMessage("rebase finished: returning to " + headName, //$NON-NLS-1$
 					false);
 			res = rup.link(headName);
 			switch (res) {
-			case FAST_FORWARD:
-			case FORCED:
-			case NO_CHANGE:
-				break;
-			default:
-				throw new JGitInternalException(
-						JGitText.get().updatingHeadFailed);
+				case FAST_FORWARD:
+				case FORCED:
+				case NO_CHANGE:
+					break;
+				default:
+					throw new JGitInternalException(
+							JGitText.get().updatingHeadFailed);
 			}
 		}
 	}
@@ -1004,8 +1004,8 @@ public class RebaseCommand extends GitCommand<RebaseResult> {
 		rebaseState.createFile(PATCH, new String(bos.toByteArray(), UTF_8));
 		rebaseState.createFile(STOPPED_SHA,
 				repo.newObjectReader()
-				.abbreviate(
-				commitToPick).name());
+						.abbreviate(
+								commitToPick).name());
 		// Remove cherry pick state file created by CherryPickCommand, it's not
 		// needed for rebase
 		repo.writeCherryPickHead(null);
@@ -1118,7 +1118,7 @@ public class RebaseCommand extends GitCommand<RebaseResult> {
 
 		ArrayList<RebaseTodoLine> toDoSteps = new ArrayList<>();
 		toDoSteps.add(new RebaseTodoLine("# Created by EGit: rebasing " + headId.name() //$NON-NLS-1$
-						+ " onto " + upstreamCommit.name())); //$NON-NLS-1$
+				+ " onto " + upstreamCommit.name())); //$NON-NLS-1$
 		// determine the commits to be applied
 		List<RevCommit> cherryPickList = calculatePickList(headCommit);
 		ObjectReader reader = walk.getObjectReader();
@@ -1178,7 +1178,7 @@ public class RebaseCommand extends GitCommand<RebaseResult> {
 						upstreamCommit.getName());
 
 			Iterator<RevCommit> iterator = cherryPickList.iterator();
-			pickLoop: while(iterator.hasNext()){
+			pickLoop: while (iterator.hasNext()) {
 				RevCommit commit = iterator.next();
 				for (int i = 0; i < commit.getParentCount(); i++) {
 					boolean parentRewritten = new File(rewrittenDir, commit
@@ -1267,12 +1267,12 @@ public class RebaseCommand extends GitCommand<RebaseResult> {
 						+ " to " + newCommit.name(), false); //$NON-NLS-1$
 				Result res = rup.update(walk);
 				switch (res) {
-				case FAST_FORWARD:
-				case NO_CHANGE:
-				case FORCED:
-					break;
-				default:
-					throw new IOException("Could not fast-forward"); //$NON-NLS-1$
+					case FAST_FORWARD:
+					case NO_CHANGE:
+					case FORCED:
+						break;
+					default:
+						throw new IOException("Could not fast-forward"); //$NON-NLS-1$
 				}
 			}
 			return newCommit;
@@ -1292,28 +1292,28 @@ public class RebaseCommand extends GitCommand<RebaseResult> {
 		if (this.operation != Operation.BEGIN) {
 			// these operations are only possible while in a rebasing state
 			switch (repo.getRepositoryState()) {
-			case REBASING_INTERACTIVE:
-			case REBASING:
-			case REBASING_REBASING:
-			case REBASING_MERGE:
-				break;
-			default:
-				throw new WrongRepositoryStateException(MessageFormat.format(
-						JGitText.get().wrongRepositoryState, repo
-								.getRepositoryState().name()));
+				case REBASING_INTERACTIVE:
+				case REBASING:
+				case REBASING_REBASING:
+				case REBASING_MERGE:
+					break;
+				default:
+					throw new WrongRepositoryStateException(MessageFormat.format(
+							JGitText.get().wrongRepositoryState, repo
+									.getRepositoryState().name()));
 			}
 		} else
 			switch (repo.getRepositoryState()) {
-			case SAFE:
-				if (this.upstreamCommit == null)
-					throw new JGitInternalException(MessageFormat
-							.format(JGitText.get().missingRequiredParameter,
-									"upstream")); //$NON-NLS-1$
-				return;
-			default:
-				throw new WrongRepositoryStateException(MessageFormat.format(
-						JGitText.get().wrongRepositoryState, repo
-								.getRepositoryState().name()));
+				case SAFE:
+					if (this.upstreamCommit == null)
+						throw new JGitInternalException(MessageFormat
+								.format(JGitText.get().missingRequiredParameter,
+										"upstream")); //$NON-NLS-1$
+					return;
+				default:
+					throw new WrongRepositoryStateException(MessageFormat.format(
+							JGitText.get().wrongRepositoryState, repo
+									.getRepositoryState().name()));
 
 			}
 	}
@@ -1324,7 +1324,7 @@ public class RebaseCommand extends GitCommand<RebaseResult> {
 		try {
 			String commitId = origHead != null ? origHead.name() : null;
 			monitor.beginTask(MessageFormat.format(
-					JGitText.get().abortingRebase, commitId),
+							JGitText.get().abortingRebase, commitId),
 					ProgressMonitor.UNKNOWN);
 
 			DirCacheCheckout dco;
@@ -1349,9 +1349,9 @@ public class RebaseCommand extends GitCommand<RebaseResult> {
 		}
 		try {
 			String headName = rebaseState.readFile(HEAD_NAME);
-				monitor.beginTask(MessageFormat.format(
-						JGitText.get().resettingHead, headName),
-						ProgressMonitor.UNKNOWN);
+			monitor.beginTask(MessageFormat.format(
+							JGitText.get().resettingHead, headName),
+					ProgressMonitor.UNKNOWN);
 
 			Result res = null;
 			RefUpdate refUpdate = repo.updateRef(Constants.HEAD, false);
@@ -1365,13 +1365,13 @@ public class RebaseCommand extends GitCommand<RebaseResult> {
 
 			}
 			switch (res) {
-			case FAST_FORWARD:
-			case FORCED:
-			case NO_CHANGE:
-				break;
-			default:
-				throw new JGitInternalException(
-						JGitText.get().abortingRebaseFailed);
+				case FAST_FORWARD:
+				case FORCED:
+				case NO_CHANGE:
+					break;
+				default:
+					throw new JGitInternalException(
+							JGitText.get().abortingRebaseFailed);
 			}
 			boolean stashConflicts = autoStashApply();
 			// cleanup the files
@@ -1424,13 +1424,13 @@ public class RebaseCommand extends GitCommand<RebaseResult> {
 							+ " to " + commit.getName(), false); //$NON-NLS-1$
 			Result res = refUpdate.forceUpdate();
 			switch (res) {
-			case FAST_FORWARD:
-			case NO_CHANGE:
-			case FORCED:
-				break;
-			default:
-				throw new IOException(
-						JGitText.get().couldNotRewindToUpstreamCommit);
+				case FAST_FORWARD:
+				case NO_CHANGE:
+				case FORCED:
+					break;
+				default:
+					throw new IOException(
+							JGitText.get().couldNotRewindToUpstreamCommit);
 			}
 		} finally {
 			walk.close();
@@ -1651,7 +1651,7 @@ public class RebaseCommand extends GitCommand<RebaseResult> {
 			return null;
 
 		Map<String, String> keyValueMap = new HashMap<>();
-		for (int p = 0; p < raw.length;) {
+		for (int p = 0; p < raw.length; ) {
 			int end = RawParseUtils.nextLF(raw, p);
 			if (end == p)
 				break;

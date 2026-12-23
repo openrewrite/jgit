@@ -42,11 +42,11 @@ public class GitDateParser {
 	private static ThreadLocal<Map<Locale, Map<ParseableSimpleDateFormat, SimpleDateFormat>>> formatCache =
 			new ThreadLocal<Map<Locale, Map<ParseableSimpleDateFormat, SimpleDateFormat>>>() {
 
-		@Override
-		protected Map<Locale, Map<ParseableSimpleDateFormat, SimpleDateFormat>> initialValue() {
-			return new HashMap<>();
-		}
-	};
+				@Override
+				protected Map<Locale, Map<ParseableSimpleDateFormat, SimpleDateFormat>> initialValue() {
+					return new HashMap<>();
+				}
+			};
 
 	// Gets an instance of a SimpleDateFormat for the specified locale. If there
 	// is not already an appropriate instance in the (ThreadLocal) cache then
@@ -262,40 +262,40 @@ public class GitDateParser {
 			} catch (NumberFormatException e) {
 				return null;
 			}
-			if (parts[i + 1] == null){
+			if (parts[i + 1] == null) {
 				return null;
 			}
 			switch (parts[i + 1]) {
-			case "year":
-			case "years":
-				cal.add(Calendar.YEAR, -number);
-				break;
-			case "month":
-			case "months":
-				cal.add(Calendar.MONTH, -number);
-				break;
-			case "week":
-			case "weeks":
-				cal.add(Calendar.WEEK_OF_YEAR, -number);
-				break;
-			case "day":
-			case "days":
-				cal.add(Calendar.DATE, -number);
-				break;
-			case "hour":
-			case "hours":
-				cal.add(Calendar.HOUR_OF_DAY, -number);
-				break;
-			case "minute":
-			case "minutes":
-				cal.add(Calendar.MINUTE, -number);
-				break;
-			case "second":
-			case "seconds":
-				cal.add(Calendar.SECOND, -number);
-				break;
-			default:
-				return null;
+				case "year":
+				case "years":
+					cal.add(Calendar.YEAR, -number);
+					break;
+				case "month":
+				case "months":
+					cal.add(Calendar.MONTH, -number);
+					break;
+				case "week":
+				case "weeks":
+					cal.add(Calendar.WEEK_OF_YEAR, -number);
+					break;
+				case "day":
+				case "days":
+					cal.add(Calendar.DATE, -number);
+					break;
+				case "hour":
+				case "hours":
+					cal.add(Calendar.HOUR_OF_DAY, -number);
+					break;
+				case "minute":
+				case "minutes":
+					cal.add(Calendar.MINUTE, -number);
+					break;
+				case "second":
+				case "seconds":
+					cal.add(Calendar.SECOND, -number);
+					break;
+				default:
+					return null;
 			}
 		}
 		return cal.getTime();

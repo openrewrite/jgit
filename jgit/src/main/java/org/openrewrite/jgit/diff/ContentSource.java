@@ -228,12 +228,12 @@ public abstract class ContentSource {
 		 */
 		public long size(DiffEntry.Side side, DiffEntry ent) throws IOException {
 			switch (side) {
-			case OLD:
-				return oldSource.size(ent.oldPath, ent.oldId.toObjectId());
-			case NEW:
-				return newSource.size(ent.newPath, ent.newId.toObjectId());
-			default:
-				throw new IllegalArgumentException();
+				case OLD:
+					return oldSource.size(ent.oldPath, ent.oldId.toObjectId());
+				case NEW:
+					return newSource.size(ent.newPath, ent.newId.toObjectId());
+				default:
+					throw new IllegalArgumentException();
 			}
 		}
 
@@ -253,12 +253,12 @@ public abstract class ContentSource {
 		public ObjectLoader open(DiffEntry.Side side, DiffEntry ent)
 				throws IOException {
 			switch (side) {
-			case OLD:
-				return oldSource.open(ent.oldPath, ent.oldId.toObjectId());
-			case NEW:
-				return newSource.open(ent.newPath, ent.newId.toObjectId());
-			default:
-				throw new IllegalArgumentException();
+				case OLD:
+					return oldSource.open(ent.oldPath, ent.oldId.toObjectId());
+				case NEW:
+					return newSource.open(ent.newPath, ent.newId.toObjectId());
+				default:
+					throw new IllegalArgumentException();
 			}
 		}
 	}

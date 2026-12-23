@@ -130,14 +130,14 @@ public class StashDropCommand extends GitCommand<ObjectId> {
 			update.setNewObjectId(newId);
 			Result result = update.update();
 			switch (result) {
-			case FORCED:
-			case NEW:
-			case NO_CHANGE:
-				return;
-			default:
-				throw new JGitInternalException(MessageFormat.format(
-						JGitText.get().updatingRefFailed, R_STASH, newId,
-						result));
+				case FORCED:
+				case NEW:
+				case NO_CHANGE:
+					return;
+				default:
+					throw new JGitInternalException(MessageFormat.format(
+							JGitText.get().updatingRefFailed, R_STASH, newId,
+							result));
 			}
 		} catch (IOException e) {
 			throw new JGitInternalException(JGitText.get().stashDropFailed, e);
@@ -206,8 +206,8 @@ public class StashDropCommand extends GitCommand<ObjectId> {
 				FileUtils.rename(stashLockFile, stashFile,
 						StandardCopyOption.ATOMIC_MOVE);
 			} catch (IOException e) {
-					throw new JGitInternalException(MessageFormat.format(
-							JGitText.get().renameFileFailed,
+				throw new JGitInternalException(MessageFormat.format(
+								JGitText.get().renameFileFailed,
 								stashLockFile.getPath(), stashFile.getPath()),
 						e);
 			}

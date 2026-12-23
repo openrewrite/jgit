@@ -97,22 +97,22 @@ public class AutoCRLFOutputStream extends OutputStream {
 		for (int i = off; i < off + len; ++i) {
 			final byte c = b[i];
 			switch (c) {
-			case '\r':
-				buf = '\r';
-				break;
-			case '\n':
-				if (buf != '\r') {
-					if (lastw < i) {
-						out.write(b, lastw, i - lastw);
+				case '\r':
+					buf = '\r';
+					break;
+				case '\n':
+					if (buf != '\r') {
+						if (lastw < i) {
+							out.write(b, lastw, i - lastw);
+						}
+						out.write('\r');
+						lastw = i;
 					}
-					out.write('\r');
-					lastw = i;
-				}
-				buf = -1;
-				break;
-			default:
-				buf = -1;
-				break;
+					buf = -1;
+					break;
+				default:
+					buf = -1;
+					break;
 			}
 		}
 		if (lastw < off + len) {

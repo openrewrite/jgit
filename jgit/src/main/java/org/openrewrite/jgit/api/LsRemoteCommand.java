@@ -152,8 +152,8 @@ public class LsRemoteCommand extends
 		checkCallable();
 
 		try (Transport transport = repo != null
-				? Transport.open(repo, remote)
-				: Transport.open(new URIish(remote))) {
+					 ? Transport.open(repo, remote)
+					 : Transport.open(new URIish(remote))) {
 			transport.setOptionUploadPack(uploadPack);
 			configure(transport);
 			Collection<RefSpec> refSpecs = new ArrayList<>(1);

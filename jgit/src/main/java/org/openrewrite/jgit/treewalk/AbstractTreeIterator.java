@@ -364,7 +364,7 @@ public abstract class AbstractTreeIterator {
 
 	private static int alreadyMatch(AbstractTreeIterator a,
 			AbstractTreeIterator b) {
-		for (;;) {
+		for (; ; ) {
 			final AbstractTreeIterator ap = a.parent;
 			final AbstractTreeIterator bp = b.parent;
 			if (ap == null || bp == null)

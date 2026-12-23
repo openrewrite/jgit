@@ -120,15 +120,15 @@ public class UnpackedObject {
 			}
 
 			switch (type) {
-			case Constants.OBJ_COMMIT:
-			case Constants.OBJ_TREE:
-			case Constants.OBJ_BLOB:
-			case Constants.OBJ_TAG:
-				// Acceptable types for a loose object.
-				break;
-			default:
-				throw new CorruptObjectException(id,
-						JGitText.get().corruptObjectInvalidType);
+				case Constants.OBJ_COMMIT:
+				case Constants.OBJ_TREE:
+				case Constants.OBJ_BLOB:
+				case Constants.OBJ_TAG:
+					// Acceptable types for a loose object.
+					break;
+				default:
+					throw new CorruptObjectException(id,
+							JGitText.get().corruptObjectInvalidType);
 			}
 
 			if (path == null && Integer.MAX_VALUE < size) {
@@ -204,7 +204,7 @@ public class UnpackedObject {
 	static void checkValidEndOfStream(InputStream in, Inflater inf,
 			AnyObjectId id, final byte[] buf) throws IOException,
 			CorruptObjectException {
-		for (;;) {
+		for (; ; ) {
 			int r;
 			try {
 				r = inf.inflate(buf);

@@ -177,28 +177,28 @@ public abstract class ObjectBuilder {
 		for (int i = 0; i < length; ++i) {
 			char ch = in.charAt(i);
 			switch (ch) {
-			case '\r':
-				if (i + 1 < length && in.charAt(i + 1) == '\n') {
-					++i;
-				}
-				if (i + 1 < length) {
-					out.write('\n');
-					out.write(' ');
-				}
-				break;
-			case '\n':
-				if (i + 1 < length) {
-					out.write('\n');
-					out.write(' ');
-				}
-				break;
-			default:
-				// sanity check
-				if (ch > 127 && enforceAscii)
-					throw new IllegalArgumentException(MessageFormat
-							.format(JGitText.get().notASCIIString, in));
-				out.write(ch);
-				break;
+				case '\r':
+					if (i + 1 < length && in.charAt(i + 1) == '\n') {
+						++i;
+					}
+					if (i + 1 < length) {
+						out.write('\n');
+						out.write(' ');
+					}
+					break;
+				case '\n':
+					if (i + 1 < length) {
+						out.write('\n');
+						out.write(' ');
+					}
+					break;
+				default:
+					// sanity check
+					if (ch > 127 && enforceAscii)
+						throw new IllegalArgumentException(MessageFormat
+								.format(JGitText.get().notASCIIString, in));
+					out.write(ch);
+					break;
 			}
 		}
 	}

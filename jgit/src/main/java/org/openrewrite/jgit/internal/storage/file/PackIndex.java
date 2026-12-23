@@ -63,8 +63,8 @@ public abstract class PackIndex
 	 */
 	public static PackIndex open(File idxFile) throws IOException {
 		try (SilentFileInputStream fd = new SilentFileInputStream(
-				idxFile)) {
-				return read(fd);
+					 idxFile)) {
+			return read(fd);
 		} catch (IOException ioe) {
 			throw new IOException(
 					MessageFormat.format(JGitText.get().unreadablePackIndex,
@@ -97,10 +97,10 @@ public abstract class PackIndex
 		if (isTOC(hdr)) {
 			final int v = NB.decodeInt32(hdr, 4);
 			switch (v) {
-			case 2:
-				return new PackIndexV2(fd);
-			default:
-				throw new UnsupportedPackIndexVersionException(v);
+				case 2:
+					return new PackIndexV2(fd);
+				default:
+					throw new UnsupportedPackIndexVersionException(v);
 			}
 		}
 		return new PackIndexV1(fd, hdr);

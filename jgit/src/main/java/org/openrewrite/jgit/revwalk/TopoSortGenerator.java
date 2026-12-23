@@ -42,7 +42,7 @@ class TopoSortGenerator extends Generator {
 		pending = new FIFORevQueue(firstParent);
 		outputType = s.outputType() | SORT_TOPO;
 		s.shareFreeList(pending);
-		for (;;) {
+		for (; ; ) {
 			final RevCommit c = s.next();
 			if (c == null) {
 				break;
@@ -70,7 +70,7 @@ class TopoSortGenerator extends Generator {
 	@Override
 	RevCommit next() throws MissingObjectException,
 			IncorrectObjectTypeException, IOException {
-		for (;;) {
+		for (; ; ) {
 			final RevCommit c = pending.next();
 			if (c == null)
 				return null;

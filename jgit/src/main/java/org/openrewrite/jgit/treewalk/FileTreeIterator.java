@@ -123,7 +123,7 @@ public class FileTreeIterator extends WorkingTreeIterator {
 	 * @since 4.3
 	 */
 	public FileTreeIterator(final File root, FS fs, WorkingTreeOptions options,
-							FileModeStrategy fileModeStrategy) {
+			FileModeStrategy fileModeStrategy) {
 		super(options);
 		directory = root;
 		this.fs = fs;

@@ -161,7 +161,7 @@ public abstract class TemporaryBuffer extends OutputStream {
 	 */
 	public void copy(InputStream in) throws IOException {
 		if (blocks != null) {
-			for (;;) {
+			for (; ; ) {
 				Block s = last();
 				if (s.isFull()) {
 					if (reachedInCoreLimit())

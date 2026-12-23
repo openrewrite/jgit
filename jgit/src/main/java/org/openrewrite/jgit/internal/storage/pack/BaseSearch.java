@@ -125,14 +125,14 @@ class BaseSearch {
 
 	private static int modeForType(int typeCode) {
 		switch (typeCode) {
-		case OBJ_TREE:
-			return M_TREE;
+			case OBJ_TREE:
+				return M_TREE;
 
-		case OBJ_BLOB:
-			return M_BLOB;
+			case OBJ_BLOB:
+				return M_BLOB;
 
-		default:
-			return 0;
+			default:
+				return 0;
 		}
 	}
 

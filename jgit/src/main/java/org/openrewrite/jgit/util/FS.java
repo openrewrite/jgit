@@ -268,7 +268,7 @@ public abstract class FS {
 				runnable -> {
 					Thread t = new Thread(runnable,
 							"JGit-FileStoreAttributeReader-" //$NON-NLS-1$
-							+ threadNumber.getAndIncrement());
+									+ threadNumber.getAndIncrement());
 					// Make sure these threads don't prevent application/JVM
 					// shutdown.
 					t.setDaemon(true);
@@ -292,7 +292,7 @@ public abstract class FS {
 				runnable -> {
 					Thread t = new Thread(runnable,
 							"JGit-FileStoreAttributeWriter-" //$NON-NLS-1$
-							+ threadNumber.getAndIncrement());
+									+ threadNumber.getAndIncrement());
 					// Make sure these threads do finish
 					t.setDaemon(false);
 					return t;
@@ -527,7 +527,7 @@ public abstract class FS {
 				FileUtils.mkdirs(parent.toFile(), true);
 			}
 			try (Writer w = new OutputStreamWriter(Files.newOutputStream(p),
-					UTF_8)) {
+						 UTF_8)) {
 				w.write(body);
 			}
 		}
@@ -538,7 +538,7 @@ public abstract class FS {
 		}
 
 		private static Optional<Duration> measureFsTimestampResolution(
-			FileStore s, Path dir) {
+				FileStore s, Path dir) {
 			if (LOG.isDebugEnabled()) {
 				LOG.debug("{}: start measure timestamp resolution {} in {}", //$NON-NLS-1$
 						Thread.currentThread(), s, dir);
@@ -1306,7 +1306,7 @@ public abstract class FS {
 			gobbler.start();
 			String r = null;
 			try (BufferedReader lineRead = new BufferedReader(
-					new InputStreamReader(p.getInputStream(), encoding))) {
+						 new InputStreamReader(p.getInputStream(), encoding))) {
 				r = lineRead.readLine();
 				if (debug) {
 					LOG.debug("readpipe may return '" + r + "'"); //$NON-NLS-1$ //$NON-NLS-2$
@@ -1318,7 +1318,7 @@ public abstract class FS {
 				}
 			}
 
-			for (;;) {
+			for (; ; ) {
 				try {
 					int rc = p.waitFor();
 					gobbler.join();
@@ -1449,7 +1449,7 @@ public abstract class FS {
 		try {
 			v = readPipe(gitExe.getParentFile(),
 					new String[] { gitExe.getPath(), "--version" }, //$NON-NLS-1$
-				Charset.defaultCharset().name());
+					Charset.defaultCharset().name());
 		} catch (CommandFailedException e) {
 			LOG.warn(e.getMessage());
 			return null;
@@ -1754,7 +1754,7 @@ public abstract class FS {
 			return "LockToken [lockCreated=" + isCreated + //$NON-NLS-1$
 					", link=" //$NON-NLS-1$
 					+ (link.isPresent() ? link.get().getFileName() + "]" //$NON-NLS-1$
-							: "<null>]"); //$NON-NLS-1$
+					: "<null>]"); //$NON-NLS-1$
 		}
 	}
 
@@ -1940,7 +1940,7 @@ public abstract class FS {
 		} catch (InterruptedException e) {
 			throw new JGitInternalException(MessageFormat.format(
 					JGitText.get().exceptionHookExecutionInterrupted,
-							hookName), e);
+					hookName), e);
 		}
 	}
 
@@ -2017,14 +2017,14 @@ public abstract class FS {
 			return repository.getDirectory();
 		}
 		switch (hookName) {
-		case "pre-receive": //$NON-NLS-1$
-		case "update": //$NON-NLS-1$
-		case "post-receive": //$NON-NLS-1$
-		case "post-update": //$NON-NLS-1$
-		case "push-to-checkout": //$NON-NLS-1$
-			return repository.getDirectory();
-		default:
-			return repository.getWorkTree();
+			case "pre-receive": //$NON-NLS-1$
+			case "update": //$NON-NLS-1$
+			case "post-receive": //$NON-NLS-1$
+			case "post-update": //$NON-NLS-1$
+			case "push-to-checkout": //$NON-NLS-1$
+				return repository.getDirectory();
+			default:
+				return repository.getWorkTree();
 		}
 	}
 
@@ -2068,7 +2068,7 @@ public abstract class FS {
 			OutputStream outRedirect, OutputStream errRedirect, String stdinArgs)
 			throws IOException, InterruptedException {
 		InputStream in = (stdinArgs == null) ? null : new ByteArrayInputStream(
-						stdinArgs.getBytes(UTF_8));
+				stdinArgs.getBytes(UTF_8));
 		return runProcess(processBuilder, outRedirect, errRedirect, in);
 	}
 

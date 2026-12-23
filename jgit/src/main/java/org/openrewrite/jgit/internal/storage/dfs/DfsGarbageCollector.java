@@ -692,7 +692,7 @@ public class DfsGarbageCollector {
 		}
 
 		try (DfsReftableStack stack = DfsReftableStack.open(ctx, reftablesBefore);
-		     DfsOutputStream out = objdb.writeFile(pack, REFTABLE)) {
+				DfsOutputStream out = objdb.writeFile(pack, REFTABLE)) {
 			ReftableCompactor compact = new ReftableCompactor(out);
 			compact.addAll(stack.readers());
 			compact.setIncludeDeletes(includeDeletes);

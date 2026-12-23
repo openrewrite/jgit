@@ -55,7 +55,7 @@ final class ProtocolV0Parser {
 		boolean isFirst = true;
 		boolean filterReceived = false;
 
-		for (;;) {
+		for (; ; ) {
 			String line;
 			try {
 				line = pckIn.readString();

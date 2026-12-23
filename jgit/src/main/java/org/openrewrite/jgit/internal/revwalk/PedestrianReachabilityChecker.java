@@ -49,14 +49,14 @@ public class PedestrianReachabilityChecker implements ReachabilityChecker {
 	@Override
 	public Optional<RevCommit> areAllReachable(Collection<RevCommit> targets,
 			Stream<RevCommit> starters)
-					throws MissingObjectException, IncorrectObjectTypeException,
-					IOException {
+			throws MissingObjectException, IncorrectObjectTypeException,
+			IOException {
 		walk.reset();
 		if (topoSort) {
 			walk.sort(RevSort.TOPO);
 		}
 
-		for (RevCommit target: targets) {
+		for (RevCommit target : targets) {
 			walk.markStart(target);
 		}
 

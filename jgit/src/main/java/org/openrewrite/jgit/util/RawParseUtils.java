@@ -188,13 +188,13 @@ public final class RawParseUtils {
 				return 0;
 
 			switch (b[ptr]) {
-			case '-':
-				sign = -1;
-				ptr++;
-				break;
-			case '+':
-				ptr++;
-				break;
+				case '-':
+					sign = -1;
+					ptr++;
+					break;
+				case '+':
+					ptr++;
+					break;
 			}
 
 			while (ptr < sz) {
@@ -242,13 +242,13 @@ public final class RawParseUtils {
 				return 0;
 
 			switch (b[ptr]) {
-			case '-':
-				sign = -1;
-				ptr++;
-				break;
-			case '+':
-				ptr++;
-				break;
+				case '-':
+					sign = -1;
+					ptr++;
+					break;
+				case '+':
+					ptr++;
+					break;
 			}
 
 			while (ptr < sz) {
@@ -1015,7 +1015,7 @@ public final class RawParseUtils {
 	 */
 	public static int endOfFooterLineKey(byte[] raw, int ptr) {
 		try {
-			for (;;) {
+			for (; ; ) {
 				final byte c = raw[ptr];
 				if (footerLineKeyChars[c] == 0) {
 					if (c == ':')

@@ -40,12 +40,12 @@ public class AdvertiseRefsHookChain implements AdvertiseRefsHook {
 			if (hook != AdvertiseRefsHook.DEFAULT)
 				newHooks[i++] = hook;
 		switch (i) {
-		case 0:
-			return AdvertiseRefsHook.DEFAULT;
-		case 1:
-			return newHooks[0];
-		default:
-			return new AdvertiseRefsHookChain(newHooks, i);
+			case 0:
+				return AdvertiseRefsHook.DEFAULT;
+			case 1:
+				return newHooks[0];
+			default:
+				return new AdvertiseRefsHookChain(newHooks, i);
 		}
 	}
 

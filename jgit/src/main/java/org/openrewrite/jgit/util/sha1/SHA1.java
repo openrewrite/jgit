@@ -200,91 +200,171 @@ public class SHA1 {
 		int a = h.a, b = h.b, c = h.c, d = h.d, e = h.e;
 
 		// @formatter:off
-		 e += s1(a, b, c, d,w[ 0]);  b = rotateLeft( b, 30);
-		 d += s1(e, a, b, c,w[ 1]);  a = rotateLeft( a, 30);
-		 c += s1(d, e, a, b,w[ 2]);  e = rotateLeft( e, 30);
-		 b += s1(c, d, e, a,w[ 3]);  d = rotateLeft( d, 30);
-		 a += s1(b, c, d, e,w[ 4]);  c = rotateLeft( c, 30);
-		 e += s1(a, b, c, d,w[ 5]);  b = rotateLeft( b, 30);
-		 d += s1(e, a, b, c,w[ 6]);  a = rotateLeft( a, 30);
-		 c += s1(d, e, a, b,w[ 7]);  e = rotateLeft( e, 30);
-		 b += s1(c, d, e, a,w[ 8]);  d = rotateLeft( d, 30);
-		 a += s1(b, c, d, e,w[ 9]);  c = rotateLeft( c, 30);
-		 e += s1(a, b, c, d,w[ 10]);  b = rotateLeft( b, 30);
-		 d += s1(e, a, b, c,w[ 11]);  a = rotateLeft( a, 30);
-		 c += s1(d, e, a, b,w[ 12]);  e = rotateLeft( e, 30);
-		 b += s1(c, d, e, a,w[ 13]);  d = rotateLeft( d, 30);
-		 a += s1(b, c, d, e,w[ 14]);  c = rotateLeft( c, 30);
-		 e += s1(a, b, c, d,w[ 15]);  b = rotateLeft( b, 30);
-		 d += s1(e, a, b, c,w[ 16]);  a = rotateLeft( a, 30);
-		 c += s1(d, e, a, b,w[ 17]);  e = rotateLeft( e, 30);
-		 b += s1(c, d, e, a,w[ 18]);  d = rotateLeft( d, 30);
-		 a += s1(b, c, d, e,w[ 19]);  c = rotateLeft( c, 30);
+		e += s1(a, b, c, d, w[0]);
+		b = rotateLeft(b, 30);
+		d += s1(e, a, b, c, w[1]);
+		a = rotateLeft(a, 30);
+		c += s1(d, e, a, b, w[2]);
+		e = rotateLeft(e, 30);
+		b += s1(c, d, e, a, w[3]);
+		d = rotateLeft(d, 30);
+		a += s1(b, c, d, e, w[4]);
+		c = rotateLeft(c, 30);
+		e += s1(a, b, c, d, w[5]);
+		b = rotateLeft(b, 30);
+		d += s1(e, a, b, c, w[6]);
+		a = rotateLeft(a, 30);
+		c += s1(d, e, a, b, w[7]);
+		e = rotateLeft(e, 30);
+		b += s1(c, d, e, a, w[8]);
+		d = rotateLeft(d, 30);
+		a += s1(b, c, d, e, w[9]);
+		c = rotateLeft(c, 30);
+		e += s1(a, b, c, d, w[10]);
+		b = rotateLeft(b, 30);
+		d += s1(e, a, b, c, w[11]);
+		a = rotateLeft(a, 30);
+		c += s1(d, e, a, b, w[12]);
+		e = rotateLeft(e, 30);
+		b += s1(c, d, e, a, w[13]);
+		d = rotateLeft(d, 30);
+		a += s1(b, c, d, e, w[14]);
+		c = rotateLeft(c, 30);
+		e += s1(a, b, c, d, w[15]);
+		b = rotateLeft(b, 30);
+		d += s1(e, a, b, c, w[16]);
+		a = rotateLeft(a, 30);
+		c += s1(d, e, a, b, w[17]);
+		e = rotateLeft(e, 30);
+		b += s1(c, d, e, a, w[18]);
+		d = rotateLeft(d, 30);
+		a += s1(b, c, d, e, w[19]);
+		c = rotateLeft(c, 30);
 
-		 e += s2(a, b, c, d,w[ 20]);  b = rotateLeft( b, 30);
-		 d += s2(e, a, b, c,w[ 21]);  a = rotateLeft( a, 30);
-		 c += s2(d, e, a, b,w[ 22]);  e = rotateLeft( e, 30);
-		 b += s2(c, d, e, a,w[ 23]);  d = rotateLeft( d, 30);
-		 a += s2(b, c, d, e,w[ 24]);  c = rotateLeft( c, 30);
-		 e += s2(a, b, c, d,w[ 25]);  b = rotateLeft( b, 30);
-		 d += s2(e, a, b, c,w[ 26]);  a = rotateLeft( a, 30);
-		 c += s2(d, e, a, b,w[ 27]);  e = rotateLeft( e, 30);
-		 b += s2(c, d, e, a,w[ 28]);  d = rotateLeft( d, 30);
-		 a += s2(b, c, d, e,w[ 29]);  c = rotateLeft( c, 30);
-		 e += s2(a, b, c, d,w[ 30]);  b = rotateLeft( b, 30);
-		 d += s2(e, a, b, c,w[ 31]);  a = rotateLeft( a, 30);
-		 c += s2(d, e, a, b,w[ 32]);  e = rotateLeft( e, 30);
-		 b += s2(c, d, e, a,w[ 33]);  d = rotateLeft( d, 30);
-		 a += s2(b, c, d, e,w[ 34]);  c = rotateLeft( c, 30);
-		 e += s2(a, b, c, d,w[ 35]);  b = rotateLeft( b, 30);
-		 d += s2(e, a, b, c,w[ 36]);  a = rotateLeft( a, 30);
-		 c += s2(d, e, a, b,w[ 37]);  e = rotateLeft( e, 30);
-		 b += s2(c, d, e, a,w[ 38]);  d = rotateLeft( d, 30);
-		 a += s2(b, c, d, e,w[ 39]);  c = rotateLeft( c, 30);
+		e += s2(a, b, c, d, w[20]);
+		b = rotateLeft(b, 30);
+		d += s2(e, a, b, c, w[21]);
+		a = rotateLeft(a, 30);
+		c += s2(d, e, a, b, w[22]);
+		e = rotateLeft(e, 30);
+		b += s2(c, d, e, a, w[23]);
+		d = rotateLeft(d, 30);
+		a += s2(b, c, d, e, w[24]);
+		c = rotateLeft(c, 30);
+		e += s2(a, b, c, d, w[25]);
+		b = rotateLeft(b, 30);
+		d += s2(e, a, b, c, w[26]);
+		a = rotateLeft(a, 30);
+		c += s2(d, e, a, b, w[27]);
+		e = rotateLeft(e, 30);
+		b += s2(c, d, e, a, w[28]);
+		d = rotateLeft(d, 30);
+		a += s2(b, c, d, e, w[29]);
+		c = rotateLeft(c, 30);
+		e += s2(a, b, c, d, w[30]);
+		b = rotateLeft(b, 30);
+		d += s2(e, a, b, c, w[31]);
+		a = rotateLeft(a, 30);
+		c += s2(d, e, a, b, w[32]);
+		e = rotateLeft(e, 30);
+		b += s2(c, d, e, a, w[33]);
+		d = rotateLeft(d, 30);
+		a += s2(b, c, d, e, w[34]);
+		c = rotateLeft(c, 30);
+		e += s2(a, b, c, d, w[35]);
+		b = rotateLeft(b, 30);
+		d += s2(e, a, b, c, w[36]);
+		a = rotateLeft(a, 30);
+		c += s2(d, e, a, b, w[37]);
+		e = rotateLeft(e, 30);
+		b += s2(c, d, e, a, w[38]);
+		d = rotateLeft(d, 30);
+		a += s2(b, c, d, e, w[39]);
+		c = rotateLeft(c, 30);
 
-		 e += s3(a, b, c, d,w[ 40]);  b = rotateLeft( b, 30);
-		 d += s3(e, a, b, c,w[ 41]);  a = rotateLeft( a, 30);
-		 c += s3(d, e, a, b,w[ 42]);  e = rotateLeft( e, 30);
-		 b += s3(c, d, e, a,w[ 43]);  d = rotateLeft( d, 30);
-		 a += s3(b, c, d, e,w[ 44]);  c = rotateLeft( c, 30);
-		 e += s3(a, b, c, d,w[ 45]);  b = rotateLeft( b, 30);
-		 d += s3(e, a, b, c,w[ 46]);  a = rotateLeft( a, 30);
-		 c += s3(d, e, a, b,w[ 47]);  e = rotateLeft( e, 30);
-		 b += s3(c, d, e, a,w[ 48]);  d = rotateLeft( d, 30);
-		 a += s3(b, c, d, e,w[ 49]);  c = rotateLeft( c, 30);
-		 e += s3(a, b, c, d,w[ 50]);  b = rotateLeft( b, 30);
-		 d += s3(e, a, b, c,w[ 51]);  a = rotateLeft( a, 30);
-		 c += s3(d, e, a, b,w[ 52]);  e = rotateLeft( e, 30);
-		 b += s3(c, d, e, a,w[ 53]);  d = rotateLeft( d, 30);
-		 a += s3(b, c, d, e,w[ 54]);  c = rotateLeft( c, 30);
-		 e += s3(a, b, c, d,w[ 55]);  b = rotateLeft( b, 30);
-		 d += s3(e, a, b, c,w[ 56]);  a = rotateLeft( a, 30);
-		 c += s3(d, e, a, b,w[ 57]);  e = rotateLeft( e, 30);
+		e += s3(a, b, c, d, w[40]);
+		b = rotateLeft(b, 30);
+		d += s3(e, a, b, c, w[41]);
+		a = rotateLeft(a, 30);
+		c += s3(d, e, a, b, w[42]);
+		e = rotateLeft(e, 30);
+		b += s3(c, d, e, a, w[43]);
+		d = rotateLeft(d, 30);
+		a += s3(b, c, d, e, w[44]);
+		c = rotateLeft(c, 30);
+		e += s3(a, b, c, d, w[45]);
+		b = rotateLeft(b, 30);
+		d += s3(e, a, b, c, w[46]);
+		a = rotateLeft(a, 30);
+		c += s3(d, e, a, b, w[47]);
+		e = rotateLeft(e, 30);
+		b += s3(c, d, e, a, w[48]);
+		d = rotateLeft(d, 30);
+		a += s3(b, c, d, e, w[49]);
+		c = rotateLeft(c, 30);
+		e += s3(a, b, c, d, w[50]);
+		b = rotateLeft(b, 30);
+		d += s3(e, a, b, c, w[51]);
+		a = rotateLeft(a, 30);
+		c += s3(d, e, a, b, w[52]);
+		e = rotateLeft(e, 30);
+		b += s3(c, d, e, a, w[53]);
+		d = rotateLeft(d, 30);
+		a += s3(b, c, d, e, w[54]);
+		c = rotateLeft(c, 30);
+		e += s3(a, b, c, d, w[55]);
+		b = rotateLeft(b, 30);
+		d += s3(e, a, b, c, w[56]);
+		a = rotateLeft(a, 30);
+		c += s3(d, e, a, b, w[57]);
+		e = rotateLeft(e, 30);
 		state58.save(a, b, c, d, e);
-		 b += s3(c, d, e, a,w[ 58]);  d = rotateLeft( d, 30);
-		 a += s3(b, c, d, e,w[ 59]);  c = rotateLeft( c, 30);
+		b += s3(c, d, e, a, w[58]);
+		d = rotateLeft(d, 30);
+		a += s3(b, c, d, e, w[59]);
+		c = rotateLeft(c, 30);
 
-		 e += s4(a, b, c, d,w[ 60]);  b = rotateLeft( b, 30);
-		 d += s4(e, a, b, c,w[ 61]);  a = rotateLeft( a, 30);
-		 c += s4(d, e, a, b,w[ 62]);  e = rotateLeft( e, 30);
-		 b += s4(c, d, e, a,w[ 63]);  d = rotateLeft( d, 30);
-		 a += s4(b, c, d, e,w[ 64]);  c = rotateLeft( c, 30);
+		e += s4(a, b, c, d, w[60]);
+		b = rotateLeft(b, 30);
+		d += s4(e, a, b, c, w[61]);
+		a = rotateLeft(a, 30);
+		c += s4(d, e, a, b, w[62]);
+		e = rotateLeft(e, 30);
+		b += s4(c, d, e, a, w[63]);
+		d = rotateLeft(d, 30);
+		a += s4(b, c, d, e, w[64]);
+		c = rotateLeft(c, 30);
 		state65.save(a, b, c, d, e);
-		 e += s4(a, b, c, d,w[ 65]);  b = rotateLeft( b, 30);
-		 d += s4(e, a, b, c,w[ 66]);  a = rotateLeft( a, 30);
-		 c += s4(d, e, a, b,w[ 67]);  e = rotateLeft( e, 30);
-		 b += s4(c, d, e, a,w[ 68]);  d = rotateLeft( d, 30);
-		 a += s4(b, c, d, e,w[ 69]);  c = rotateLeft( c, 30);
-		 e += s4(a, b, c, d,w[ 70]);  b = rotateLeft( b, 30);
-		 d += s4(e, a, b, c,w[ 71]);  a = rotateLeft( a, 30);
-		 c += s4(d, e, a, b,w[ 72]);  e = rotateLeft( e, 30);
-		 b += s4(c, d, e, a,w[ 73]);  d = rotateLeft( d, 30);
-		 a += s4(b, c, d, e,w[ 74]);  c = rotateLeft( c, 30);
-		 e += s4(a, b, c, d,w[ 75]);  b = rotateLeft( b, 30);
-		 d += s4(e, a, b, c,w[ 76]);  a = rotateLeft( a, 30);
-		 c += s4(d, e, a, b,w[ 77]);  e = rotateLeft( e, 30);
-		 b += s4(c, d, e, a,w[ 78]);  d = rotateLeft( d, 30);
-		 a += s4(b, c, d, e,w[ 79]);  c = rotateLeft( c, 30);
+		e += s4(a, b, c, d, w[65]);
+		b = rotateLeft(b, 30);
+		d += s4(e, a, b, c, w[66]);
+		a = rotateLeft(a, 30);
+		c += s4(d, e, a, b, w[67]);
+		e = rotateLeft(e, 30);
+		b += s4(c, d, e, a, w[68]);
+		d = rotateLeft(d, 30);
+		a += s4(b, c, d, e, w[69]);
+		c = rotateLeft(c, 30);
+		e += s4(a, b, c, d, w[70]);
+		b = rotateLeft(b, 30);
+		d += s4(e, a, b, c, w[71]);
+		a = rotateLeft(a, 30);
+		c += s4(d, e, a, b, w[72]);
+		e = rotateLeft(e, 30);
+		b += s4(c, d, e, a, w[73]);
+		d = rotateLeft(d, 30);
+		a += s4(b, c, d, e, w[74]);
+		c = rotateLeft(c, 30);
+		e += s4(a, b, c, d, w[75]);
+		b = rotateLeft(b, 30);
+		d += s4(e, a, b, c, w[76]);
+		a = rotateLeft(a, 30);
+		c += s4(d, e, a, b, w[77]);
+		e = rotateLeft(e, 30);
+		b += s4(c, d, e, a, w[78]);
+		d = rotateLeft(d, 30);
+		a += s4(b, c, d, e, w[79]);
+		c = rotateLeft(c, 30);
 
 		// @formatter:on
 		h.save(h.a + a, h.b + b, h.c + c, h.d + d, h.e + e);
@@ -293,117 +373,382 @@ public class SHA1 {
 	private void recompress(int t) {
 		State s;
 		switch (t) {
-		case 58:
-			s = state58;
-			break;
-		case 65:
-			s = state65;
-			break;
-		default:
-			throw new IllegalStateException();
+			case 58:
+				s = state58;
+				break;
+			case 65:
+				s = state65;
+				break;
+			default:
+				throw new IllegalStateException();
 		}
 		int a = s.a, b = s.b, c = s.c, d = s.d, e = s.e;
 
 		// @formatter:off
-	  if (t == 65) {
-		{ c = rotateRight( c, 30);  a -= s4(b, c, d, e,w2[ 64]);}
-		{ d = rotateRight( d, 30);  b -= s4(c, d, e, a,w2[ 63]);}
-		{ e = rotateRight( e, 30);  c -= s4(d, e, a, b,w2[ 62]);}
-		{ a = rotateRight( a, 30);  d -= s4(e, a, b, c,w2[ 61]);}
-		{ b = rotateRight( b, 30);  e -= s4(a, b, c, d,w2[ 60]);}
+		if (t == 65) {
+			{
+				c = rotateRight(c, 30);
+				a -= s4(b, c, d, e, w2[64]);
+			}
+			{
+				d = rotateRight(d, 30);
+				b -= s4(c, d, e, a, w2[63]);
+			}
+			{
+				e = rotateRight(e, 30);
+				c -= s4(d, e, a, b, w2[62]);
+			}
+			{
+				a = rotateRight(a, 30);
+				d -= s4(e, a, b, c, w2[61]);
+			}
+			{
+				b = rotateRight(b, 30);
+				e -= s4(a, b, c, d, w2[60]);
+			}
 
-		{ c = rotateRight( c, 30);  a -= s3(b, c, d, e,w2[ 59]);}
-		{ d = rotateRight( d, 30);  b -= s3(c, d, e, a,w2[ 58]);}
-	  }
-		{ e = rotateRight( e, 30);  c -= s3(d, e, a, b,w2[ 57]);}
-		{ a = rotateRight( a, 30);  d -= s3(e, a, b, c,w2[ 56]);}
-		{ b = rotateRight( b, 30);  e -= s3(a, b, c, d,w2[ 55]);}
-		{ c = rotateRight( c, 30);  a -= s3(b, c, d, e,w2[ 54]);}
-		{ d = rotateRight( d, 30);  b -= s3(c, d, e, a,w2[ 53]);}
-		{ e = rotateRight( e, 30);  c -= s3(d, e, a, b,w2[ 52]);}
-		{ a = rotateRight( a, 30);  d -= s3(e, a, b, c,w2[ 51]);}
-		{ b = rotateRight( b, 30);  e -= s3(a, b, c, d,w2[ 50]);}
-		{ c = rotateRight( c, 30);  a -= s3(b, c, d, e,w2[ 49]);}
-		{ d = rotateRight( d, 30);  b -= s3(c, d, e, a,w2[ 48]);}
-		{ e = rotateRight( e, 30);  c -= s3(d, e, a, b,w2[ 47]);}
-		{ a = rotateRight( a, 30);  d -= s3(e, a, b, c,w2[ 46]);}
-		{ b = rotateRight( b, 30);  e -= s3(a, b, c, d,w2[ 45]);}
-		{ c = rotateRight( c, 30);  a -= s3(b, c, d, e,w2[ 44]);}
-		{ d = rotateRight( d, 30);  b -= s3(c, d, e, a,w2[ 43]);}
-		{ e = rotateRight( e, 30);  c -= s3(d, e, a, b,w2[ 42]);}
-		{ a = rotateRight( a, 30);  d -= s3(e, a, b, c,w2[ 41]);}
-		{ b = rotateRight( b, 30);  e -= s3(a, b, c, d,w2[ 40]);}
+			{
+				c = rotateRight(c, 30);
+				a -= s3(b, c, d, e, w2[59]);
+			}
+			{
+				d = rotateRight(d, 30);
+				b -= s3(c, d, e, a, w2[58]);
+			}
+		}
+		{
+			e = rotateRight(e, 30);
+			c -= s3(d, e, a, b, w2[57]);
+		}
+		{
+			a = rotateRight(a, 30);
+			d -= s3(e, a, b, c, w2[56]);
+		}
+		{
+			b = rotateRight(b, 30);
+			e -= s3(a, b, c, d, w2[55]);
+		}
+		{
+			c = rotateRight(c, 30);
+			a -= s3(b, c, d, e, w2[54]);
+		}
+		{
+			d = rotateRight(d, 30);
+			b -= s3(c, d, e, a, w2[53]);
+		}
+		{
+			e = rotateRight(e, 30);
+			c -= s3(d, e, a, b, w2[52]);
+		}
+		{
+			a = rotateRight(a, 30);
+			d -= s3(e, a, b, c, w2[51]);
+		}
+		{
+			b = rotateRight(b, 30);
+			e -= s3(a, b, c, d, w2[50]);
+		}
+		{
+			c = rotateRight(c, 30);
+			a -= s3(b, c, d, e, w2[49]);
+		}
+		{
+			d = rotateRight(d, 30);
+			b -= s3(c, d, e, a, w2[48]);
+		}
+		{
+			e = rotateRight(e, 30);
+			c -= s3(d, e, a, b, w2[47]);
+		}
+		{
+			a = rotateRight(a, 30);
+			d -= s3(e, a, b, c, w2[46]);
+		}
+		{
+			b = rotateRight(b, 30);
+			e -= s3(a, b, c, d, w2[45]);
+		}
+		{
+			c = rotateRight(c, 30);
+			a -= s3(b, c, d, e, w2[44]);
+		}
+		{
+			d = rotateRight(d, 30);
+			b -= s3(c, d, e, a, w2[43]);
+		}
+		{
+			e = rotateRight(e, 30);
+			c -= s3(d, e, a, b, w2[42]);
+		}
+		{
+			a = rotateRight(a, 30);
+			d -= s3(e, a, b, c, w2[41]);
+		}
+		{
+			b = rotateRight(b, 30);
+			e -= s3(a, b, c, d, w2[40]);
+		}
 
-		{ c = rotateRight( c, 30);  a -= s2(b, c, d, e,w2[ 39]);}
-		{ d = rotateRight( d, 30);  b -= s2(c, d, e, a,w2[ 38]);}
-		{ e = rotateRight( e, 30);  c -= s2(d, e, a, b,w2[ 37]);}
-		{ a = rotateRight( a, 30);  d -= s2(e, a, b, c,w2[ 36]);}
-		{ b = rotateRight( b, 30);  e -= s2(a, b, c, d,w2[ 35]);}
-		{ c = rotateRight( c, 30);  a -= s2(b, c, d, e,w2[ 34]);}
-		{ d = rotateRight( d, 30);  b -= s2(c, d, e, a,w2[ 33]);}
-		{ e = rotateRight( e, 30);  c -= s2(d, e, a, b,w2[ 32]);}
-		{ a = rotateRight( a, 30);  d -= s2(e, a, b, c,w2[ 31]);}
-		{ b = rotateRight( b, 30);  e -= s2(a, b, c, d,w2[ 30]);}
-		{ c = rotateRight( c, 30);  a -= s2(b, c, d, e,w2[ 29]);}
-		{ d = rotateRight( d, 30);  b -= s2(c, d, e, a,w2[ 28]);}
-		{ e = rotateRight( e, 30);  c -= s2(d, e, a, b,w2[ 27]);}
-		{ a = rotateRight( a, 30);  d -= s2(e, a, b, c,w2[ 26]);}
-		{ b = rotateRight( b, 30);  e -= s2(a, b, c, d,w2[ 25]);}
-		{ c = rotateRight( c, 30);  a -= s2(b, c, d, e,w2[ 24]);}
-		{ d = rotateRight( d, 30);  b -= s2(c, d, e, a,w2[ 23]);}
-		{ e = rotateRight( e, 30);  c -= s2(d, e, a, b,w2[ 22]);}
-		{ a = rotateRight( a, 30);  d -= s2(e, a, b, c,w2[ 21]);}
-		{ b = rotateRight( b, 30);  e -= s2(a, b, c, d,w2[ 20]);}
+		{
+			c = rotateRight(c, 30);
+			a -= s2(b, c, d, e, w2[39]);
+		}
+		{
+			d = rotateRight(d, 30);
+			b -= s2(c, d, e, a, w2[38]);
+		}
+		{
+			e = rotateRight(e, 30);
+			c -= s2(d, e, a, b, w2[37]);
+		}
+		{
+			a = rotateRight(a, 30);
+			d -= s2(e, a, b, c, w2[36]);
+		}
+		{
+			b = rotateRight(b, 30);
+			e -= s2(a, b, c, d, w2[35]);
+		}
+		{
+			c = rotateRight(c, 30);
+			a -= s2(b, c, d, e, w2[34]);
+		}
+		{
+			d = rotateRight(d, 30);
+			b -= s2(c, d, e, a, w2[33]);
+		}
+		{
+			e = rotateRight(e, 30);
+			c -= s2(d, e, a, b, w2[32]);
+		}
+		{
+			a = rotateRight(a, 30);
+			d -= s2(e, a, b, c, w2[31]);
+		}
+		{
+			b = rotateRight(b, 30);
+			e -= s2(a, b, c, d, w2[30]);
+		}
+		{
+			c = rotateRight(c, 30);
+			a -= s2(b, c, d, e, w2[29]);
+		}
+		{
+			d = rotateRight(d, 30);
+			b -= s2(c, d, e, a, w2[28]);
+		}
+		{
+			e = rotateRight(e, 30);
+			c -= s2(d, e, a, b, w2[27]);
+		}
+		{
+			a = rotateRight(a, 30);
+			d -= s2(e, a, b, c, w2[26]);
+		}
+		{
+			b = rotateRight(b, 30);
+			e -= s2(a, b, c, d, w2[25]);
+		}
+		{
+			c = rotateRight(c, 30);
+			a -= s2(b, c, d, e, w2[24]);
+		}
+		{
+			d = rotateRight(d, 30);
+			b -= s2(c, d, e, a, w2[23]);
+		}
+		{
+			e = rotateRight(e, 30);
+			c -= s2(d, e, a, b, w2[22]);
+		}
+		{
+			a = rotateRight(a, 30);
+			d -= s2(e, a, b, c, w2[21]);
+		}
+		{
+			b = rotateRight(b, 30);
+			e -= s2(a, b, c, d, w2[20]);
+		}
 
-		{ c = rotateRight( c, 30);  a -= s1(b, c, d, e,w2[ 19]);}
-		{ d = rotateRight( d, 30);  b -= s1(c, d, e, a,w2[ 18]);}
-		{ e = rotateRight( e, 30);  c -= s1(d, e, a, b,w2[ 17]);}
-		{ a = rotateRight( a, 30);  d -= s1(e, a, b, c,w2[ 16]);}
-		{ b = rotateRight( b, 30);  e -= s1(a, b, c, d,w2[ 15]);}
-		{ c = rotateRight( c, 30);  a -= s1(b, c, d, e,w2[ 14]);}
-		{ d = rotateRight( d, 30);  b -= s1(c, d, e, a,w2[ 13]);}
-		{ e = rotateRight( e, 30);  c -= s1(d, e, a, b,w2[ 12]);}
-		{ a = rotateRight( a, 30);  d -= s1(e, a, b, c,w2[ 11]);}
-		{ b = rotateRight( b, 30);  e -= s1(a, b, c, d,w2[ 10]);}
-		{ c = rotateRight( c, 30);  a -= s1(b, c, d, e,w2[ 9]);}
-		{ d = rotateRight( d, 30);  b -= s1(c, d, e, a,w2[ 8]);}
-		{ e = rotateRight( e, 30);  c -= s1(d, e, a, b,w2[ 7]);}
-		{ a = rotateRight( a, 30);  d -= s1(e, a, b, c,w2[ 6]);}
-		{ b = rotateRight( b, 30);  e -= s1(a, b, c, d,w2[ 5]);}
-		{ c = rotateRight( c, 30);  a -= s1(b, c, d, e,w2[ 4]);}
-		{ d = rotateRight( d, 30);  b -= s1(c, d, e, a,w2[ 3]);}
-		{ e = rotateRight( e, 30);  c -= s1(d, e, a, b,w2[ 2]);}
-		{ a = rotateRight( a, 30);  d -= s1(e, a, b, c,w2[ 1]);}
-		{ b = rotateRight( b, 30);  e -= s1(a, b, c, d,w2[ 0]);}
+		{
+			c = rotateRight(c, 30);
+			a -= s1(b, c, d, e, w2[19]);
+		}
+		{
+			d = rotateRight(d, 30);
+			b -= s1(c, d, e, a, w2[18]);
+		}
+		{
+			e = rotateRight(e, 30);
+			c -= s1(d, e, a, b, w2[17]);
+		}
+		{
+			a = rotateRight(a, 30);
+			d -= s1(e, a, b, c, w2[16]);
+		}
+		{
+			b = rotateRight(b, 30);
+			e -= s1(a, b, c, d, w2[15]);
+		}
+		{
+			c = rotateRight(c, 30);
+			a -= s1(b, c, d, e, w2[14]);
+		}
+		{
+			d = rotateRight(d, 30);
+			b -= s1(c, d, e, a, w2[13]);
+		}
+		{
+			e = rotateRight(e, 30);
+			c -= s1(d, e, a, b, w2[12]);
+		}
+		{
+			a = rotateRight(a, 30);
+			d -= s1(e, a, b, c, w2[11]);
+		}
+		{
+			b = rotateRight(b, 30);
+			e -= s1(a, b, c, d, w2[10]);
+		}
+		{
+			c = rotateRight(c, 30);
+			a -= s1(b, c, d, e, w2[9]);
+		}
+		{
+			d = rotateRight(d, 30);
+			b -= s1(c, d, e, a, w2[8]);
+		}
+		{
+			e = rotateRight(e, 30);
+			c -= s1(d, e, a, b, w2[7]);
+		}
+		{
+			a = rotateRight(a, 30);
+			d -= s1(e, a, b, c, w2[6]);
+		}
+		{
+			b = rotateRight(b, 30);
+			e -= s1(a, b, c, d, w2[5]);
+		}
+		{
+			c = rotateRight(c, 30);
+			a -= s1(b, c, d, e, w2[4]);
+		}
+		{
+			d = rotateRight(d, 30);
+			b -= s1(c, d, e, a, w2[3]);
+		}
+		{
+			e = rotateRight(e, 30);
+			c -= s1(d, e, a, b, w2[2]);
+		}
+		{
+			a = rotateRight(a, 30);
+			d -= s1(e, a, b, c, w2[1]);
+		}
+		{
+			b = rotateRight(b, 30);
+			e -= s1(a, b, c, d, w2[0]);
+		}
 
 		hIn.save(a, b, c, d, e);
-		a = s.a; b = s.b; c = s.c; d = s.d; e = s.e;
+		a = s.a;
+		b = s.b;
+		c = s.c;
+		d = s.d;
+		e = s.e;
 
-	  if (t == 58) {
-		{ b += s3(c, d, e, a,w2[ 58]);  d = rotateLeft( d, 30);}
-		{ a += s3(b, c, d, e,w2[ 59]);  c = rotateLeft( c, 30);}
+		if (t == 58) {
+			{
+				b += s3(c, d, e, a, w2[58]);
+				d = rotateLeft(d, 30);
+			}
+			{
+				a += s3(b, c, d, e, w2[59]);
+				c = rotateLeft(c, 30);
+			}
 
-		{ e += s4(a, b, c, d,w2[ 60]);  b = rotateLeft( b, 30);}
-		{ d += s4(e, a, b, c,w2[ 61]);  a = rotateLeft( a, 30);}
-		{ c += s4(d, e, a, b,w2[ 62]);  e = rotateLeft( e, 30);}
-		{ b += s4(c, d, e, a,w2[ 63]);  d = rotateLeft( d, 30);}
-		{ a += s4(b, c, d, e,w2[ 64]);  c = rotateLeft( c, 30);}
-	  }
-		{ e += s4(a, b, c, d,w2[ 65]);  b = rotateLeft( b, 30);}
-		{ d += s4(e, a, b, c,w2[ 66]);  a = rotateLeft( a, 30);}
-		{ c += s4(d, e, a, b,w2[ 67]);  e = rotateLeft( e, 30);}
-		{ b += s4(c, d, e, a,w2[ 68]);  d = rotateLeft( d, 30);}
-		{ a += s4(b, c, d, e,w2[ 69]);  c = rotateLeft( c, 30);}
-		{ e += s4(a, b, c, d,w2[ 70]);  b = rotateLeft( b, 30);}
-		{ d += s4(e, a, b, c,w2[ 71]);  a = rotateLeft( a, 30);}
-		{ c += s4(d, e, a, b,w2[ 72]);  e = rotateLeft( e, 30);}
-		{ b += s4(c, d, e, a,w2[ 73]);  d = rotateLeft( d, 30);}
-		{ a += s4(b, c, d, e,w2[ 74]);  c = rotateLeft( c, 30);}
-		{ e += s4(a, b, c, d,w2[ 75]);  b = rotateLeft( b, 30);}
-		{ d += s4(e, a, b, c,w2[ 76]);  a = rotateLeft( a, 30);}
-		{ c += s4(d, e, a, b,w2[ 77]);  e = rotateLeft( e, 30);}
-		{ b += s4(c, d, e, a,w2[ 78]);  d = rotateLeft( d, 30);}
-		{ a += s4(b, c, d, e,w2[ 79]);  c = rotateLeft( c, 30);}
+			{
+				e += s4(a, b, c, d, w2[60]);
+				b = rotateLeft(b, 30);
+			}
+			{
+				d += s4(e, a, b, c, w2[61]);
+				a = rotateLeft(a, 30);
+			}
+			{
+				c += s4(d, e, a, b, w2[62]);
+				e = rotateLeft(e, 30);
+			}
+			{
+				b += s4(c, d, e, a, w2[63]);
+				d = rotateLeft(d, 30);
+			}
+			{
+				a += s4(b, c, d, e, w2[64]);
+				c = rotateLeft(c, 30);
+			}
+		}
+		{
+			e += s4(a, b, c, d, w2[65]);
+			b = rotateLeft(b, 30);
+		}
+		{
+			d += s4(e, a, b, c, w2[66]);
+			a = rotateLeft(a, 30);
+		}
+		{
+			c += s4(d, e, a, b, w2[67]);
+			e = rotateLeft(e, 30);
+		}
+		{
+			b += s4(c, d, e, a, w2[68]);
+			d = rotateLeft(d, 30);
+		}
+		{
+			a += s4(b, c, d, e, w2[69]);
+			c = rotateLeft(c, 30);
+		}
+		{
+			e += s4(a, b, c, d, w2[70]);
+			b = rotateLeft(b, 30);
+		}
+		{
+			d += s4(e, a, b, c, w2[71]);
+			a = rotateLeft(a, 30);
+		}
+		{
+			c += s4(d, e, a, b, w2[72]);
+			e = rotateLeft(e, 30);
+		}
+		{
+			b += s4(c, d, e, a, w2[73]);
+			d = rotateLeft(d, 30);
+		}
+		{
+			a += s4(b, c, d, e, w2[74]);
+			c = rotateLeft(c, 30);
+		}
+		{
+			e += s4(a, b, c, d, w2[75]);
+			b = rotateLeft(b, 30);
+		}
+		{
+			d += s4(e, a, b, c, w2[76]);
+			a = rotateLeft(a, 30);
+		}
+		{
+			c += s4(d, e, a, b, w2[77]);
+			e = rotateLeft(e, 30);
+		}
+		{
+			b += s4(c, d, e, a, w2[78]);
+			d = rotateLeft(d, 30);
+		}
+		{
+			a += s4(b, c, d, e, w2[79]);
+			c = rotateLeft(c, 30);
+		}
 
 		// @formatter:on
 		hTmp.save(hIn.a + a, hIn.b + b, hIn.c + c, hIn.d + d, hIn.e + e);

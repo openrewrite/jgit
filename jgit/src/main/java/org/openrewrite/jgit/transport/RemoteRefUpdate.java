@@ -162,7 +162,7 @@ public class RemoteRefUpdate {
 			final String localName, final ObjectId expectedOldObjectId)
 			throws IOException {
 		this(localDb, srcRef, srcRef != null ? localDb.resolve(srcRef)
-				: ObjectId.zeroId(), remoteName, forceUpdate, localName,
+						: ObjectId.zeroId(), remoteName, forceUpdate, localName,
 				expectedOldObjectId);
 	}
 
@@ -289,8 +289,8 @@ public class RemoteRefUpdate {
 					remoteName,
 					localName,
 					localUpdate.getOldObjectId() != null
-						? localUpdate.getOldObjectId()
-						: ObjectId.zeroId(),
+							? localUpdate.getOldObjectId()
+							: ObjectId.zeroId(),
 					newObjectId);
 		} else
 			trackingRefUpdate = null;
@@ -485,7 +485,7 @@ public class RemoteRefUpdate {
 				+ status
 				+ ", "
 				+ (expectedOldObjectId != null ? expectedOldObjectId.name()
-						: "(null)") + "..."
+				: "(null)") + "..."
 				+ (newObjectId != null ? newObjectId.name() : "(null)")
 				+ (fastForward ? ", fastForward" : "")
 				+ ", srcRef=" + srcRef

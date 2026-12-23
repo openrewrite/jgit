@@ -102,7 +102,7 @@ class ConfigSnapshot {
 			return null;
 		int end = end(s, idx, section, subsection, name);
 		String[] r = new String[end - idx];
-		for (int i = 0; idx < end;)
+		for (int i = 0; idx < end; )
 			r[i++] = s.get(idx++).value;
 		return r;
 	}

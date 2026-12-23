@@ -150,30 +150,30 @@ public class RebaseTodoFile {
 		int tokenCount = 0;
 		while (tokenCount < 3 && nextSpace <= lineEnd) {
 			switch (tokenCount) {
-			case 0:
-				String actionToken = new String(buf, tokenBegin,
-						nextSpace - tokenBegin - 1, UTF_8);
-				tokenBegin = nextSpace;
-				action = RebaseTodoLine.Action.parse(actionToken);
-				if (action == null)
-					return null; // parsing failed
-				break;
-			case 1:
-				nextSpace = RawParseUtils.next(buf, tokenBegin, ' ');
-				String commitToken;
-				if (nextSpace > lineEnd + 1) {
-					commitToken = new String(buf, tokenBegin,
-							lineEnd - tokenBegin + 1, UTF_8);
-				} else {
-					commitToken = new String(buf, tokenBegin,
+				case 0:
+					String actionToken = new String(buf, tokenBegin,
 							nextSpace - tokenBegin - 1, UTF_8);
-				}
-				tokenBegin = nextSpace;
-				commit = AbbreviatedObjectId.fromString(commitToken);
-				break;
-			case 2:
-				return new RebaseTodoLine(action, commit,
-						RawParseUtils.decode(buf, tokenBegin, 1 + lineEnd));
+					tokenBegin = nextSpace;
+					action = RebaseTodoLine.Action.parse(actionToken);
+					if (action == null)
+						return null; // parsing failed
+					break;
+				case 1:
+					nextSpace = RawParseUtils.next(buf, tokenBegin, ' ');
+					String commitToken;
+					if (nextSpace > lineEnd + 1) {
+						commitToken = new String(buf, tokenBegin,
+								lineEnd - tokenBegin + 1, UTF_8);
+					} else {
+						commitToken = new String(buf, tokenBegin,
+								nextSpace - tokenBegin - 1, UTF_8);
+					}
+					tokenBegin = nextSpace;
+					commit = AbbreviatedObjectId.fromString(commitToken);
+					break;
+				case 2:
+					return new RebaseTodoLine(action, commit,
+							RawParseUtils.decode(buf, tokenBegin, 1 + lineEnd));
 			}
 			tokenCount++;
 		}
@@ -197,7 +197,7 @@ public class RebaseTodoFile {
 	public void writeRebaseTodoFile(String path, List<RebaseTodoLine> steps,
 			boolean append) throws IOException {
 		try (OutputStream fw = new BufferedOutputStream(new FileOutputStream(
-				new File(repo.getDirectory(), path), append))) {
+					 new File(repo.getDirectory(), path), append))) {
 			StringBuilder sb = new StringBuilder();
 			for (RebaseTodoLine step : steps) {
 				sb.setLength(0);

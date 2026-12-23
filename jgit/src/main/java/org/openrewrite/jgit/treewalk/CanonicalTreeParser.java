@@ -152,7 +152,7 @@ public class CanonicalTreeParser extends AbstractTreeIterator {
 	 */
 	public CanonicalTreeParser next() {
 		CanonicalTreeParser p = this;
-		for (;;) {
+		for (; ; ) {
 			if (p.nextPtr == p.raw.length) {
 				// This parser has reached EOF, return to the parent.
 				if (p.parent == null) {
@@ -342,7 +342,7 @@ public class CanonicalTreeParser extends AbstractTreeIterator {
 		int ptr = currPtr;
 		byte c = raw[ptr++];
 		int tmp = c - '0';
-		for (;;) {
+		for (; ; ) {
 			c = raw[ptr++];
 			if (' ' == c)
 				break;
@@ -352,7 +352,7 @@ public class CanonicalTreeParser extends AbstractTreeIterator {
 		mode = tmp;
 
 		tmp = pathOffset;
-		for (;; tmp++) {
+		for (; ; tmp++) {
 			c = raw[ptr++];
 			if (c == 0) {
 				break;
@@ -406,6 +406,6 @@ public class CanonicalTreeParser extends AbstractTreeIterator {
 	}
 
 	private static AttributesNode noAttributes() {
-		return new AttributesNode(Collections.<AttributesRule> emptyList());
+		return new AttributesNode(Collections.<AttributesRule>emptyList());
 	}
 }

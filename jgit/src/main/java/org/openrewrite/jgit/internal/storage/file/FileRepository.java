@@ -164,7 +164,7 @@ public class FileRepository extends Repository {
 			throw new IOException(e.getMessage(), e);
 		}
 		repoConfig = new FileBasedConfig(userConfig, getFS().resolve(
-				getDirectory(), Constants.CONFIG),
+						getDirectory(), Constants.CONFIG),
 				getFS());
 		loadRepoConfig();
 
@@ -513,7 +513,7 @@ public class FileRepository extends Repository {
 		if (refs instanceof FileReftableDatabase) {
 			// Cannot use findRef: reftable stores log data for deleted or renamed
 			// branches.
-			return ((FileReftableDatabase)refs).getReflogReader(refName);
+			return ((FileReftableDatabase) refs).getReflogReader(refName);
 		}
 
 		// TODO: use exactRef here, which offers more predictable and therefore preferable
@@ -623,7 +623,7 @@ public class FileRepository extends Repository {
 		File packedRefs = new File(getDirectory(), Constants.PACKED_REFS);
 		if (packedRefs.exists()) {
 			throw new IOException(MessageFormat.format(JGitText.get().fileAlreadyExists,
-				packedRefs.getName()));
+					packedRefs.getName()));
 		}
 
 		File refsFile = new File(getDirectory(), "refs"); //$NON-NLS-1$
@@ -636,7 +636,7 @@ public class FileRepository extends Repository {
 		refsHeadsFile.delete();
 		// RefDirectory wants to create the refs/ directory from scratch, so
 		// remove that too.
-			refsFile.delete();
+		refsFile.delete();
 		// remove HEAD so its previous invalid value doesn't cause issues.
 		headFile.delete();
 
@@ -659,12 +659,12 @@ public class FileRepository extends Repository {
 
 			if (writeLogs) {
 				List<ReflogEntry> logs = oldDb.getReflogReader(r.getName())
-					.getReverseEntries();
+						.getReverseEntries();
 				Collections.reverse(logs);
 				for (ReflogEntry e : logs) {
 					logWriter.log(r.getName(), e);
 				}
-		}
+			}
 		}
 
 		try (RevWalk rw = new RevWalk(this)) {
@@ -755,7 +755,7 @@ public class FileRepository extends Repository {
 			}
 			for (String r : additional) {
 				FileUtils.rename(new File(getDirectory(), r),
-					new File(getDirectory(), r + ".old"));
+						new File(getDirectory(), r + ".old"));
 			}
 		} else {
 			FileUtils.delete(packedRefs, FileUtils.SKIP_MISSING);

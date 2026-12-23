@@ -92,7 +92,7 @@ public abstract class RefAdvertiser {
 			str.getChars(0, n, chArr, 0);
 			chBuf.position(0).limit(n);
 			utf8.reset();
-			for (;;) {
+			for (; ; ) {
 				CoderResult cr = utf8.encode(chBuf, binBuf, true);
 				if (cr.isOverflow()) {
 					grow();
@@ -290,7 +290,7 @@ public abstract class RefAdvertiser {
 			if (useProtocolV2) {
 				String symrefPart = symrefs.containsKey(ref.getName())
 						? (' ' + REF_ATTR_SYMREF_TARGET
-								+ symrefs.get(ref.getName()))
+						+ symrefs.get(ref.getName()))
 						: ""; //$NON-NLS-1$
 				String peelPart = ""; //$NON-NLS-1$
 				if (derefTags) {

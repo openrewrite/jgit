@@ -146,22 +146,22 @@ public class IndexDiff {
 		static StageState fromMask(int stageMask) {
 			// bits represent: theirs, ours, base
 			switch (stageMask) {
-			case 1: // 0b001
-				return BOTH_DELETED;
-			case 2: // 0b010
-				return ADDED_BY_US;
-			case 3: // 0b011
-				return DELETED_BY_THEM;
-			case 4: // 0b100
-				return ADDED_BY_THEM;
-			case 5: // 0b101
-				return DELETED_BY_US;
-			case 6: // 0b110
-				return BOTH_ADDED;
-			case 7: // 0b111
-				return BOTH_MODIFIED;
-			default:
-				return null;
+				case 1: // 0b001
+					return BOTH_DELETED;
+				case 2: // 0b010
+					return ADDED_BY_US;
+				case 3: // 0b011
+					return DELETED_BY_THEM;
+				case 4: // 0b100
+					return ADDED_BY_THEM;
+				case 5: // 0b101
+					return DELETED_BY_US;
+				case 6: // 0b110
+					return BOTH_ADDED;
+				case 7: // 0b111
+					return BOTH_MODIFIED;
+				default:
+					return null;
 			}
 		}
 	}
@@ -500,8 +500,8 @@ public class IndexDiff {
 					if (dirCacheIterator != null) {
 						if (!treeIterator.idEqual(dirCacheIterator)
 								|| treeIterator
-										.getEntryRawMode() != dirCacheIterator
-												.getEntryRawMode()) {
+								.getEntryRawMode() != dirCacheIterator
+								.getEntryRawMode()) {
 							// in repo, in index, content diff => changed
 							if (!isEntryGitLink(treeIterator)
 									|| !isEntryGitLink(dirCacheIterator)
@@ -551,7 +551,7 @@ public class IndexDiff {
 							if (!isEntryGitLink(dirCacheIterator)
 									|| !isEntryGitLink(workingTreeIterator)
 									|| (ignoreSubmoduleMode != IgnoreSubmoduleMode.ALL
-											&& ignoreSubmoduleMode != IgnoreSubmoduleMode.DIRTY))
+									&& ignoreSubmoduleMode != IgnoreSubmoduleMode.DIRTY))
 								modified.add(treeWalk.getPathString());
 						}
 					}
@@ -654,7 +654,7 @@ public class IndexDiff {
 
 	private boolean hasFiles(File directory) {
 		try (DirectoryStream<Path> dir = Files
-				.newDirectoryStream(directory.toPath())) {
+					 .newDirectoryStream(directory.toPath())) {
 			return dir.iterator().hasNext();
 		} catch (DirectoryIteratorException | IOException e) {
 			return false;
@@ -802,7 +802,7 @@ public class IndexDiff {
 	 * @return list of folders containing only untracked files/folders
 	 */
 	public Set<String> getUntrackedFolders() {
-		return ((indexDiffFilter == null) ? Collections.<String> emptySet()
+		return ((indexDiffFilter == null) ? Collections.<String>emptySet()
 				: new HashSet<>(indexDiffFilter.getUntrackedFolders()));
 	}
 

@@ -189,7 +189,7 @@ public final class NetscapeCookieFile {
 
 		Set<HttpCookie> cookies = new LinkedHashSet<>();
 		try (BufferedReader reader = new BufferedReader(
-				new StringReader(decoded))) {
+					 new StringReader(decoded))) {
 			String line;
 			while ((line = reader.readLine()) != null) {
 				HttpCookie cookie = parseLine(line, createdAt);
@@ -349,7 +349,7 @@ public final class NetscapeCookieFile {
 
 		ByteArrayOutputStream output = new ByteArrayOutputStream();
 		try (Writer writer = new OutputStreamWriter(output,
-				StandardCharsets.US_ASCII)) {
+					 StandardCharsets.US_ASCII)) {
 			write(writer, cookies, url, createdAt);
 		}
 		LockFile lockFile = new LockFile(path.toFile());

@@ -290,19 +290,19 @@ public final class StringUtils {
 		for (int i = 0; i < buf.length; ++i) {
 			char ch = in.charAt(i);
 			switch (ch) {
-			case '\r':
-				if (i + 1 < buf.length && in.charAt(i + 1) == '\n') {
+				case '\r':
+					if (i + 1 < buf.length && in.charAt(i + 1) == '\n') {
+						buf[o++] = ' ';
+						++i;
+					} else
+						buf[o++] = ' ';
+					break;
+				case '\n':
 					buf[o++] = ' ';
-					++i;
-				} else
-					buf[o++] = ' ';
-				break;
-			case '\n':
-				buf[o++] = ' ';
-				break;
-			default:
-				buf[o++] = ch;
-				break;
+					break;
+				default:
+					buf[o++] = ch;
+					break;
 			}
 		}
 		return new String(buf, 0, o);

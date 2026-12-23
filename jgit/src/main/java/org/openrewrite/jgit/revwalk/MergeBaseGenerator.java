@@ -59,7 +59,7 @@ class MergeBaseGenerator extends Generator {
 
 	void init(AbstractRevQueue p) throws IOException {
 		try {
-			for (;;) {
+			for (; ; ) {
 				final RevCommit c = p.next();
 				if (c == null)
 					break;
@@ -72,7 +72,7 @@ class MergeBaseGenerator extends Generator {
 			recarryMask = branchMask | POPPED | MERGE_BASE;
 			mergeBaseAncestor = walker.allocFlag();
 
-			for (;;) {
+			for (; ; ) {
 				RevCommit c = _next();
 				if (c == null) {
 					break;
@@ -108,7 +108,7 @@ class MergeBaseGenerator extends Generator {
 
 	private RevCommit _next() throws MissingObjectException,
 			IncorrectObjectTypeException, IOException {
-		for (;;) {
+		for (; ; ) {
 			final RevCommit c = pending.next();
 			if (c == null) {
 				return null;
@@ -167,7 +167,7 @@ class MergeBaseGenerator extends Generator {
 
 	private void carryOntoHistory(RevCommit c, int carry) {
 		stack = null;
-		for (;;) {
+		for (; ; ) {
 			carryOntoHistoryInnerLoop(c, carry);
 			if (stack == null) {
 				break;
@@ -179,7 +179,7 @@ class MergeBaseGenerator extends Generator {
 	}
 
 	private void carryOntoHistoryInnerLoop(RevCommit c, int carry) {
-		for (;;) {
+		for (; ; ) {
 			RevCommit[] parents = c.parents;
 			if (parents == null || parents.length == 0) {
 				break;

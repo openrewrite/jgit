@@ -132,15 +132,15 @@ public class DefaultTypedConfigGetter implements TypedConfigGetter {
 		}
 		long mul = 1;
 		switch (StringUtils.toLowerCase(n.charAt(n.length() - 1))) {
-		case 'g':
-			mul = Config.GiB;
-			break;
-		case 'm':
-			mul = Config.MiB;
-			break;
-		case 'k':
-			mul = Config.KiB;
-			break;
+			case 'g':
+				mul = Config.GiB;
+				break;
+			case 'm':
+				mul = Config.MiB;
+				break;
+			case 'k':
+				mul = Config.KiB;
+				break;
 		}
 		if (mul > 1) {
 			n = n.substring(0, n.length() - 1).trim();
@@ -152,7 +152,7 @@ public class DefaultTypedConfigGetter implements TypedConfigGetter {
 			return mul * Long.parseLong(n);
 		} catch (NumberFormatException nfe) {
 			throw new IllegalArgumentException(MessageFormat.format(
-					JGitText.get().invalidIntegerValue, section, name, str),
+							JGitText.get().invalidIntegerValue, section, name, str),
 					nfe);
 		}
 	}

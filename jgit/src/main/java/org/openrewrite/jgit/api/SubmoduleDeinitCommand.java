@@ -98,21 +98,21 @@ public class SubmoduleDeinitCommand
 					String name = generator.getModuleName();
 					SubmoduleDeinitStatus status = checkDirty(revWalk, path);
 					switch (status) {
-					case SUCCESS:
-						deinit(path);
-						break;
-					case ALREADY_DEINITIALIZED:
-						break;
-					case DIRTY:
-						if (force) {
+						case SUCCESS:
 							deinit(path);
-							status = SubmoduleDeinitStatus.FORCED;
-						}
-						break;
-					default:
-						throw new JGitInternalException(MessageFormat.format(
-								JGitText.get().unexpectedSubmoduleStatus,
-								status));
+							break;
+						case ALREADY_DEINITIALIZED:
+							break;
+						case DIRTY:
+							if (force) {
+								deinit(path);
+								status = SubmoduleDeinitStatus.FORCED;
+							}
+							break;
+						default:
+							throw new JGitInternalException(MessageFormat.format(
+									JGitText.get().unexpectedSubmoduleStatus,
+									status));
 					}
 
 					config.unsetSection(

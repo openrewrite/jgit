@@ -95,8 +95,8 @@ public class InitCommand implements Callable<Git> {
 			}
 			builder.setInitialBranch(StringUtils.isEmptyOrNull(initialBranch)
 					? SystemReader.getInstance().getUserConfig().getString(
-							ConfigConstants.CONFIG_INIT_SECTION, null,
-							ConfigConstants.CONFIG_KEY_DEFAULT_BRANCH)
+					ConfigConstants.CONFIG_INIT_SECTION, null,
+					ConfigConstants.CONFIG_KEY_DEFAULT_BRANCH)
 					: initialBranch);
 			Repository repository = builder.build();
 			if (!repository.getObjectDatabase().exists())

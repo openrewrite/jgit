@@ -28,7 +28,7 @@ public class CheckoutEntryImpl implements CheckoutEntry {
 		int p1 = CHECKOUT_MOVING_FROM.length();
 		int p2 = comment.indexOf(" to ", p1); //$NON-NLS-1$
 		int p3 = comment.length();
-		from = comment.substring(p1,p2);
+		from = comment.substring(p1, p2);
 		to = comment.substring(p2 + " to ".length(), p3); //$NON-NLS-1$
 	}
 

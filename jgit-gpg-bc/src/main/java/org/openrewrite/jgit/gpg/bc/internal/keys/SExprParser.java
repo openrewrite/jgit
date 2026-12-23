@@ -148,7 +148,7 @@ public class SExprParser {
 						.getPublicKeyPacket().getKey();
 				if (!basePubKey.getCurveOID().equals(assocPubKey.getCurveOID())
 						|| !basePubKey.getEncodedPoint()
-								.equals(assocPubKey.getEncodedPoint())) {
+						.equals(assocPubKey.getEncodedPoint())) {
 					throw new PGPException(
 							"passed in public key does not match secret key");
 				}
@@ -221,16 +221,16 @@ public class SExprParser {
 						.getPublicKeyPacket().getKey();
 				if (!basePubKey.getModulus().equals(assocPubKey.getModulus())
 						|| !basePubKey.getPublicExponent()
-								.equals(assocPubKey.getPublicExponent())) {
+						.equals(assocPubKey.getPublicExponent())) {
 					throw new PGPException(
 							"passed in public key does not match secret key");
 				}
 
 				return new PGPSecretKey(new SecretKeyPacket(
-						pubKey.getPublicKeyPacket(),
-						SymmetricKeyAlgorithmTags.NULL, null, null,
-						new RSASecretBCPGKey(values[0], values[1], values[2])
-								.getEncoded()),
+								pubKey.getPublicKeyPacket(),
+								SymmetricKeyAlgorithmTags.NULL, null, null,
+								new RSASecretBCPGKey(values[0], values[1], values[2])
+										.getEncoded()),
 						pubKey);
 			} else {
 				throw new PGPException("unknown key type: " + keyType);

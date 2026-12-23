@@ -218,7 +218,7 @@ public class NetRC {
 		this.lastModified = FS.DETECTED.lastModifiedInstant(this.netrc);
 
 		try (BufferedReader r = new BufferedReader(
-				new InputStreamReader(new FileInputStream(netrc), UTF_8))) {
+					 new InputStreamReader(new FileInputStream(netrc), UTF_8))) {
 			String line = null;
 
 			NetRCEntry entry = new NetRCEntry();
@@ -253,61 +253,61 @@ public class NetRC {
 						state = State.COMMAND;
 
 					switch (state) {
-					case COMMAND:
-						break;
-					case ACCOUNT:
-						if (entry.account != null && entry.complete()) {
-							hosts.put(entry.machine, entry);
-							entry = new NetRCEntry();
-						}
-						if (matcher.find())
-							entry.account = matcher.group();
-						state = State.COMMAND;
-						break;
-					case LOGIN:
-						if (entry.login != null && entry.complete()) {
-							hosts.put(entry.machine, entry);
-							entry = new NetRCEntry();
-						}
-						if (matcher.find())
-							entry.login = matcher.group();
-						state = State.COMMAND;
-						break;
-					case PASSWORD:
-						if (entry.password != null && entry.complete()) {
-							hosts.put(entry.machine, entry);
-							entry = new NetRCEntry();
-						}
-						if (matcher.find())
-							entry.password = matcher.group().toCharArray();
-						state = State.COMMAND;
-						break;
-					case DEFAULT:
-						if (entry.machine != null && entry.complete()) {
-							hosts.put(entry.machine, entry);
-							entry = new NetRCEntry();
-						}
-						entry.machine = DEFAULT_ENTRY;
-						state = State.COMMAND;
-						break;
-					case MACDEF:
-						if (entry.macdef != null && entry.complete()) {
-							hosts.put(entry.machine, entry);
-							entry = new NetRCEntry();
-						}
-						if (matcher.find())
-							entry.macdef = matcher.group();
-						state = State.COMMAND;
-						break;
-					case MACHINE:
-						if (entry.machine != null && entry.complete()) {
-							hosts.put(entry.machine, entry);
-							entry = new NetRCEntry();
-						}
-						if (matcher.find())
-							entry.machine = matcher.group();
-						state = State.COMMAND;
-						break;
+						case COMMAND:
+							break;
+						case ACCOUNT:
+							if (entry.account != null && entry.complete()) {
+								hosts.put(entry.machine, entry);
+								entry = new NetRCEntry();
+							}
+							if (matcher.find())
+								entry.account = matcher.group();
+							state = State.COMMAND;
+							break;
+						case LOGIN:
+							if (entry.login != null && entry.complete()) {
+								hosts.put(entry.machine, entry);
+								entry = new NetRCEntry();
+							}
+							if (matcher.find())
+								entry.login = matcher.group();
+							state = State.COMMAND;
+							break;
+						case PASSWORD:
+							if (entry.password != null && entry.complete()) {
+								hosts.put(entry.machine, entry);
+								entry = new NetRCEntry();
+							}
+							if (matcher.find())
+								entry.password = matcher.group().toCharArray();
+							state = State.COMMAND;
+							break;
+						case DEFAULT:
+							if (entry.machine != null && entry.complete()) {
+								hosts.put(entry.machine, entry);
+								entry = new NetRCEntry();
+							}
+							entry.machine = DEFAULT_ENTRY;
+							state = State.COMMAND;
+							break;
+						case MACDEF:
+							if (entry.macdef != null && entry.complete()) {
+								hosts.put(entry.machine, entry);
+								entry = new NetRCEntry();
+							}
+							if (matcher.find())
+								entry.macdef = matcher.group();
+							state = State.COMMAND;
+							break;
+						case MACHINE:
+							if (entry.machine != null && entry.complete()) {
+								hosts.put(entry.machine, entry);
+								entry = new NetRCEntry();
+							}
+							if (matcher.find())
+								entry.machine = matcher.group();
+							state = State.COMMAND;
+							break;
 					}
 				}
 			}

@@ -56,7 +56,7 @@ public class LazyObjectIdSetFile implements ObjectIdSet {
 				Reader rin = new InputStreamReader(fin, UTF_8);
 				BufferedReader br = new BufferedReader(rin)) {
 			MutableObjectId id = new MutableObjectId();
-			for (String line; (line = br.readLine()) != null;) {
+			for (String line; (line = br.readLine()) != null; ) {
 				id.fromString(line);
 				if (!r.contains(id)) {
 					r.add(new Entry(id));

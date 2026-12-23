@@ -126,23 +126,23 @@ public class Daemon {
 						up.upload(in, out, null);
 					}
 				}, new DaemonService("receive-pack", "receivepack") { //$NON-NLS-1$ //$NON-NLS-2$
-					{
-						setEnabled(false);
-					}
+			{
+				setEnabled(false);
+			}
 
-					@Override
-					protected void execute(final DaemonClient dc,
-							final Repository db,
-							@Nullable Collection<String> extraParameters)
-							throws IOException,
-							ServiceNotEnabledException,
-							ServiceNotAuthorizedException {
-						ReceivePack rp = receivePackFactory.create(dc, db);
-						InputStream in = dc.getInputStream();
-						OutputStream out = dc.getOutputStream();
-						rp.receive(in, out, null);
-					}
-				} };
+			@Override
+			protected void execute(final DaemonClient dc,
+					final Repository db,
+					@Nullable Collection<String> extraParameters)
+					throws IOException,
+					ServiceNotEnabledException,
+					ServiceNotAuthorizedException {
+				ReceivePack rp = receivePackFactory.create(dc, db);
+				InputStream in = dc.getInputStream();
+				OutputStream out = dc.getOutputStream();
+				rp.receive(in, out, null);
+			}
+		} };
 	}
 
 	/**

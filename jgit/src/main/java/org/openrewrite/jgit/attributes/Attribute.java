@@ -159,15 +159,15 @@ public final class Attribute {
 	@Override
 	public String toString() {
 		switch (state) {
-		case SET:
-			return key;
-		case UNSET:
-			return "-" + key; //$NON-NLS-1$
-		case UNSPECIFIED:
-			return "!" + key; //$NON-NLS-1$
-		case CUSTOM:
-		default:
-			return key + "=" + value; //$NON-NLS-1$
+			case SET:
+				return key;
+			case UNSET:
+				return "-" + key; //$NON-NLS-1$
+			case UNSPECIFIED:
+				return "!" + key; //$NON-NLS-1$
+			case CUSTOM:
+			default:
+				return key + "=" + value; //$NON-NLS-1$
 		}
 	}
 }

@@ -93,34 +93,34 @@ public class GitDateFormatter {
 	public GitDateFormatter(Format format) {
 		this.format = format;
 		switch (format) {
-		default:
-			break;
-		case DEFAULT: // Not default:
-			dateTimeInstance = new SimpleDateFormat(
-					"EEE MMM dd HH:mm:ss yyyy Z", Locale.US); //$NON-NLS-1$
-			break;
-		case ISO:
-			dateTimeInstance = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss Z", //$NON-NLS-1$
-					Locale.US);
-			break;
-		case LOCAL:
-			dateTimeInstance = new SimpleDateFormat("EEE MMM dd HH:mm:ss yyyy", //$NON-NLS-1$
-					Locale.US);
-			break;
-		case RFC:
-			dateTimeInstance = new SimpleDateFormat(
-					"EEE, dd MMM yyyy HH:mm:ss Z", Locale.US); //$NON-NLS-1$
-			break;
-		case SHORT:
-			dateTimeInstance = new SimpleDateFormat("yyyy-MM-dd", Locale.US); //$NON-NLS-1$
-			break;
-		case LOCALE:
-		case LOCALELOCAL:
-			SystemReader systemReader = SystemReader.getInstance();
-			dateTimeInstance = systemReader.getDateTimeInstance(
-					DateFormat.DEFAULT, DateFormat.DEFAULT);
-			dateTimeInstance2 = systemReader.getSimpleDateFormat("Z"); //$NON-NLS-1$
-			break;
+			default:
+				break;
+			case DEFAULT: // Not default:
+				dateTimeInstance = new SimpleDateFormat(
+						"EEE MMM dd HH:mm:ss yyyy Z", Locale.US); //$NON-NLS-1$
+				break;
+			case ISO:
+				dateTimeInstance = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss Z", //$NON-NLS-1$
+						Locale.US);
+				break;
+			case LOCAL:
+				dateTimeInstance = new SimpleDateFormat("EEE MMM dd HH:mm:ss yyyy", //$NON-NLS-1$
+						Locale.US);
+				break;
+			case RFC:
+				dateTimeInstance = new SimpleDateFormat(
+						"EEE, dd MMM yyyy HH:mm:ss Z", Locale.US); //$NON-NLS-1$
+				break;
+			case SHORT:
+				dateTimeInstance = new SimpleDateFormat("yyyy-MM-dd", Locale.US); //$NON-NLS-1$
+				break;
+			case LOCALE:
+			case LOCALELOCAL:
+				SystemReader systemReader = SystemReader.getInstance();
+				dateTimeInstance = systemReader.getDateTimeInstance(
+						DateFormat.DEFAULT, DateFormat.DEFAULT);
+				dateTimeInstance2 = systemReader.getSimpleDateFormat("Z"); //$NON-NLS-1$
+				break;
 		}
 	}
 
@@ -135,39 +135,39 @@ public class GitDateFormatter {
 	@SuppressWarnings("boxing")
 	public String formatDate(PersonIdent ident) {
 		switch (format) {
-		case RAW:
-			int offset = ident.getTimeZoneOffset();
-			String sign = offset < 0 ? "-" : "+"; //$NON-NLS-1$ //$NON-NLS-2$
-			int offset2;
-			if (offset < 0)
-				offset2 = -offset;
-			else
-				offset2 = offset;
-			int hours = offset2 / 60;
-			int minutes = offset2 % 60;
-			return String.format("%d %s%02d%02d", //$NON-NLS-1$
-					ident.getWhen().getTime() / 1000, sign, hours, minutes);
-		case RELATIVE:
-			return RelativeDateFormatter.format(ident.getWhen());
-		case LOCALELOCAL:
-		case LOCAL:
-			dateTimeInstance.setTimeZone(SystemReader.getInstance()
-					.getTimeZone());
-			return dateTimeInstance.format(ident.getWhen());
-		case LOCALE:
-			TimeZone tz = ident.getTimeZone();
-			if (tz == null)
-				tz = SystemReader.getInstance().getTimeZone();
-			dateTimeInstance.setTimeZone(tz);
-			dateTimeInstance2.setTimeZone(tz);
-			return dateTimeInstance.format(ident.getWhen()) + " " //$NON-NLS-1$
-					+ dateTimeInstance2.format(ident.getWhen());
-		default:
-			tz = ident.getTimeZone();
-			if (tz == null)
-				tz = SystemReader.getInstance().getTimeZone();
-			dateTimeInstance.setTimeZone(ident.getTimeZone());
-			return dateTimeInstance.format(ident.getWhen());
+			case RAW:
+				int offset = ident.getTimeZoneOffset();
+				String sign = offset < 0 ? "-" : "+"; //$NON-NLS-1$ //$NON-NLS-2$
+				int offset2;
+				if (offset < 0)
+					offset2 = -offset;
+				else
+					offset2 = offset;
+				int hours = offset2 / 60;
+				int minutes = offset2 % 60;
+				return String.format("%d %s%02d%02d", //$NON-NLS-1$
+						ident.getWhen().getTime() / 1000, sign, hours, minutes);
+			case RELATIVE:
+				return RelativeDateFormatter.format(ident.getWhen());
+			case LOCALELOCAL:
+			case LOCAL:
+				dateTimeInstance.setTimeZone(SystemReader.getInstance()
+						.getTimeZone());
+				return dateTimeInstance.format(ident.getWhen());
+			case LOCALE:
+				TimeZone tz = ident.getTimeZone();
+				if (tz == null)
+					tz = SystemReader.getInstance().getTimeZone();
+				dateTimeInstance.setTimeZone(tz);
+				dateTimeInstance2.setTimeZone(tz);
+				return dateTimeInstance.format(ident.getWhen()) + " " //$NON-NLS-1$
+						+ dateTimeInstance2.format(ident.getWhen());
+			default:
+				tz = ident.getTimeZone();
+				if (tz == null)
+					tz = SystemReader.getInstance().getTimeZone();
+				dateTimeInstance.setTimeZone(ident.getTimeZone());
+				return dateTimeInstance.format(ident.getWhen());
 		}
 	}
 }

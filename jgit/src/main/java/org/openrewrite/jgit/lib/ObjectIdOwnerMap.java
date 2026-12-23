@@ -218,7 +218,7 @@ public class ObjectIdOwnerMap<V extends ObjectIdOwnerMap.Entry>
 				if (next != null)
 					return found(next);
 
-				for (;;) {
+				for (; ; ) {
 					V[] table = directory[dirIdx];
 					if (tblIdx == table.length) {
 						if (++dirIdx >= (1 << bits))

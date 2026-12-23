@@ -277,16 +277,16 @@ public class CheckoutCommand extends GitCommand<Ref> {
 
 			boolean ok = false;
 			switch (updateResult) {
-			case NEW:
-				ok = true;
-				break;
-			case NO_CHANGE:
-			case FAST_FORWARD:
-			case FORCED:
-				ok = true;
-				break;
-			default:
-				break;
+				case NEW:
+					ok = true;
+					break;
+				case NO_CHANGE:
+				case FAST_FORWARD:
+				case FORCED:
+					ok = true;
+					break;
+				default:
+					break;
 			}
 
 			if (!ok)
@@ -557,7 +557,7 @@ public class CheckoutCommand extends GitCommand<Ref> {
 			RefAlreadyExistsException, IOException {
 		if (((!checkoutAllPaths && paths.isEmpty()) || orphan)
 				&& (name == null || !Repository
-						.isValidRefName(Constants.R_HEADS + name)))
+				.isValidRefName(Constants.R_HEADS + name)))
 			throw new InvalidRefNameException(MessageFormat.format(JGitText
 					.get().branchNameInvalid, name == null ? "<null>" : name)); //$NON-NLS-1$
 

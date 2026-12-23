@@ -32,6 +32,7 @@ public class SquashMessageFormatter {
 	public SquashMessageFormatter() {
 		dateFormatter = new GitDateFormatter(Format.DEFAULT);
 	}
+
 	/**
 	 * Construct the squashed commit message.
 	 *

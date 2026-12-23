@@ -87,7 +87,7 @@ public class TeeInputStream extends InputStream {
 	@Override
 	public void close() throws IOException {
 		byte[] b = skipBuffer();
-		for (;;) {
+		for (; ; ) {
 			int n = src.read(b);
 			if (n <= 0)
 				break;

@@ -290,12 +290,12 @@ public abstract class WorkingTreeIterator extends AbstractTreeIterator {
 			// its idBuffer, but only if we appear to be clean against
 			// the cached index information for the path.
 			DirCacheIterator i = state.walk.getTree(state.dirCacheTree,
-							DirCacheIterator.class);
+					DirCacheIterator.class);
 			if (i != null) {
 				DirCacheEntry ent = i.getDirCacheEntry();
 				if (ent != null && compareMetadata(ent) == MetadataDiff.EQUAL
 						&& ((ent.getFileMode().getBits()
-								& FileMode.TYPE_MASK) != FileMode.TYPE_GITLINK)) {
+						& FileMode.TYPE_MASK) != FileMode.TYPE_GITLINK)) {
 					contentIdOffset = i.idOffset();
 					contentIdFromPtr = ptr;
 					return contentId = i.idBuffer();
@@ -306,13 +306,13 @@ public abstract class WorkingTreeIterator extends AbstractTreeIterator {
 			}
 		}
 		switch (mode & FileMode.TYPE_MASK) {
-		case FileMode.TYPE_SYMLINK:
-		case FileMode.TYPE_FILE:
-			contentIdFromPtr = ptr;
-			return contentId = idBufferBlob(entries[ptr]);
-		case FileMode.TYPE_GITLINK:
-			contentIdFromPtr = ptr;
-			return contentId = idSubmodule(entries[ptr]);
+			case FileMode.TYPE_SYMLINK:
+			case FileMode.TYPE_FILE:
+				contentIdFromPtr = ptr;
+				return contentId = idBufferBlob(entries[ptr]);
+			case FileMode.TYPE_GITLINK:
+				contentIdFromPtr = ptr;
+				return contentId = idSubmodule(entries[ptr]);
 		}
 		return zeroid;
 	}
@@ -356,8 +356,8 @@ public abstract class WorkingTreeIterator extends AbstractTreeIterator {
 	 */
 	protected byte[] idSubmodule(File directory, Entry e) {
 		try (Repository submoduleRepo = SubmoduleWalk.getSubmoduleRepository(
-				directory, e.getName(),
-				repository != null ? repository.getFS() : FS.DETECTED)) {
+					 directory, e.getName(),
+					 repository != null ? repository.getFS() : FS.DETECTED)) {
 			if (submoduleRepo == null) {
 				return zeroid;
 			}
@@ -423,9 +423,9 @@ public abstract class WorkingTreeIterator extends AbstractTreeIterator {
 		}
 
 		if (getCleanFilterCommand() == null && isBinary(e)) {
-				canonLen = len;
-				return is;
-			}
+			canonLen = len;
+			return is;
+		}
 
 		final InputStream lenIs = filterClean(e.openInputStream(),
 				opType);
@@ -745,7 +745,7 @@ public abstract class WorkingTreeIterator extends AbstractTreeIterator {
 		}
 		return parent instanceof WorkingTreeIterator
 				&& ((WorkingTreeIterator) parent).isEntryIgnored(pLen,
-						fileMode);
+				fileMode);
 	}
 
 	private IgnoreNode getIgnoreNode() throws IOException {
@@ -771,8 +771,8 @@ public abstract class WorkingTreeIterator extends AbstractTreeIterator {
 
 	private static final Comparator<Entry> ENTRY_CMP = (Entry a,
 			Entry b) -> Paths.compare(a.encodedName, 0, a.encodedNameLen,
-					a.getMode().getBits(), b.encodedName, 0, b.encodedNameLen,
-					b.getMode().getBits());
+			a.getMode().getBits(), b.encodedName, 0, b.encodedNameLen,
+			b.getMode().getBits());
 
 	/**
 	 * Constructor helper.
@@ -961,43 +961,43 @@ public abstract class WorkingTreeIterator extends AbstractTreeIterator {
 			return !FileMode.MISSING.equals(getEntryFileMode());
 		MetadataDiff diff = compareMetadata(entry);
 		switch (diff) {
-		case DIFFER_BY_TIMESTAMP:
-			if (forceContentCheck) {
-				// But we are told to look at content even though timestamps
-				// tell us about modification
+			case DIFFER_BY_TIMESTAMP:
+				if (forceContentCheck) {
+					// But we are told to look at content even though timestamps
+					// tell us about modification
+					return contentCheck(entry, reader);
+				}
+				// We are told to assume a modification if timestamps differs
+				return true;
+			case SMUDGED:
+				// The file is clean by timestamps but the entry was smudged.
+				// Lets do a content check
 				return contentCheck(entry, reader);
-			}
-			// We are told to assume a modification if timestamps differs
-			return true;
-		case SMUDGED:
-			// The file is clean by timestamps but the entry was smudged.
-			// Lets do a content check
-			return contentCheck(entry, reader);
-		case EQUAL:
-			if (mode == FileMode.SYMLINK.getBits()) {
-				return contentCheck(entry, reader);
-			}
-			return false;
-		case DIFFER_BY_METADATA:
-			if (mode == FileMode.TREE.getBits()
-					&& entry.getFileMode().equals(FileMode.GITLINK)) {
-				byte[] idBuffer = idBuffer();
-				int idOffset = idOffset();
-				if (entry.getObjectId().compareTo(idBuffer, idOffset) == 0) {
-					return true;
-				} else if (ObjectId.zeroId().compareTo(idBuffer,
-						idOffset) == 0) {
-					Path p = repository.getWorkTree().toPath()
-							.resolve(entry.getPathString());
-					return FileUtils.hasFiles(p);
+			case EQUAL:
+				if (mode == FileMode.SYMLINK.getBits()) {
+					return contentCheck(entry, reader);
 				}
 				return false;
-			} else if (mode == FileMode.SYMLINK.getBits())
-				return contentCheck(entry, reader);
-			return true;
-		default:
-			throw new IllegalStateException(MessageFormat.format(
-					JGitText.get().unexpectedCompareResult, diff.name()));
+			case DIFFER_BY_METADATA:
+				if (mode == FileMode.TREE.getBits()
+						&& entry.getFileMode().equals(FileMode.GITLINK)) {
+					byte[] idBuffer = idBuffer();
+					int idOffset = idOffset();
+					if (entry.getObjectId().compareTo(idBuffer, idOffset) == 0) {
+						return true;
+					} else if (ObjectId.zeroId().compareTo(idBuffer,
+							idOffset) == 0) {
+						Path p = repository.getWorkTree().toPath()
+								.resolve(entry.getPathString());
+						return FileUtils.hasFiles(p);
+					}
+					return false;
+				} else if (mode == FileMode.SYMLINK.getBits())
+					return contentCheck(entry, reader);
+				return true;
+			default:
+				throw new IllegalStateException(MessageFormat.format(
+						JGitText.get().unexpectedCompareResult, diff.name()));
 		}
 	}
 
@@ -1117,7 +1117,7 @@ public abstract class WorkingTreeIterator extends AbstractTreeIterator {
 		// may be able to more efficiently wade through its data.
 		//
 		long length = 0;
-		for (;;) {
+		for (; ; ) {
 			long n = in.skip(1 << 20);
 			if (n <= 0)
 				break;
@@ -1147,7 +1147,7 @@ public abstract class WorkingTreeIterator extends AbstractTreeIterator {
 		}
 		contentDigest.update((byte) 0);
 
-		for (;;) {
+		for (; ; ) {
 			final int r = in.read(contentReadBuffer);
 			if (r <= 0)
 				break;
@@ -1282,7 +1282,7 @@ public abstract class WorkingTreeIterator extends AbstractTreeIterator {
 		private final String name;
 
 		PerDirectoryIgnoreNode(String name, Entry entry) {
-			super(Collections.<FastIgnoreRule> emptyList());
+			super(Collections.<FastIgnoreRule>emptyList());
 			this.name = name;
 			this.entry = entry;
 		}
@@ -1346,7 +1346,7 @@ public abstract class WorkingTreeIterator extends AbstractTreeIterator {
 		final Entry entry;
 
 		PerDirectoryAttributesNode(Entry entry) {
-			super(Collections.<AttributesRule> emptyList());
+			super(Collections.<AttributesRule>emptyList());
 			this.entry = entry;
 		}
 
@@ -1453,13 +1453,13 @@ public abstract class WorkingTreeIterator extends AbstractTreeIterator {
 				}
 			} else {
 				switch (getOptions().getAutoCRLF()) {
-				case FALSE:
-					type = EolStreamType.DIRECT;
-					break;
-				case TRUE:
-				case INPUT:
-					type = EolStreamType.AUTO_LF;
-					break;
+					case FALSE:
+						type = EolStreamType.DIRECT;
+						break;
+					case TRUE:
+					case INPUT:
+						type = EolStreamType.AUTO_LF;
+						break;
 				}
 			}
 			eolStreamTypeHolder = new Holder<>(type);
@@ -1575,7 +1575,7 @@ public abstract class WorkingTreeIterator extends AbstractTreeIterator {
 				pathRel);
 		assert concatPath(TreeWalk.pathOf(wtParent.path, 0,
 				Math.max(0, wtParent.pathOffset - 1)), parentRelPath)
-						.equals(pathAbs);
+				.equals(pathAbs);
 		return wtParent.isDirectoryIgnored(parentRelPath, pathAbs);
 	}
 

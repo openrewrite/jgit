@@ -602,7 +602,7 @@ public class WindowCache {
 			v = load(pack, position);
 			final PageRef<ByteWindow> ref = createRef(pack, position, v);
 			hit(ref);
-			for (;;) {
+			for (; ; ) {
 				final Entry n = new Entry(clean(e2), ref);
 				if (table.compareAndSet(slot, e2, n))
 					break;
@@ -789,7 +789,7 @@ public class WindowCache {
 		 */
 		T get();
 
-	    /**
+		/**
 		 * Kill this ref
 		 *
 		 * @return <code>true</code> if this reference object was successfully
@@ -969,6 +969,7 @@ public class WindowCache {
 
 	private static interface CleanupQueue {
 		boolean enqueue(PageRef<ByteWindow> r);
+
 		void gc();
 	}
 

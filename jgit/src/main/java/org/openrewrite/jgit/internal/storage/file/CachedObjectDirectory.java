@@ -226,14 +226,14 @@ class CachedObjectDirectory extends FileObjectDatabase {
 		InsertLooseObjectResult result = wrapped.insertUnpackedObject(tmp,
 				objectId, createDuplicate);
 		switch (result) {
-		case INSERTED:
-		case EXISTS_LOOSE:
-			unpackedObjects.addIfAbsent(new UnpackedObjectId(objectId));
-			break;
+			case INSERTED:
+			case EXISTS_LOOSE:
+				unpackedObjects.addIfAbsent(new UnpackedObjectId(objectId));
+				break;
 
-		case EXISTS_PACKED:
-		case FAILURE:
-			break;
+			case EXISTS_PACKED:
+			case FAILURE:
+				break;
 		}
 		return result;
 	}

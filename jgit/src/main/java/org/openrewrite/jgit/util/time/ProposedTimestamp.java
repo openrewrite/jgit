@@ -57,7 +57,7 @@ public abstract class ProposedTimestamp implements AutoCloseable {
 
 		long now = System.currentTimeMillis();
 		long deadline = now + maxWait.toMillis();
-		for (;;) {
+		for (; ; ) {
 			long w = deadline - now;
 			if (w < 0) {
 				throw new TimeoutException();

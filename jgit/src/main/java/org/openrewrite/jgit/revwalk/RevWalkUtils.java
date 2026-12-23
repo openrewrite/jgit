@@ -162,7 +162,7 @@ public final class RevWalkUtils {
 		List<Ref> filteredRefs = new ArrayList<>();
 		monitor.beginTask(JGitText.get().searchForReachableBranches,
 				refs.size());
-		final int SKEW = 24*3600; // one day clock skew
+		final int SKEW = 24 * 3600; // one day clock skew
 
 		for (Ref ref : refs) {
 			RevObject maybehead = revWalk.parseAny(ref.getObjectId());

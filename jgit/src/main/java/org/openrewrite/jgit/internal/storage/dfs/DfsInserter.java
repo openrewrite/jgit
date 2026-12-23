@@ -459,7 +459,7 @@ public class DfsInserter extends ObjectInserter {
 
 			Inflater inf = ctx.inflater();
 			pos += setInput(pos, inf);
-			for (int dstoff = 0;;) {
+			for (int dstoff = 0; ; ) {
 				int n = inf.inflate(dstbuf, dstoff, dstbuf.length - dstoff);
 				dstoff += n;
 				if (inf.finished())
@@ -491,7 +491,7 @@ public class DfsInserter extends ObjectInserter {
 				return b;
 
 			byte[] d = new byte[blockSize];
-			for (int p = 0; p < blockSize;) {
+			for (int p = 0; p < blockSize; ) {
 				int n = out.read(s + p, ByteBuffer.wrap(d, p, blockSize - p));
 				if (n <= 0)
 					throw new EOFException(JGitText.get().unexpectedEofInPack);
@@ -550,7 +550,7 @@ public class DfsInserter extends ObjectInserter {
 			byte[] buf = buffer();
 			int cnt = packOut.read(obj.getOffset(), buf, 0, 20);
 			if (cnt <= 0)
-					throw new EOFException(JGitText.get().unexpectedEofInPack);
+				throw new EOFException(JGitText.get().unexpectedEofInPack);
 
 			int c = buf[0] & 0xff;
 			int type = (c >> 4) & 7;

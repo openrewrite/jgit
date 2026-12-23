@@ -63,7 +63,7 @@ final class DeltaTask implements Callable<Object> {
 		}
 
 		synchronized DeltaWindow stealWork(DeltaTask forThread) {
-			for (;;) {
+			for (; ; ) {
 				DeltaTask maxTask = null;
 				Slice maxSlice = null;
 				int maxWork = 0;
@@ -90,7 +90,7 @@ final class DeltaTask implements Callable<Object> {
 			Iterator<WeightedPath> topPathItr = topPaths.iterator();
 			int nextTop = 0;
 			long weightPerThread = Math.max(totalWeight / threads, 1);
-			for (int i = beginIndex; i < endIndex;) {
+			for (int i = beginIndex; i < endIndex; ) {
 				DeltaTask task = new DeltaTask(this);
 				long w = 0;
 
@@ -103,7 +103,7 @@ final class DeltaTask implements Callable<Object> {
 
 				// Assign the task thread ~average weight.
 				int s = i;
-				for (; w < weightPerThread && i < endIndex;) {
+				for (; w < weightPerThread && i < endIndex; ) {
 					if (nextTop < topPaths.size()
 							&& i == topPaths.get(nextTop).slice.beginIndex) {
 						if (s < i) {
@@ -260,7 +260,7 @@ final class DeltaTask implements Callable<Object> {
 		or = block.templateReader.newReader();
 		try {
 			DeltaWindow w;
-			for (;;) {
+			for (; ; ) {
 				synchronized (this) {
 					if (slices.isEmpty()) {
 						break;

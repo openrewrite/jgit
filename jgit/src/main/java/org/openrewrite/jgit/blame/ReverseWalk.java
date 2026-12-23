@@ -60,18 +60,18 @@ final class ReverseWalk extends RevWalk {
 
 			int cnt = children.length;
 			switch (cnt) {
-			case 0:
-				children = new ReverseCommit[] { c };
-				break;
-			case 1:
-				children = new ReverseCommit[] { c, children[0] };
-				break;
-			default:
-				ReverseCommit[] n = new ReverseCommit[1 + cnt];
-				n[0] = c;
-				System.arraycopy(children, 0, n, 1, cnt);
-				children = n;
-				break;
+				case 0:
+					children = new ReverseCommit[] { c };
+					break;
+				case 1:
+					children = new ReverseCommit[] { c, children[0] };
+					break;
+				default:
+					ReverseCommit[] n = new ReverseCommit[1 + cnt];
+					n[0] = c;
+					System.arraycopy(children, 0, n, 1, cnt);
+					children = n;
+					break;
 			}
 		}
 

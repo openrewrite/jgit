@@ -64,53 +64,53 @@ public class DfsPackDescription {
 	public static Comparator<DfsPackDescription> objectLookupComparator(
 			Comparator<PackSource> packSourceComparator) {
 		return Comparator.comparing(
-					DfsPackDescription::getPackSource, packSourceComparator)
-			.thenComparing((a, b) -> {
-				PackSource as = a.getPackSource();
-				PackSource bs = b.getPackSource();
+				DfsPackDescription::getPackSource, packSourceComparator)
+				.thenComparing((a, b) -> {
+					PackSource as = a.getPackSource();
+					PackSource bs = b.getPackSource();
 
-				// Tie break GC type packs by smallest first. There should be at most
-				// one of each source, but when multiple exist concurrent GCs may have
-				// run. Preferring the smaller file selects higher quality delta
-				// compression, placing less demand on the DfsBlockCache.
-				if (as == bs && isGC(as)) {
-					int cmp = Long.signum(a.getFileSize(PACK) - b.getFileSize(PACK));
+					// Tie break GC type packs by smallest first. There should be at most
+					// one of each source, but when multiple exist concurrent GCs may have
+					// run. Preferring the smaller file selects higher quality delta
+					// compression, placing less demand on the DfsBlockCache.
+					if (as == bs && isGC(as)) {
+						int cmp = Long.signum(a.getFileSize(PACK) - b.getFileSize(PACK));
+						if (cmp != 0) {
+							return cmp;
+						}
+					}
+
+					// Newer packs should sort first.
+					int cmp = Long.signum(b.getLastModified() - a.getLastModified());
 					if (cmp != 0) {
 						return cmp;
 					}
-				}
 
-				// Newer packs should sort first.
-				int cmp = Long.signum(b.getLastModified() - a.getLastModified());
-				if (cmp != 0) {
-					return cmp;
-				}
-
-				// Break ties on smaller index. Readers may get lucky and find
-				// the object they care about in the smaller index. This also pushes
-				// big historical packs to the end of the list, due to more objects.
-				return Long.signum(a.getObjectCount() - b.getObjectCount());
-			});
+					// Break ties on smaller index. Readers may get lucky and find
+					// the object they care about in the smaller index. This also pushes
+					// big historical packs to the end of the list, due to more objects.
+					return Long.signum(a.getObjectCount() - b.getObjectCount());
+				});
 	}
 
 	static Comparator<DfsPackDescription> reftableComparator() {
 		return (a, b) -> {
-				// GC, COMPACT reftables first by reversing default order.
-				int c = PackSource.DEFAULT_COMPARATOR.reversed()
-						.compare(a.getPackSource(), b.getPackSource());
-				if (c != 0) {
-					return c;
-				}
+			// GC, COMPACT reftables first by reversing default order.
+			int c = PackSource.DEFAULT_COMPARATOR.reversed()
+					.compare(a.getPackSource(), b.getPackSource());
+			if (c != 0) {
+				return c;
+			}
 
-				// Lower maxUpdateIndex first.
-				c = Long.signum(a.getMaxUpdateIndex() - b.getMaxUpdateIndex());
-				if (c != 0) {
-					return c;
-				}
+			// Lower maxUpdateIndex first.
+			c = Long.signum(a.getMaxUpdateIndex() - b.getMaxUpdateIndex());
+			if (c != 0) {
+				return c;
+			}
 
-				// Older reftable first.
-				return Long.signum(a.getLastModified() - b.getLastModified());
-			};
+			// Older reftable first.
+			return Long.signum(a.getLastModified() - b.getLastModified());
+		};
 	}
 
 	static Comparator<DfsPackDescription> reuseComparator() {
@@ -531,11 +531,11 @@ public class DfsPackDescription {
 
 	static boolean isGC(PackSource s) {
 		switch (s) {
-		case GC:
-		case GC_REST:
-			return true;
-		default:
-			return false;
+			case GC:
+			case GC_REST:
+				return true;
+			default:
+				return false;
 		}
 	}
 

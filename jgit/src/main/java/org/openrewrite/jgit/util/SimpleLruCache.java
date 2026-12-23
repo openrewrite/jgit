@@ -67,7 +67,7 @@ public class SimpleLruCache<K, V> {
 
 	private Lock lock = new ReentrantLock();
 
-	private Map<K, Entry<K,V>> map = new ConcurrentHashMap<>();
+	private Map<K, Entry<K, V>> map = new ConcurrentHashMap<>();
 
 	private volatile int maximumSize;
 

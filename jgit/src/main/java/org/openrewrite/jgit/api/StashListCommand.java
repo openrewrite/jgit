@@ -71,7 +71,7 @@ public class StashListCommand extends GitCommand<Collection<RevCommit>> {
 					stashCommits.add(walk.parseCommit(entry.getNewId()));
 				} catch (IOException e) {
 					throw new JGitInternalException(MessageFormat.format(
-							JGitText.get().cannotReadCommit, entry.getNewId()),
+									JGitText.get().cannotReadCommit, entry.getNewId()),
 							e);
 				}
 			}

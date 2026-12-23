@@ -325,7 +325,7 @@ public abstract class BasePackFetchConnection extends BasePackConnection
 	public Collection<PackLock> getPackLocks() {
 		if (packLock != null)
 			return Collections.singleton(packLock);
-		return Collections.<PackLock> emptyList();
+		return Collections.<PackLock>emptyList();
 	}
 
 	private void clearState() {
@@ -434,7 +434,7 @@ public abstract class BasePackFetchConnection extends BasePackConnection
 
 		FetchStateV2 fetchState = new FetchStateV2();
 		boolean sentDone = false;
-		for (;;) {
+		for (; ; ) {
 			// The "state" buffer contains the full fetch request with all
 			// common objects found so far.
 			state.writeTo(out, monitor);
@@ -504,7 +504,7 @@ public abstract class BasePackFetchConnection extends BasePackConnection
 		fetchState.havesTotal += n;
 		if (n == 0
 				|| (fetchState.hadAcks
-						&& fetchState.havesWithoutAck > MAX_HAVES)
+				&& fetchState.havesWithoutAck > MAX_HAVES)
 				|| fetchState.havesTotal > maxHaves) {
 			output.writeString("done\n"); //$NON-NLS-1$
 			output.end();
@@ -637,7 +637,7 @@ public abstract class BasePackFetchConnection extends BasePackConnection
 			walk.sort(RevSort.COMMIT_TIME_DESC);
 			walk.markStart(reachableCommits);
 			walk.setRevFilter(CommitTimeRevFilter.after(maxWhen));
-			for (;;) {
+			for (; ; ) {
 				final RevCommit c = walk.next();
 				if (c == null)
 					break;
@@ -789,7 +789,7 @@ public abstract class BasePackFetchConnection extends BasePackConnection
 		}
 
 		negotiateBegin();
-		SEND_HAVES: for (;;) {
+		SEND_HAVES: for (; ; ) {
 			final RevCommit c = walk.next();
 			if (c == null) {
 				break SEND_HAVES;
@@ -824,45 +824,45 @@ public abstract class BasePackFetchConnection extends BasePackConnection
 				continue;
 			}
 
-			READ_RESULT: for (;;) {
+			READ_RESULT: for (; ; ) {
 				final AckNackResult anr = pckIn.readACK(ackId);
 				switch (anr) {
-				case NAK:
-					// More have lines are necessary to compute the
-					// pack on the remote side. Keep doing that.
-					//
-					resultsPending--;
-					break READ_RESULT;
+					case NAK:
+						// More have lines are necessary to compute the
+						// pack on the remote side. Keep doing that.
+						//
+						resultsPending--;
+						break READ_RESULT;
 
-				case ACK:
-					// The remote side is happy and knows exactly what
-					// to send us. There is no further negotiation and
-					// we can break out immediately.
-					//
-					multiAck = MultiAck.OFF;
-					resultsPending = 0;
-					receivedAck = true;
-					if (statelessRPC) {
-						state.writeTo(out, null);
-					}
-					break SEND_HAVES;
+					case ACK:
+						// The remote side is happy and knows exactly what
+						// to send us. There is no further negotiation and
+						// we can break out immediately.
+						//
+						multiAck = MultiAck.OFF;
+						resultsPending = 0;
+						receivedAck = true;
+						if (statelessRPC) {
+							state.writeTo(out, null);
+						}
+						break SEND_HAVES;
 
-				case ACK_CONTINUE:
-				case ACK_COMMON:
-				case ACK_READY:
-					// The server knows this commit (ackId). We don't
-					// need to send any further along its ancestry, but
-					// we need to continue to talk about other parts of
-					// our local history.
-					//
-					markCommon(walk.parseAny(ackId), anr, statelessRPC);
-					receivedAck = true;
-					receivedContinue = true;
-					havesSinceLastContinue = 0;
-					if (anr == AckNackResult.ACK_READY) {
-						receivedReady = true;
-					}
-					break;
+					case ACK_CONTINUE:
+					case ACK_COMMON:
+					case ACK_READY:
+						// The server knows this commit (ackId). We don't
+						// need to send any further along its ancestry, but
+						// we need to continue to talk about other parts of
+						// our local history.
+						//
+						markCommon(walk.parseAny(ackId), anr, statelessRPC);
+						receivedAck = true;
+						receivedContinue = true;
+						havesSinceLastContinue = 0;
+						if (anr == AckNackResult.ACK_READY) {
+							receivedReady = true;
+						}
+						break;
 				}
 
 				if (monitor.isCancelled()) {
@@ -916,25 +916,25 @@ public abstract class BasePackFetchConnection extends BasePackConnection
 			final AckNackResult anr = pckIn.readACK(ackId);
 			resultsPending--;
 			switch (anr) {
-			case NAK:
-				// A NAK is a response to an end we queued earlier
-				// we eat it and look for another ACK/NAK message.
-				//
-				break;
+				case NAK:
+					// A NAK is a response to an end we queued earlier
+					// we eat it and look for another ACK/NAK message.
+					//
+					break;
 
-			case ACK:
-				// A solitary ACK at this point means the remote won't
-				// speak anymore, but is going to send us a pack now.
-				//
-				break READ_RESULT;
+				case ACK:
+					// A solitary ACK at this point means the remote won't
+					// speak anymore, but is going to send us a pack now.
+					//
+					break READ_RESULT;
 
-			case ACK_CONTINUE:
-			case ACK_COMMON:
-			case ACK_READY:
-				// We will expect a normal ACK to break out of the loop.
-				//
-				multiAck = MultiAck.CONTINUE;
-				break;
+				case ACK_CONTINUE:
+				case ACK_COMMON:
+				case ACK_READY:
+					// We will expect a normal ACK to break out of the loop.
+					//
+					multiAck = MultiAck.CONTINUE;
+					break;
 			}
 
 			if (monitor.isCancelled()) {

@@ -421,7 +421,7 @@ public class HttpConfig {
 				// Ports must match after default ports have been substituted
 				if (defaultedPort(uri.getPort(),
 						uri.getScheme()) != defaultedPort(candidate.getPort(),
-								candidate.getScheme())) {
+						candidate.getScheme())) {
 					continue;
 				}
 				// User: if present in candidate, must match
@@ -452,7 +452,7 @@ public class HttpConfig {
 				// over a match without user.
 				if (matchLength > bestMatchLength
 						|| (!withUser && hasUser && matchLength >= 0
-								&& matchLength == bestMatchLength)) {
+						&& matchLength == bestMatchLength)) {
 					bestMatch = s;
 					bestMatchLength = matchLength;
 					withUser = hasUser;

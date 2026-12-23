@@ -90,7 +90,7 @@ class BoundaryGenerator extends Generator {
 
 			final FIFORevQueue boundary = new FIFORevQueue(firstParent);
 			boundary.shareFreeList(held);
-			for (;;) {
+			for (; ; ) {
 				c = held.next();
 				if (c == null)
 					break;

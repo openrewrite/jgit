@@ -142,7 +142,7 @@ public final class AwsRequestSignerV4 {
 				+ TERMINATOR;
 		String stringToSign = SCHEME + '-' + ALGORITHM + '\n' + amzDate + '\n'
 				+ scope + '\n' + Hex.toHexString(hash(
-						canonicalRequest.getBytes(StandardCharsets.UTF_8)));
+				canonicalRequest.getBytes(StandardCharsets.UTF_8)));
 
 		// compute the signing key
 		byte[] secretKey = (SCHEME + new String(awsSecretKey)).getBytes();
@@ -263,9 +263,9 @@ public final class AwsRequestSignerV4 {
 		}
 		return queryParameters
 				.keySet().stream().sorted().map(
-						key -> HttpSupport.urlEncode(key, false) + '='
-								+ HttpSupport.urlEncode(
-										queryParameters.get(key), false))
+				key -> HttpSupport.urlEncode(key, false) + '='
+						+ HttpSupport.urlEncode(
+						queryParameters.get(key), false))
 				.collect(Collectors.joining("&")); //$NON-NLS-1$
 	}
 

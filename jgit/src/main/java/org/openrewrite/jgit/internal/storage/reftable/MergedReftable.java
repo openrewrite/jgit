@@ -200,7 +200,7 @@ public class MergedReftable extends Reftable {
 
 		@Override
 		public boolean next() throws IOException {
-			for (;;) {
+			for (; ; ) {
 				RefQueueEntry t = poll();
 				if (t == null) {
 					return false;
@@ -227,7 +227,7 @@ public class MergedReftable extends Reftable {
 			head = null;
 			queue.clear();
 
-			for(RefQueueEntry entry : entriesToAdd){
+			for (RefQueueEntry entry : entriesToAdd) {
 				entry.rc.seekPastPrefix(prefixName);
 				add(entry);
 			}
@@ -243,7 +243,7 @@ public class MergedReftable extends Reftable {
 		}
 
 		private void skipShadowedRefs(String name) throws IOException {
-			for (;;) {
+			for (; ; ) {
 				RefQueueEntry t = head != null ? head : queue.peek();
 				if (t != null && name.equals(t.name())) {
 					add(poll());
@@ -286,7 +286,7 @@ public class MergedReftable extends Reftable {
 
 		@Override
 		public boolean next() throws IOException {
-			for (;;) {
+			for (; ; ) {
 				boolean ok = super.next();
 				if (!ok) {
 					return false;
@@ -357,7 +357,7 @@ public class MergedReftable extends Reftable {
 
 		@Override
 		public boolean next() throws IOException {
-			for (;;) {
+			for (; ; ) {
 				LogQueueEntry t = queue.poll();
 				if (t == null) {
 					return false;
@@ -376,7 +376,7 @@ public class MergedReftable extends Reftable {
 		}
 
 		private void skipShadowed(String name, long index) throws IOException {
-			for (;;) {
+			for (; ; ) {
 				LogQueueEntry t = queue.peek();
 				if (t != null && name.equals(t.name()) && index == t.index()) {
 					add(queue.remove());

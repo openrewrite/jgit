@@ -135,87 +135,87 @@ final class UbcCheck {
 				| DV_II_46_0_bit | DV_II_50_0_bit | DV_II_51_0_bit));
 		mask &= (((((w[49] ^ w[50]) >>> 29) & 1) - 1)
 				| ~(DV_I_46_0_bit | DV_II_45_0_bit | DV_II_50_0_bit
-						| DV_II_51_0_bit | DV_II_55_0_bit | DV_II_56_0_bit));
+				| DV_II_51_0_bit | DV_II_55_0_bit | DV_II_56_0_bit));
 		mask &= (((((w[48] ^ w[49]) >>> 29) & 1) - 1)
 				| ~(DV_I_45_0_bit | DV_I_52_0_bit | DV_II_49_0_bit
-						| DV_II_50_0_bit | DV_II_54_0_bit | DV_II_55_0_bit));
+				| DV_II_50_0_bit | DV_II_54_0_bit | DV_II_55_0_bit));
 		mask &= ((((w[47] ^ (w[50] >>> 25)) & (1 << 4)) - (1 << 4))
 				| ~(DV_I_47_0_bit | DV_I_49_0_bit | DV_I_51_0_bit
-						| DV_II_45_0_bit | DV_II_51_0_bit | DV_II_56_0_bit));
+				| DV_II_45_0_bit | DV_II_51_0_bit | DV_II_56_0_bit));
 		mask &= (((((w[47] ^ w[48]) >>> 29) & 1) - 1)
 				| ~(DV_I_44_0_bit | DV_I_51_0_bit | DV_II_48_0_bit
-						| DV_II_49_0_bit | DV_II_53_0_bit | DV_II_54_0_bit));
+				| DV_II_49_0_bit | DV_II_53_0_bit | DV_II_54_0_bit));
 		mask &= (((((w[46] >>> 4) ^ (w[49] >>> 29)) & 1) - 1)
 				| ~(DV_I_46_0_bit | DV_I_48_0_bit | DV_I_50_0_bit
-						| DV_I_52_0_bit | DV_II_50_0_bit | DV_II_55_0_bit));
+				| DV_I_52_0_bit | DV_II_50_0_bit | DV_II_55_0_bit));
 		mask &= (((((w[46] ^ w[47]) >>> 29) & 1) - 1)
 				| ~(DV_I_43_0_bit | DV_I_50_0_bit | DV_II_47_0_bit
-						| DV_II_48_0_bit | DV_II_52_0_bit | DV_II_53_0_bit));
+				| DV_II_48_0_bit | DV_II_52_0_bit | DV_II_53_0_bit));
 		mask &= (((((w[45] >>> 4) ^ (w[48] >>> 29)) & 1) - 1)
 				| ~(DV_I_45_0_bit | DV_I_47_0_bit | DV_I_49_0_bit
-						| DV_I_51_0_bit | DV_II_49_0_bit | DV_II_54_0_bit));
+				| DV_I_51_0_bit | DV_II_49_0_bit | DV_II_54_0_bit));
 		mask &= (((((w[45] ^ w[46]) >>> 29) & 1) - 1)
 				| ~(DV_I_49_0_bit | DV_I_52_0_bit | DV_II_46_0_bit
-						| DV_II_47_0_bit | DV_II_51_0_bit | DV_II_52_0_bit));
+				| DV_II_47_0_bit | DV_II_51_0_bit | DV_II_52_0_bit));
 		mask &= (((((w[44] >>> 4) ^ (w[47] >>> 29)) & 1) - 1)
 				| ~(DV_I_44_0_bit | DV_I_46_0_bit | DV_I_48_0_bit
-						| DV_I_50_0_bit | DV_II_48_0_bit | DV_II_53_0_bit));
+				| DV_I_50_0_bit | DV_II_48_0_bit | DV_II_53_0_bit));
 		mask &= (((((w[43] >>> 4) ^ (w[46] >>> 29)) & 1) - 1)
 				| ~(DV_I_43_0_bit | DV_I_45_0_bit | DV_I_47_0_bit
-						| DV_I_49_0_bit | DV_II_47_0_bit | DV_II_52_0_bit));
+				| DV_I_49_0_bit | DV_II_47_0_bit | DV_II_52_0_bit));
 		mask &= (((((w[43] ^ w[44]) >>> 29) & 1) - 1)
 				| ~(DV_I_47_0_bit | DV_I_50_0_bit | DV_I_51_0_bit
-						| DV_II_45_0_bit | DV_II_49_0_bit | DV_II_50_0_bit));
+				| DV_II_45_0_bit | DV_II_49_0_bit | DV_II_50_0_bit));
 		mask &= (((((w[42] >>> 4) ^ (w[45] >>> 29)) & 1) - 1)
 				| ~(DV_I_44_0_bit | DV_I_46_0_bit | DV_I_48_0_bit
-						| DV_I_52_0_bit | DV_II_46_0_bit | DV_II_51_0_bit));
+				| DV_I_52_0_bit | DV_II_46_0_bit | DV_II_51_0_bit));
 		mask &= (((((w[41] >>> 4) ^ (w[44] >>> 29)) & 1) - 1)
 				| ~(DV_I_43_0_bit | DV_I_45_0_bit | DV_I_47_0_bit
-						| DV_I_51_0_bit | DV_II_45_0_bit | DV_II_50_0_bit));
+				| DV_I_51_0_bit | DV_II_45_0_bit | DV_II_50_0_bit));
 		mask &= (((((w[40] ^ w[41]) >>> 29) & 1) - 1)
 				| ~(DV_I_44_0_bit | DV_I_47_0_bit | DV_I_48_0_bit
-						| DV_II_46_0_bit | DV_II_47_0_bit | DV_II_56_0_bit));
+				| DV_II_46_0_bit | DV_II_47_0_bit | DV_II_56_0_bit));
 		mask &= (((((w[54] ^ w[55]) >>> 29) & 1) - 1)
 				| ~(DV_I_51_0_bit | DV_II_47_0_bit | DV_II_50_0_bit
-						| DV_II_55_0_bit | DV_II_56_0_bit));
+				| DV_II_55_0_bit | DV_II_56_0_bit));
 		mask &= (((((w[53] ^ w[54]) >>> 29) & 1) - 1)
 				| ~(DV_I_50_0_bit | DV_II_46_0_bit | DV_II_49_0_bit
-						| DV_II_54_0_bit | DV_II_55_0_bit));
+				| DV_II_54_0_bit | DV_II_55_0_bit));
 		mask &= (((((w[52] ^ w[53]) >>> 29) & 1) - 1)
 				| ~(DV_I_49_0_bit | DV_II_45_0_bit | DV_II_48_0_bit
-						| DV_II_53_0_bit | DV_II_54_0_bit));
+				| DV_II_53_0_bit | DV_II_54_0_bit));
 		mask &= ((((w[50] ^ (w[53] >>> 25)) & (1 << 4)) - (1 << 4))
 				| ~(DV_I_50_0_bit | DV_I_52_0_bit | DV_II_46_0_bit
-						| DV_II_48_0_bit | DV_II_54_0_bit));
+				| DV_II_48_0_bit | DV_II_54_0_bit));
 		mask &= (((((w[50] ^ w[51]) >>> 29) & 1) - 1)
 				| ~(DV_I_47_0_bit | DV_II_46_0_bit | DV_II_51_0_bit
-						| DV_II_52_0_bit | DV_II_56_0_bit));
+				| DV_II_52_0_bit | DV_II_56_0_bit));
 		mask &= ((((w[49] ^ (w[52] >>> 25)) & (1 << 4)) - (1 << 4))
 				| ~(DV_I_49_0_bit | DV_I_51_0_bit | DV_II_45_0_bit
-						| DV_II_47_0_bit | DV_II_53_0_bit));
+				| DV_II_47_0_bit | DV_II_53_0_bit));
 		mask &= ((((w[48] ^ (w[51] >>> 25)) & (1 << 4)) - (1 << 4))
 				| ~(DV_I_48_0_bit | DV_I_50_0_bit | DV_I_52_0_bit
-						| DV_II_46_0_bit | DV_II_52_0_bit));
+				| DV_II_46_0_bit | DV_II_52_0_bit));
 		mask &= (((((w[42] ^ w[43]) >>> 29) & 1) - 1)
 				| ~(DV_I_46_0_bit | DV_I_49_0_bit | DV_I_50_0_bit
-						| DV_II_48_0_bit | DV_II_49_0_bit));
+				| DV_II_48_0_bit | DV_II_49_0_bit));
 		mask &= (((((w[41] ^ w[42]) >>> 29) & 1) - 1)
 				| ~(DV_I_45_0_bit | DV_I_48_0_bit | DV_I_49_0_bit
-						| DV_II_47_0_bit | DV_II_48_0_bit));
+				| DV_II_47_0_bit | DV_II_48_0_bit));
 		mask &= (((((w[40] >>> 4) ^ (w[43] >>> 29)) & 1) - 1)
 				| ~(DV_I_44_0_bit | DV_I_46_0_bit | DV_I_50_0_bit
-						| DV_II_49_0_bit | DV_II_56_0_bit));
+				| DV_II_49_0_bit | DV_II_56_0_bit));
 		mask &= (((((w[39] >>> 4) ^ (w[42] >>> 29)) & 1) - 1)
 				| ~(DV_I_43_0_bit | DV_I_45_0_bit | DV_I_49_0_bit
-						| DV_II_48_0_bit | DV_II_55_0_bit));
+				| DV_II_48_0_bit | DV_II_55_0_bit));
 		if ((mask & (DV_I_44_0_bit | DV_I_48_0_bit | DV_II_47_0_bit
 				| DV_II_54_0_bit | DV_II_56_0_bit)) != 0)
 			mask &= (((((w[38] >>> 4) ^ (w[41] >>> 29)) & 1) - 1)
 					| ~(DV_I_44_0_bit | DV_I_48_0_bit | DV_II_47_0_bit
-							| DV_II_54_0_bit | DV_II_56_0_bit));
+					| DV_II_54_0_bit | DV_II_56_0_bit));
 		mask &= (((((w[37] >>> 4) ^ (w[40] >>> 29)) & 1) - 1)
 				| ~(DV_I_43_0_bit | DV_I_47_0_bit | DV_II_46_0_bit
-						| DV_II_53_0_bit | DV_II_55_0_bit));
+				| DV_II_53_0_bit | DV_II_55_0_bit));
 		if ((mask & (DV_I_52_0_bit | DV_II_48_0_bit | DV_II_51_0_bit
 				| DV_II_56_0_bit)) != 0)
 			mask &= (((((w[55] ^ w[56]) >>> 29) & 1) - 1) | ~(DV_I_52_0_bit
@@ -224,12 +224,12 @@ final class UbcCheck {
 				| DV_II_56_0_bit)) != 0)
 			mask &= ((((w[52] ^ (w[55] >>> 25)) & (1 << 4)) - (1 << 4))
 					| ~(DV_I_52_0_bit | DV_II_48_0_bit | DV_II_50_0_bit
-							| DV_II_56_0_bit));
+					| DV_II_56_0_bit));
 		if ((mask & (DV_I_51_0_bit | DV_II_47_0_bit | DV_II_49_0_bit
 				| DV_II_55_0_bit)) != 0)
 			mask &= ((((w[51] ^ (w[54] >>> 25)) & (1 << 4)) - (1 << 4))
 					| ~(DV_I_51_0_bit | DV_II_47_0_bit | DV_II_49_0_bit
-							| DV_II_55_0_bit));
+					| DV_II_55_0_bit));
 		if ((mask & (DV_I_48_0_bit | DV_II_47_0_bit | DV_II_52_0_bit
 				| DV_II_53_0_bit)) != 0)
 			mask &= (((((w[51] ^ w[52]) >>> 29) & 1) - 1) | ~(DV_I_48_0_bit
@@ -238,7 +238,7 @@ final class UbcCheck {
 				| DV_II_48_0_bit)) != 0)
 			mask &= (((((w[36] >>> 4) ^ (w[40] >>> 29)) & 1) - 1)
 					| ~(DV_I_46_0_bit | DV_I_49_0_bit | DV_II_45_0_bit
-							| DV_II_48_0_bit));
+					| DV_II_48_0_bit));
 		if ((mask & (DV_I_52_0_bit | DV_II_48_0_bit | DV_II_49_0_bit)) != 0)
 			mask &= ((0 - (((w[53] ^ w[56]) >>> 29) & 1))
 					| ~(DV_I_52_0_bit | DV_II_48_0_bit | DV_II_49_0_bit));
@@ -451,11 +451,11 @@ final class UbcCheck {
 				mask &= ~DV_II_50_0_bit;
 		if ((mask & DV_II_50_2_bit) != 0)
 			if (0 != ((w[54] ^ (w[55] << 5)) & (1 << 6))
-					|| 0!=((w[52] ^ w[54]) & (1 << 6))
-					|| 0==((w[51] ^ w[55]) & (1 << 1))
-					|| 0==((w[45] ^ w[47]) & (1 << 1))
-					|| 0!=((w[38] ^ (w[42] >>> 25)) & (1 << 5))
-					|| 0==((w[37] ^ (w[42] >>> 30)) & (1 << 0)))
+					|| 0 != ((w[52] ^ w[54]) & (1 << 6))
+					|| 0 == ((w[51] ^ w[55]) & (1 << 1))
+					|| 0 == ((w[45] ^ w[47]) & (1 << 1))
+					|| 0 != ((w[38] ^ (w[42] >>> 25)) & (1 << 5))
+					|| 0 == ((w[37] ^ (w[42] >>> 30)) & (1 << 0)))
 				mask &= ~DV_II_50_2_bit;
 		if ((mask & DV_II_51_0_bit) != 0)
 			if (0 != ((w[39] ^ (w[43] >>> 25)) & (1 << 3))
@@ -473,13 +473,13 @@ final class UbcCheck {
 			if (0 != ((w[59] ^ w[60]) & (1 << 29))
 					|| 0 != ((w[40] ^ (w[44] >>> 25)) & (1 << 3))
 					|| 0 != ((w[40] ^ (w[44] >>> 25)) & (1 << 4))
-					|| 0==((w[39] ^ (w[44] << 2)) & (1 << 30)))
+					|| 0 == ((w[39] ^ (w[44] << 2)) & (1 << 30)))
 				mask &= ~DV_II_52_0_bit;
 		if ((mask & DV_II_53_0_bit) != 0)
-			if (0==((w[58] ^ w[61]) & (1 << 29))
-					|| 0!=((w[57] ^ (w[61] >>> 25)) & (1 << 4))
-					|| 0!=((w[41] ^ (w[45] >>> 25)) & (1 << 3))
-					|| 0!=((w[41] ^ (w[45] >>> 25)) & (1 << 4)))
+			if (0 == ((w[58] ^ w[61]) & (1 << 29))
+					|| 0 != ((w[57] ^ (w[61] >>> 25)) & (1 << 4))
+					|| 0 != ((w[41] ^ (w[45] >>> 25)) & (1 << 3))
+					|| 0 != ((w[41] ^ (w[45] >>> 25)) & (1 << 4)))
 				mask &= ~DV_II_53_0_bit;
 		if ((mask & DV_II_54_0_bit) != 0)
 			if (0 != ((w[58] ^ (w[62] >>> 25)) & (1 << 4))
@@ -1065,7 +1065,7 @@ final class UbcCheck {
 					0x00000000, 0x20000000, 0x20000000, 0x00000000, 0x00000000,
 					0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000001,
 					0x00000020, 0x00000001, 0x40000002, 0x40000041, 0x40000022,
-					0x80000005, 0xc0000082, 0xc0000046 }), };
+					0x80000005, 0xc0000082, 0xc0000046 }) , };
 
 	static {
 		// Assert the DV array is indexed by maskb; that is DV block using

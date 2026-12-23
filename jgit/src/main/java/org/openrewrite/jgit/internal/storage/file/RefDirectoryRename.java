@@ -74,12 +74,12 @@ class RefDirectoryRename extends RefRename {
 			tmp.setForceUpdate(true);
 			tmp.disableRefLog();
 			switch (tmp.update(rw)) {
-			case NEW:
-			case FORCED:
-			case NO_CHANGE:
-				break;
-			default:
-				return tmp.getResult();
+				case NEW:
+				case FORCED:
+				case NO_CHANGE:
+					break;
+				default:
+					return tmp.getResult();
 			}
 
 			// Save the source's log under the temporary name, we must do
@@ -199,12 +199,12 @@ class RefDirectoryRename extends RefRename {
 			RefUpdate u = refdb.newUpdate(Constants.HEAD, false);
 			u.disableRefLog();
 			switch (u.link(target.getName())) {
-			case NEW:
-			case FORCED:
-			case NO_CHANGE:
-				return true;
-			default:
-				return false;
+				case NEW:
+				case FORCED:
+				case NO_CHANGE:
+					return true;
+				default:
+					return false;
 			}
 		} catch (IOException e) {
 			return false;

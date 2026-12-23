@@ -86,8 +86,8 @@ public class FS_Win32_Cygwin extends FS_Win32 {
 			String w;
 			try {
 				w = readPipe(dir, //
-					new String[] { cygpath, "--windows", "--absolute", pn }, // //$NON-NLS-1$ //$NON-NLS-2$
-					UTF_8.name());
+						new String[] { cygpath, "--windows", "--absolute", pn }, // //$NON-NLS-1$ //$NON-NLS-2$
+						UTF_8.name());
 			} catch (CommandFailedException e) {
 				LOG.warn(e.getMessage());
 				return null;

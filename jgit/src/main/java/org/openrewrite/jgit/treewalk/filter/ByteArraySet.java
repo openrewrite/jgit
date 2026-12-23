@@ -249,7 +249,7 @@ class ByteArraySet {
 		}
 
 		int nextHash() {
-			for (;;) {
+			for (; ; ) {
 				hash = hash * 31 + data[pos];
 				++pos;
 				if (pos == length || data[pos] == '/')

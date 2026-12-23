@@ -166,7 +166,7 @@ public class DfsReftableDatabase extends DfsRefDatabase {
 			builder.add(r);
 		}
 		return new RefMap(prefix, builder.toRefList(), RefList.emptyList(),
-			RefList.emptyList());
+				RefList.emptyList());
 	}
 
 	/** {@inheritDoc} */
@@ -244,13 +244,13 @@ public class DfsReftableDatabase extends DfsRefDatabase {
 					.execute(rw, NullProgressMonitor.INSTANCE);
 		}
 		switch (cmd.getResult()) {
-		case OK:
-			return true;
-		case REJECTED_OTHER_REASON:
-			throw new IOException(cmd.getMessage());
-		case LOCK_FAILURE:
-		default:
-			return false;
+			case OK:
+				return true;
+			case REJECTED_OTHER_REASON:
+				throw new IOException(cmd.getMessage());
+			case LOCK_FAILURE:
+			default:
+				return false;
 		}
 	}
 

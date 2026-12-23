@@ -124,11 +124,11 @@ public class DfsReader extends ObjectReader implements ObjectReuseAsIs {
 	/** {@inheritDoc} */
 	@Override
 	public Collection<CachedPack> getCachedPacksAndUpdate(
-		BitmapBuilder needBitmap) throws IOException {
+			BitmapBuilder needBitmap) throws IOException {
 		for (DfsPackFile pack : db.getPacks()) {
 			PackBitmapIndex bitmapIndex = pack.getBitmapIndex(this);
 			if (needBitmap.removeAllOrNone(bitmapIndex))
-				return Collections.<CachedPack> singletonList(
+				return Collections.<CachedPack>singletonList(
 						new DfsCachedPack(pack));
 		}
 		return Collections.emptyList();
@@ -313,7 +313,7 @@ public class DfsReader extends ObjectReader implements ObjectReuseAsIs {
 		int lastIdx = 0;
 		DfsPackFile lastPack = packs[lastIdx];
 
-		OBJECT_SCAN: for (Iterator<T> it = pending.iterator(); it.hasNext();) {
+		OBJECT_SCAN: for (Iterator<T> it = pending.iterator(); it.hasNext(); ) {
 			T t = it.next();
 			if (!skipGarbagePack(lastPack)) {
 				try {
@@ -572,8 +572,8 @@ public class DfsReader extends ObjectReader implements ObjectReuseAsIs {
 	}
 
 	private static final Comparator<DfsPackFile> PACK_SORT_FOR_REUSE =
-		Comparator.comparing(
-				DfsPackFile::getPackDescription, DfsPackDescription.reuseComparator());
+			Comparator.comparing(
+					DfsPackFile::getPackDescription, DfsPackDescription.reuseComparator());
 
 	private List<DfsPackFile> sortPacksForSelectRepresentation()
 			throws IOException {
@@ -611,7 +611,7 @@ public class DfsReader extends ObjectReader implements ObjectReuseAsIs {
 
 	private List<DfsObjectToPack> findAllFromPack(DfsPackFile pack,
 			Iterable<ObjectToPack> objects, boolean skipFound)
-					throws IOException {
+			throws IOException {
 		List<DfsObjectToPack> tmp = new BlockList<>();
 		PackIndex idx = pack.getPackIndex(this);
 		for (ObjectToPack obj : objects) {
@@ -723,7 +723,7 @@ public class DfsReader extends ObjectReader implements ObjectReuseAsIs {
 		prepareInflater();
 		pin(pack, position);
 		position += block.setInput(position, inf);
-		for (int dstoff = 0;;) {
+		for (int dstoff = 0; ; ) {
 			int n = inf.inflate(dstbuf, dstoff, dstbuf.length - dstoff);
 			dstoff += n;
 			if (inf.finished() || (headerOnly && dstoff == dstbuf.length)) {

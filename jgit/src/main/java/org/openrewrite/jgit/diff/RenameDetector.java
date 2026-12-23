@@ -65,12 +65,12 @@ public class RenameDetector {
 			// remove the path, then add it back with the new type.
 			//
 			switch (changeType) {
-			case DELETE:
-				return 1;
-			case ADD:
-				return 2;
-			default:
-				return 10;
+				case DELETE:
+					return 1;
+				case ADD:
+					return 2;
+				default:
+					return 10;
 			}
 		}
 	};
@@ -229,7 +229,9 @@ public class RenameDetector {
 	 * @return threshold in bytes of the file size.
 	 * @since 5.12
 	 */
-	public int getBigFileThreshold() { return bigFileThreshold; }
+	public int getBigFileThreshold() {
+		return bigFileThreshold;
+	}
 
 	/**
 	 * Set the file size threshold for detecting renames. Files larger than this
@@ -293,28 +295,28 @@ public class RenameDetector {
 
 		for (DiffEntry entry : entriesToAdd) {
 			switch (entry.getChangeType()) {
-			case ADD:
-				added.add(entry);
-				break;
+				case ADD:
+					added.add(entry);
+					break;
 
-			case DELETE:
-				deleted.add(entry);
-				break;
+				case DELETE:
+					deleted.add(entry);
+					break;
 
-			case MODIFY:
-				if (sameType(entry.getOldMode(), entry.getNewMode())) {
+				case MODIFY:
+					if (sameType(entry.getOldMode(), entry.getNewMode())) {
+						entries.add(entry);
+					} else {
+						List<DiffEntry> tmp = DiffEntry.breakModify(entry);
+						deleted.add(tmp.get(0));
+						added.add(tmp.get(1));
+					}
+					break;
+
+				case COPY:
+				case RENAME:
+				default:
 					entries.add(entry);
-				} else {
-					List<DiffEntry> tmp = DiffEntry.breakModify(entry);
-					deleted.add(tmp.get(0));
-					added.add(tmp.get(1));
-				}
-				break;
-
-			case COPY:
-			case RENAME:
-			default:
-				entries.add(entry);
 			}
 		}
 	}

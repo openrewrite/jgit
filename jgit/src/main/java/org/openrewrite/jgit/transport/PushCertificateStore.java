@@ -197,8 +197,8 @@ public class PushCertificateStore implements AutoCloseable {
 							RevCommit c = rw.next();
 							if (c != null) {
 								try (TreeWalk tw = TreeWalk.forPath(
-										rw.getObjectReader(), path,
-										c.getTree())) {
+											 rw.getObjectReader(), path,
+											 c.getTree())) {
 									next = read(tw);
 								}
 							} else {
@@ -458,7 +458,7 @@ public class PushCertificateStore implements AutoCloseable {
 		if (curr != null) {
 			cb.setParentId(curr);
 		} else {
-			cb.setParentIds(Collections.<ObjectId> emptyList());
+			cb.setParentIds(Collections.<ObjectId>emptyList());
 		}
 		cb.setMessage(buildMessage(pc.cert));
 		return inserter.insert(OBJ_COMMIT, cb.build());

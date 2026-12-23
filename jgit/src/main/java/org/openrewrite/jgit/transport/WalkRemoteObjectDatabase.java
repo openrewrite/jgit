@@ -70,10 +70,10 @@ abstract class WalkRemoteObjectDatabase {
 	/**
 	 * Obtain alternate connections to alternate object databases (if any).
 	 * <p>
-         * Alternates are typically read from the file
-         * {@link org.openrewrite.jgit.lib.Constants#INFO_ALTERNATES} or
-         * {@link org.openrewrite.jgit.lib.Constants#INFO_HTTP_ALTERNATES}.
-         * The content of each line must be resolved
+	 * Alternates are typically read from the file
+	 * {@link org.openrewrite.jgit.lib.Constants#INFO_ALTERNATES} or
+	 * {@link org.openrewrite.jgit.lib.Constants#INFO_HTTP_ALTERNATES}.
+	 * The content of each line must be resolved
 	 * by the implementation and a new database reference should be returned to
 	 * represent the additional location.
 	 * <p>
@@ -360,7 +360,7 @@ abstract class WalkRemoteObjectDatabase {
 			throws IOException {
 		try (BufferedReader br = openReader(listPath)) {
 			final Collection<WalkRemoteObjectDatabase> alts = new ArrayList<>();
-			for (;;) {
+			for (; ; ) {
 				String line = br.readLine();
 				if (line == null)
 					break;
@@ -396,7 +396,7 @@ abstract class WalkRemoteObjectDatabase {
 			final BufferedReader br) throws IOException {
 		Ref last = null;
 		boolean peeled = false;
-		for (;;) {
+		for (; ; ) {
 			String line = br.readLine();
 			if (line == null)
 				break;

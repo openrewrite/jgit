@@ -252,7 +252,7 @@ public class SimilarityIndex {
 		int srcKey = keyOf(srcHash[srcIdx]);
 		int dstKey = keyOf(dstHash[dstIdx]);
 
-		for (;;) {
+		for (; ; ) {
 			if (srcKey == dstKey) {
 				common += Math.min(countOf(srcHash[srcIdx]),
 						countOf(dstHash[dstIdx]));
@@ -272,11 +272,11 @@ public class SimilarityIndex {
 				srcKey = keyOf(srcHash[srcIdx]);
 
 			} else /* if (dstKey < srcKey) */{
-				// Regions of dst which do not appear in src.
-				if (++dstIdx == dstHash.length)
-					break;
-				dstKey = keyOf(dstHash[dstIdx]);
-			}
+					// Regions of dst which do not appear in src.
+					if (++dstIdx == dstHash.length)
+						break;
+					dstKey = keyOf(dstHash[dstIdx]);
+				}
 		}
 
 		return common;
@@ -313,7 +313,7 @@ public class SimilarityIndex {
 		key = (key * 0x9e370001) >>> 1; // Mix bits and ensure not negative.
 
 		int j = slot(key);
-		for (;;) {
+		for (; ; ) {
 			long v = idHash[j];
 			if (v == 0) {
 				// Empty slot in the table, store here.

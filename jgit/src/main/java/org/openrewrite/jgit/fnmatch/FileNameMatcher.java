@@ -244,24 +244,24 @@ public class FileNameMatcher {
 				escaped = false;
 			} else {
 				switch (c) {
-				case '*': {
-					final AbstractHead head = createWildCardHead(
-							invalidWildgetCharacter, true);
-					heads.add(head);
-					break;
-				}
-				case '?': {
-					final AbstractHead head = createWildCardHead(
-							invalidWildgetCharacter, false);
-					heads.add(head);
-					break;
-				}
-				case '\\':
-					escaped = true;
-					break;
-				default:
-					final CharacterHead head = new CharacterHead(c);
-					heads.add(head);
+					case '*': {
+						final AbstractHead head = createWildCardHead(
+								invalidWildgetCharacter, true);
+						heads.add(head);
+						break;
+					}
+					case '?': {
+						final AbstractHead head = createWildCardHead(
+								invalidWildgetCharacter, false);
+						heads.add(head);
+						break;
+					}
+					case '\\':
+						escaped = true;
+						break;
+					default:
+						final CharacterHead head = new CharacterHead(c);
+						heads.add(head);
 				}
 			}
 		}

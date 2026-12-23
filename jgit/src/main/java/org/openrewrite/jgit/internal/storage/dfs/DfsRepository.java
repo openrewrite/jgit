@@ -142,7 +142,7 @@ public abstract class DfsRepository extends Repository {
 		private static class EmptyAttributesNode extends AttributesNode {
 
 			public EmptyAttributesNode() {
-				super(Collections.<AttributesRule> emptyList());
+				super(Collections.<AttributesRule>emptyList());
 			}
 
 			@Override

@@ -72,83 +72,83 @@ public final class KeyGrip {
 		grip.setDetectCollision(false);
 
 		switch (publicKey.getAlgorithm()) {
-		case PublicKeyAlgorithmTags.RSA_GENERAL:
-		case PublicKeyAlgorithmTags.RSA_ENCRYPT:
-		case PublicKeyAlgorithmTags.RSA_SIGN:
-			BigInteger modulus = ((RSAPublicBCPGKey) publicKey
-					.getPublicKeyPacket().getKey()).getModulus();
-			hash(grip, modulus.toByteArray());
-			break;
-		case PublicKeyAlgorithmTags.DSA:
-			DSAPublicBCPGKey dsa = (DSAPublicBCPGKey) publicKey
-					.getPublicKeyPacket().getKey();
-			hash(grip, dsa.getP().toByteArray(), 'p', true);
-			hash(grip, dsa.getQ().toByteArray(), 'q', true);
-			hash(grip, dsa.getG().toByteArray(), 'g', true);
-			hash(grip, dsa.getY().toByteArray(), 'y', true);
-			break;
-		case PublicKeyAlgorithmTags.ELGAMAL_GENERAL:
-		case PublicKeyAlgorithmTags.ELGAMAL_ENCRYPT:
-			ElGamalPublicBCPGKey eg = (ElGamalPublicBCPGKey) publicKey
-					.getPublicKeyPacket().getKey();
-			hash(grip, eg.getP().toByteArray(), 'p', true);
-			hash(grip, eg.getG().toByteArray(), 'g', true);
-			hash(grip, eg.getY().toByteArray(), 'y', true);
-			break;
-		case PublicKeyAlgorithmTags.ECDH:
-		case PublicKeyAlgorithmTags.ECDSA:
-		case PublicKeyAlgorithmTags.EDDSA:
-			ECPublicBCPGKey ec = (ECPublicBCPGKey) publicKey
-					.getPublicKeyPacket().getKey();
-			ASN1ObjectIdentifier curveOID = ec.getCurveOID();
-			// BC doesn't know these OIDs.
-			if (OID_OPENPGP_ED25519.equals(curveOID.getId())
-					|| OID_RFC8410_ED25519.equals(curveOID.getId())) {
-				return hashEd25519(grip, ec.getEncodedPoint());
-			} else if (CryptlibObjectIdentifiers.curvey25519.equals(curveOID)
-					|| OID_RFC8410_CURVE25519.equals(curveOID.getId())) {
-				// curvey25519 actually is the OpenPGP OID for Curve25519 and is
-				// known to BC, but the parameters are for the short Weierstrass
-				// form. See https://github.com/bcgit/bc-java/issues/399 .
-				// libgcrypt uses Montgomery form.
-				return hashCurve25519(grip, ec.getEncodedPoint());
-			}
-			X9ECParameters params = getX9Parameters(curveOID);
-			if (params == null) {
-				throw new PGPException(MessageFormat
-						.format(BCText.get().unknownCurve, curveOID.getId()));
-			}
-			// Need to write p, a, b, g, n, q
-			BigInteger q = ec.getEncodedPoint();
-			byte[] g = params.getG().getEncoded(false);
-			BigInteger a = params.getCurve().getA().toBigInteger();
-			BigInteger b = params.getCurve().getB().toBigInteger();
-			BigInteger n = params.getN();
-			BigInteger p = null;
-			FiniteField field = params.getCurve().getField();
-			if (ECAlgorithms.isFpField(field)) {
-				p = field.getCharacteristic();
-			}
-			if (p == null) {
-				// Don't know...
-				throw new PGPException(MessageFormat.format(
-						BCText.get().unknownCurveParameters, curveOID.getId()));
-			}
-			hash(grip, p.toByteArray(), 'p', false);
-			hash(grip, a.toByteArray(), 'a', false);
-			hash(grip, b.toByteArray(), 'b', false);
-			hash(grip, g, 'g', false);
-			hash(grip, n.toByteArray(), 'n', false);
-			if (publicKey.getAlgorithm() == PublicKeyAlgorithmTags.EDDSA) {
-				hashQ25519(grip, q);
-			} else {
-				hash(grip, q.toByteArray(), 'q', false);
-			}
-			break;
-		default:
-			throw new PGPException(
-					MessageFormat.format(BCText.get().unknownKeyType,
-							Integer.toString(publicKey.getAlgorithm())));
+			case PublicKeyAlgorithmTags.RSA_GENERAL:
+			case PublicKeyAlgorithmTags.RSA_ENCRYPT:
+			case PublicKeyAlgorithmTags.RSA_SIGN:
+				BigInteger modulus = ((RSAPublicBCPGKey) publicKey
+						.getPublicKeyPacket().getKey()).getModulus();
+				hash(grip, modulus.toByteArray());
+				break;
+			case PublicKeyAlgorithmTags.DSA:
+				DSAPublicBCPGKey dsa = (DSAPublicBCPGKey) publicKey
+						.getPublicKeyPacket().getKey();
+				hash(grip, dsa.getP().toByteArray(), 'p', true);
+				hash(grip, dsa.getQ().toByteArray(), 'q', true);
+				hash(grip, dsa.getG().toByteArray(), 'g', true);
+				hash(grip, dsa.getY().toByteArray(), 'y', true);
+				break;
+			case PublicKeyAlgorithmTags.ELGAMAL_GENERAL:
+			case PublicKeyAlgorithmTags.ELGAMAL_ENCRYPT:
+				ElGamalPublicBCPGKey eg = (ElGamalPublicBCPGKey) publicKey
+						.getPublicKeyPacket().getKey();
+				hash(grip, eg.getP().toByteArray(), 'p', true);
+				hash(grip, eg.getG().toByteArray(), 'g', true);
+				hash(grip, eg.getY().toByteArray(), 'y', true);
+				break;
+			case PublicKeyAlgorithmTags.ECDH:
+			case PublicKeyAlgorithmTags.ECDSA:
+			case PublicKeyAlgorithmTags.EDDSA:
+				ECPublicBCPGKey ec = (ECPublicBCPGKey) publicKey
+						.getPublicKeyPacket().getKey();
+				ASN1ObjectIdentifier curveOID = ec.getCurveOID();
+				// BC doesn't know these OIDs.
+				if (OID_OPENPGP_ED25519.equals(curveOID.getId())
+						|| OID_RFC8410_ED25519.equals(curveOID.getId())) {
+					return hashEd25519(grip, ec.getEncodedPoint());
+				} else if (CryptlibObjectIdentifiers.curvey25519.equals(curveOID)
+						|| OID_RFC8410_CURVE25519.equals(curveOID.getId())) {
+					// curvey25519 actually is the OpenPGP OID for Curve25519 and is
+					// known to BC, but the parameters are for the short Weierstrass
+					// form. See https://github.com/bcgit/bc-java/issues/399 .
+					// libgcrypt uses Montgomery form.
+					return hashCurve25519(grip, ec.getEncodedPoint());
+				}
+				X9ECParameters params = getX9Parameters(curveOID);
+				if (params == null) {
+					throw new PGPException(MessageFormat
+							.format(BCText.get().unknownCurve, curveOID.getId()));
+				}
+				// Need to write p, a, b, g, n, q
+				BigInteger q = ec.getEncodedPoint();
+				byte[] g = params.getG().getEncoded(false);
+				BigInteger a = params.getCurve().getA().toBigInteger();
+				BigInteger b = params.getCurve().getB().toBigInteger();
+				BigInteger n = params.getN();
+				BigInteger p = null;
+				FiniteField field = params.getCurve().getField();
+				if (ECAlgorithms.isFpField(field)) {
+					p = field.getCharacteristic();
+				}
+				if (p == null) {
+					// Don't know...
+					throw new PGPException(MessageFormat.format(
+							BCText.get().unknownCurveParameters, curveOID.getId()));
+				}
+				hash(grip, p.toByteArray(), 'p', false);
+				hash(grip, a.toByteArray(), 'a', false);
+				hash(grip, b.toByteArray(), 'b', false);
+				hash(grip, g, 'g', false);
+				hash(grip, n.toByteArray(), 'n', false);
+				if (publicKey.getAlgorithm() == PublicKeyAlgorithmTags.EDDSA) {
+					hashQ25519(grip, q);
+				} else {
+					hash(grip, q.toByteArray(), 'q', false);
+				}
+				break;
+			default:
+				throw new PGPException(
+						MessageFormat.format(BCText.get().unknownKeyType,
+								Integer.toString(publicKey.getAlgorithm())));
 		}
 		return grip.digest();
 	}
@@ -196,30 +196,30 @@ public final class KeyGrip {
 			throws PGPException {
 		byte[] data = q.toByteArray();
 		switch (data[0]) {
-		case 0x04:
-			if (data.length != 65) {
+			case 0x04:
+				if (data.length != 65) {
+					throw new PGPException(MessageFormat.format(
+							BCText.get().corrupt25519Key, Hex.toHexString(data)));
+				}
+				// Uncompressed: should not occur with ed25519 or curve25519
 				throw new PGPException(MessageFormat.format(
-						BCText.get().corrupt25519Key, Hex.toHexString(data)));
-			}
-			// Uncompressed: should not occur with ed25519 or curve25519
-			throw new PGPException(MessageFormat.format(
-					BCText.get().uncompressed25519Key, Hex.toHexString(data)));
-		case 0x40:
-			if (data.length != 33) {
-				throw new PGPException(MessageFormat.format(
-						BCText.get().corrupt25519Key, Hex.toHexString(data)));
-			}
-			// Compressed; normal case. Skip prefix.
-			hash(grip, Arrays.copyOfRange(data, 1, data.length), 'q', false);
-			break;
-		default:
-			if (data.length != 32) {
-				throw new PGPException(MessageFormat.format(
-						BCText.get().corrupt25519Key, Hex.toHexString(data)));
-			}
-			// Compressed format without prefix. Should not occur?
-			hash(grip, data, 'q', false);
-			break;
+						BCText.get().uncompressed25519Key, Hex.toHexString(data)));
+			case 0x40:
+				if (data.length != 33) {
+					throw new PGPException(MessageFormat.format(
+							BCText.get().corrupt25519Key, Hex.toHexString(data)));
+				}
+				// Compressed; normal case. Skip prefix.
+				hash(grip, Arrays.copyOfRange(data, 1, data.length), 'q', false);
+				break;
+			default:
+				if (data.length != 32) {
+					throw new PGPException(MessageFormat.format(
+							BCText.get().corrupt25519Key, Hex.toHexString(data)));
+				}
+				// Compressed format without prefix. Should not occur?
+				hash(grip, data, 'q', false);
+				break;
 		}
 	}
 
@@ -242,7 +242,7 @@ public final class KeyGrip {
 		// For the values, see RFC 7748: https://tools.ietf.org/html/rfc7748
 		// p = 2^255 - 19
 		hash(grip, Hex.decodeStrict(
-				"7FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFED"),
+						"7FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFED"),
 				'p', false);
 		// Field: a = 1
 		hash(grip, new byte[] { 0x01 }, 'a', false);
@@ -250,7 +250,7 @@ public final class KeyGrip {
 		// See Berstein et.al., "Twisted Edwards Curves",
 		// https://doi.org/10.1007/978-3-540-68164-9_26
 		hash(grip, Hex.decodeStrict(
-				"2DFC9311D490018C7338BF8688861767FF8FF5B2BEBE27548A14B235ECA6874A"),
+						"2DFC9311D490018C7338BF8688861767FF8FF5B2BEBE27548A14B235ECA6874A"),
 				'b', false);
 		// Generator point with affine X,Y
 		// @formatter:off
@@ -259,12 +259,12 @@ public final class KeyGrip {
 		// the "04" signifies uncompressed format.
 		// @formatter:on
 		hash(grip, Hex.decodeStrict("04"
-				+ "216936D3CD6E53FEC0A4E231FDD6DC5C692CC7609525A7B2C9562D608F25D51A"
-				+ "6666666666666666666666666666666666666666666666666666666666666658"),
+						+ "216936D3CD6E53FEC0A4E231FDD6DC5C692CC7609525A7B2C9562D608F25D51A"
+						+ "6666666666666666666666666666666666666666666666666666666666666658"),
 				'g', false);
 		// order = 2^252 + 0x14def9dea2f79cd65812631a5cf5d3ed
 		hash(grip, Hex.decodeStrict(
-				"1000000000000000000000000000000014DEF9DEA2F79CD65812631A5CF5D3ED"),
+						"1000000000000000000000000000000014DEF9DEA2F79CD65812631A5CF5D3ED"),
 				'n', false);
 		hashQ25519(grip, q);
 		return grip.digest();
@@ -287,7 +287,7 @@ public final class KeyGrip {
 	@SuppressWarnings("nls")
 	static byte[] hashCurve25519(SHA1 grip, BigInteger q) throws PGPException {
 		hash(grip, Hex.decodeStrict(
-				"7FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFED"),
+						"7FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFED"),
 				'p', false);
 		// Unclear: RFC 7748 says A = 486662. This value here is (A-2)/4 =
 		// 121665. Compare ecc-curves.c in libgcrypt:
@@ -300,11 +300,11 @@ public final class KeyGrip {
 		// https://www.rfc-editor.org/errata/eid4730 and
 		// https://github.com/gpg/libgcrypt/commit/f67b6492e0b0
 		hash(grip, Hex.decodeStrict("04"
-				+ "0000000000000000000000000000000000000000000000000000000000000009"
-				+ "20AE19A1B8A086B4E01EDD2C7748D14C923D4D7E6D7C61B229E9C5A27ECED3D9"),
+						+ "0000000000000000000000000000000000000000000000000000000000000009"
+						+ "20AE19A1B8A086B4E01EDD2C7748D14C923D4D7E6D7C61B229E9C5A27ECED3D9"),
 				'g', false);
 		hash(grip, Hex.decodeStrict(
-				"1000000000000000000000000000000014DEF9DEA2F79CD65812631A5CF5D3ED"),
+						"1000000000000000000000000000000014DEF9DEA2F79CD65812631A5CF5D3ED"),
 				'n', false);
 		hashQ25519(grip, q);
 		return grip.digest();

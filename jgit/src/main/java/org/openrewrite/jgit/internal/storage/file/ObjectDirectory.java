@@ -201,7 +201,7 @@ public class ObjectDirectory extends FileObjectDatabase {
 		// Fully close all loaded alternates and clear the alternate list.
 		AlternateHandle[] alt = alternates.get();
 		if (alt != null && alternates.compareAndSet(alt, null)) {
-			for(AlternateHandle od : alt)
+			for (AlternateHandle od : alt)
 				od.close();
 		}
 	}
@@ -254,7 +254,7 @@ public class ObjectDirectory extends FileObjectDatabase {
 		return loose.hasCached(objectId)
 				|| hasPackedOrLooseInSelfOrAlternate(objectId)
 				|| (restoreFromSelfOrAlternate(objectId, null)
-						&& hasPackedOrLooseInSelfOrAlternate(objectId));
+				&& hasPackedOrLooseInSelfOrAlternate(objectId));
 	}
 
 	private boolean hasPackedOrLooseInSelfOrAlternate(AnyObjectId objectId) {
@@ -369,7 +369,7 @@ public class ObjectDirectory extends FileObjectDatabase {
 
 	private ObjectLoader openLooseFromSelfOrAlternate(WindowCursor curs,
 			AnyObjectId objectId, Set<AlternateHandle.Id> skips)
-					throws IOException {
+			throws IOException {
 		ObjectLoader ldr = openLooseObject(curs, objectId);
 		if (ldr != null) {
 			return ldr;
@@ -561,7 +561,7 @@ public class ObjectDirectory extends FileObjectDatabase {
 						shallowCommitsIds.add(ObjectId.fromString(line));
 					} catch (IllegalArgumentException ex) {
 						throw new IOException(MessageFormat
-								.format(JGitText.get().badShallowLine, line),
+										.format(JGitText.get().badShallowLine, line),
 								ex);
 					}
 				}
@@ -699,7 +699,7 @@ public class ObjectDirectory extends FileObjectDatabase {
 			db.close();
 		}
 
-		public Id getId(){
+		public Id getId() {
 			return db.getAlternateId();
 		}
 	}

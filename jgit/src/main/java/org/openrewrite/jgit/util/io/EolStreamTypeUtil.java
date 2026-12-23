@@ -62,12 +62,12 @@ public final class EolStreamTypeUtil {
 	public static EolStreamType detectStreamType(OperationType op,
 			WorkingTreeOptions options, Attributes attrs) {
 		switch (op) {
-		case CHECKIN_OP:
-			return checkInStreamType(options, attrs);
-		case CHECKOUT_OP:
-			return checkOutStreamType(options, attrs);
-		default:
-			throw new IllegalArgumentException("unknown OperationType " + op); //$NON-NLS-1$
+			case CHECKIN_OP:
+				return checkInStreamType(options, attrs);
+			case CHECKOUT_OP:
+				return checkOutStreamType(options, attrs);
+			default:
+				throw new IllegalArgumentException("unknown OperationType " + op); //$NON-NLS-1$
 		}
 	}
 
@@ -104,20 +104,20 @@ public final class EolStreamTypeUtil {
 	public static InputStream wrapInputStream(InputStream in,
 			EolStreamType conversion, boolean forCheckout) {
 		switch (conversion) {
-		case TEXT_CRLF:
-			return new AutoCRLFInputStream(in, false);
-		case TEXT_LF:
-			return AutoLFInputStream.create(in);
-		case AUTO_CRLF:
-			return new AutoCRLFInputStream(in, true);
-		case AUTO_LF:
-			EnumSet<StreamFlag> flags = forCheckout
-					? EnumSet.of(StreamFlag.DETECT_BINARY,
-							StreamFlag.FOR_CHECKOUT)
-					: EnumSet.of(StreamFlag.DETECT_BINARY);
-			return new AutoLFInputStream(in, flags);
-		default:
-			return in;
+			case TEXT_CRLF:
+				return new AutoCRLFInputStream(in, false);
+			case TEXT_LF:
+				return AutoLFInputStream.create(in);
+			case AUTO_CRLF:
+				return new AutoCRLFInputStream(in, true);
+			case AUTO_LF:
+				EnumSet<StreamFlag> flags = forCheckout
+						? EnumSet.of(StreamFlag.DETECT_BINARY,
+						StreamFlag.FOR_CHECKOUT)
+						: EnumSet.of(StreamFlag.DETECT_BINARY);
+				return new AutoLFInputStream(in, flags);
+			default:
+				return in;
 		}
 	}
 
@@ -135,16 +135,16 @@ public final class EolStreamTypeUtil {
 	public static OutputStream wrapOutputStream(OutputStream out,
 			EolStreamType conversion) {
 		switch (conversion) {
-		case TEXT_CRLF:
-			return new AutoCRLFOutputStream(out, false);
-		case AUTO_CRLF:
-			return new AutoCRLFOutputStream(out, true);
-		case TEXT_LF:
-			return new AutoLFOutputStream(out, false);
-		case AUTO_LF:
-			return new AutoLFOutputStream(out, true);
-		default:
-			return out;
+			case TEXT_CRLF:
+				return new AutoCRLFOutputStream(out, false);
+			case AUTO_CRLF:
+				return new AutoCRLFOutputStream(out, true);
+			case TEXT_LF:
+				return new AutoLFOutputStream(out, false);
+			case AUTO_LF:
+				return new AutoLFOutputStream(out, true);
+			default:
+				return out;
 		}
 	}
 
@@ -179,11 +179,11 @@ public final class EolStreamTypeUtil {
 		}
 
 		switch (options.getAutoCRLF()) {
-		case TRUE:
-		case INPUT:
-			return EolStreamType.AUTO_LF;
-		case FALSE:
-			return EolStreamType.DIRECT;
+			case TRUE:
+			case INPUT:
+				return EolStreamType.AUTO_LF;
+			case FALSE:
+				return EolStreamType.DIRECT;
 		}
 
 		return EolStreamType.DIRECT;
@@ -191,24 +191,24 @@ public final class EolStreamTypeUtil {
 
 	private static EolStreamType getOutputFormat(WorkingTreeOptions options) {
 		switch (options.getAutoCRLF()) {
-		case TRUE:
-			return EolStreamType.TEXT_CRLF;
-		case INPUT:
-			return EolStreamType.DIRECT;
-		default:
+			case TRUE:
+				return EolStreamType.TEXT_CRLF;
+			case INPUT:
+				return EolStreamType.DIRECT;
+			default:
 			// no decision
 		}
 		switch (options.getEOL()) {
-		case CRLF:
-			return EolStreamType.TEXT_CRLF;
-		case NATIVE:
-			if (SystemReader.getInstance().isWindows()) {
+			case CRLF:
 				return EolStreamType.TEXT_CRLF;
-			}
-			return EolStreamType.TEXT_LF;
-		case LF:
-		default:
-			break;
+			case NATIVE:
+				if (SystemReader.getInstance().isWindows()) {
+					return EolStreamType.TEXT_CRLF;
+				}
+				return EolStreamType.TEXT_LF;
+			case LF:
+			default:
+				break;
 		}
 		return EolStreamType.DIRECT;
 	}
@@ -248,19 +248,19 @@ public final class EolStreamTypeUtil {
 		if ("auto".equals(attrs.getValue("text"))) { //$NON-NLS-1$ //$NON-NLS-2$
 			EolStreamType basic = getOutputFormat(options);
 			switch (basic) {
-			case TEXT_CRLF:
-				return EolStreamType.AUTO_CRLF;
-			case TEXT_LF:
-				return EolStreamType.AUTO_LF;
-			default:
-				return basic;
+				case TEXT_CRLF:
+					return EolStreamType.AUTO_CRLF;
+				case TEXT_LF:
+					return EolStreamType.AUTO_LF;
+				default:
+					return basic;
 			}
 		}
 
 		switch (options.getAutoCRLF()) {
-		case TRUE:
-			return EolStreamType.AUTO_CRLF;
-		default:
+			case TRUE:
+				return EolStreamType.AUTO_CRLF;
+			default:
 			// no decision
 		}
 

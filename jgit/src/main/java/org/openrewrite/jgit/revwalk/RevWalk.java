@@ -451,7 +451,7 @@ public class RevWalk implements Iterable<RevCommit>, AutoCloseable {
 	 * @since 5.12
 	 */
 	public List<Ref> getMergedInto(RevCommit commit, Collection<Ref> refs)
-			throws IOException{
+			throws IOException {
 		return getMergedInto(commit, refs, NullProgressMonitor.INSTANCE);
 	}
 
@@ -475,7 +475,7 @@ public class RevWalk implements Iterable<RevCommit>, AutoCloseable {
 	 * @since 5.12
 	 */
 	public List<Ref> getMergedInto(RevCommit commit, Collection<Ref> refs,
-					ProgressMonitor monitor) throws IOException{
+			ProgressMonitor monitor) throws IOException {
 		return getMergedInto(commit, refs,
 				GetMergedIntoStrategy.EVALUATE_ALL,
 				monitor);
@@ -525,7 +525,7 @@ public class RevWalk implements Iterable<RevCommit>, AutoCloseable {
 	}
 
 	private List<Ref> getMergedInto(RevCommit needle, Collection<Ref> haystacks,
-				Enum returnStrategy, ProgressMonitor monitor) throws IOException {
+			Enum returnStrategy, ProgressMonitor monitor) throws IOException {
 		List<Ref> result = new ArrayList<>();
 		List<RevCommit> uninteresting = new ArrayList<>();
 		List<RevCommit> marked = new ArrayList<>();
@@ -536,7 +536,7 @@ public class RevWalk implements Iterable<RevCommit>, AutoCloseable {
 			reset(~freeFlags & APP_FLAGS);
 			filter = RevFilter.ALL;
 			treeFilter = TreeFilter.ALL;
-			for (Ref r: haystacks) {
+			for (Ref r : haystacks) {
 				if (monitor.isCancelled()) {
 					return result;
 				}
@@ -563,7 +563,7 @@ public class RevWalk implements Iterable<RevCommit>, AutoCloseable {
 						break;
 					}
 				}
-				if(!commitFound){
+				if (!commitFound) {
 					markUninteresting(c);
 					uninteresting.add(c);
 					if (returnStrategy == GetMergedIntoStrategy.RETURN_ON_FIRST_NOT_FOUND) {
@@ -928,21 +928,21 @@ public class RevWalk implements Iterable<RevCommit>, AutoCloseable {
 		RevObject r = objects.get(id);
 		if (r == null) {
 			switch (type) {
-			case Constants.OBJ_COMMIT:
-				r = createCommit(id);
-				break;
-			case Constants.OBJ_TREE:
-				r = new RevTree(id);
-				break;
-			case Constants.OBJ_BLOB:
-				r = new RevBlob(id);
-				break;
-			case Constants.OBJ_TAG:
-				r = new RevTag(id);
-				break;
-			default:
-				throw new IllegalArgumentException(MessageFormat.format(
-						JGitText.get().invalidGitType, Integer.valueOf(type)));
+				case Constants.OBJ_COMMIT:
+					r = createCommit(id);
+					break;
+				case Constants.OBJ_TREE:
+					r = new RevTree(id);
+					break;
+				case Constants.OBJ_BLOB:
+					r = new RevBlob(id);
+					break;
+				case Constants.OBJ_TAG:
+					r = new RevTag(id);
+					break;
+				default:
+					throw new IllegalArgumentException(MessageFormat.format(
+							JGitText.get().invalidGitType, Integer.valueOf(type)));
 			}
 			objects.add(r);
 		}
@@ -1084,31 +1084,31 @@ public class RevWalk implements Iterable<RevCommit>, AutoCloseable {
 		RevObject r;
 		int type = ldr.getType();
 		switch (type) {
-		case Constants.OBJ_COMMIT: {
-			final RevCommit c = createCommit(id);
-			c.parseCanonical(this, getCachedBytes(c, ldr));
-			r = c;
-			break;
-		}
-		case Constants.OBJ_TREE: {
-			r = new RevTree(id);
-			r.flags |= PARSED;
-			break;
-		}
-		case Constants.OBJ_BLOB: {
-			r = new RevBlob(id);
-			r.flags |= PARSED;
-			break;
-		}
-		case Constants.OBJ_TAG: {
-			final RevTag t = new RevTag(id);
-			t.parseCanonical(this, getCachedBytes(t, ldr));
-			r = t;
-			break;
-		}
-		default:
-			throw new IllegalArgumentException(MessageFormat.format(
-					JGitText.get().badObjectType, Integer.valueOf(type)));
+			case Constants.OBJ_COMMIT: {
+				final RevCommit c = createCommit(id);
+				c.parseCanonical(this, getCachedBytes(c, ldr));
+				r = c;
+				break;
+			}
+			case Constants.OBJ_TREE: {
+				r = new RevTree(id);
+				r.flags |= PARSED;
+				break;
+			}
+			case Constants.OBJ_BLOB: {
+				r = new RevBlob(id);
+				r.flags |= PARSED;
+				break;
+			}
+			case Constants.OBJ_TAG: {
+				final RevTag t = new RevTag(id);
+				t.parseCanonical(this, getCachedBytes(t, ldr));
+				r = t;
+				break;
+			}
+			default:
+				throw new IllegalArgumentException(MessageFormat.format(
+						JGitText.get().badObjectType, Integer.valueOf(type)));
 		}
 		objects.add(r);
 		return r;
@@ -1481,7 +1481,7 @@ public class RevWalk implements Iterable<RevCommit>, AutoCloseable {
 			q.add(c);
 		}
 
-		for (;;) {
+		for (; ; ) {
 			final RevCommit c = q.next();
 			if (c == null)
 				break;

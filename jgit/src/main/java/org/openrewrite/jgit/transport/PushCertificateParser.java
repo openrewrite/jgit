@@ -366,7 +366,7 @@ public class PushCertificateParser {
 			}
 			nonceStatus = nonceGenerator != null
 					? nonceGenerator.verify(
-						receivedNonce, sentNonce(), db, stateless, nonceSlopLimit)
+					receivedNonce, sentNonce(), db, stateless, nonceSlopLimit)
 					: NonceStatus.UNSOLICITED;
 			// An empty line.
 			if (!reader.read().isEmpty()) {

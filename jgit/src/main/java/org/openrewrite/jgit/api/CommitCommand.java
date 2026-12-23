@@ -260,7 +260,7 @@ public class CommitCommand extends GitCommand<RevCommit> {
 						hookErrRedirect.get(PostCommitHook.NAME)).call();
 			} catch (Exception e) {
 				log.error(MessageFormat.format(
-						JGitText.get().postCommitHookFailed, e.getMessage()),
+								JGitText.get().postCommitHookFailed, e.getMessage()),
 						e);
 			}
 			return revCommit;
@@ -314,7 +314,7 @@ public class CommitCommand extends GitCommand<RevCommit> {
 		} else {
 			String prefix = amend ? "commit (amend): " //$NON-NLS-1$
 					: parents.isEmpty() ? "commit (initial): " //$NON-NLS-1$
-							: "commit: "; //$NON-NLS-1$
+					: "commit: "; //$NON-NLS-1$
 			ru.setRefLogMessage(prefix + revCommit.getShortMessage(),
 					false);
 		}
@@ -325,33 +325,33 @@ public class CommitCommand extends GitCommand<RevCommit> {
 		}
 		Result rc = ru.forceUpdate();
 		switch (rc) {
-		case NEW:
-		case FORCED:
-		case FAST_FORWARD: {
-			setCallable(false);
-			if (state == RepositoryState.MERGING_RESOLVED
-					|| isMergeDuringRebase(state)) {
-				// Commit was successful. Now delete the files
-				// used for merge commits
-				repo.writeMergeCommitMsg(null);
-				repo.writeMergeHeads(null);
-			} else if (state == RepositoryState.CHERRY_PICKING_RESOLVED) {
-				repo.writeMergeCommitMsg(null);
-				repo.writeCherryPickHead(null);
-			} else if (state == RepositoryState.REVERTING_RESOLVED) {
-				repo.writeMergeCommitMsg(null);
-				repo.writeRevertHead(null);
+			case NEW:
+			case FORCED:
+			case FAST_FORWARD: {
+				setCallable(false);
+				if (state == RepositoryState.MERGING_RESOLVED
+						|| isMergeDuringRebase(state)) {
+					// Commit was successful. Now delete the files
+					// used for merge commits
+					repo.writeMergeCommitMsg(null);
+					repo.writeMergeHeads(null);
+				} else if (state == RepositoryState.CHERRY_PICKING_RESOLVED) {
+					repo.writeMergeCommitMsg(null);
+					repo.writeCherryPickHead(null);
+				} else if (state == RepositoryState.REVERTING_RESOLVED) {
+					repo.writeMergeCommitMsg(null);
+					repo.writeRevertHead(null);
+				}
+				break;
 			}
-			break;
-		}
-		case REJECTED:
-		case LOCK_FAILURE:
-			throw new ConcurrentRefUpdateException(
-					JGitText.get().couldNotLockHEAD, ru.getRef(), rc);
-		default:
-			throw new JGitInternalException(MessageFormat.format(
-					JGitText.get().updatingRefFailed, Constants.HEAD,
-					commitId.toString(), rc));
+			case REJECTED:
+			case LOCK_FAILURE:
+				throw new ConcurrentRefUpdateException(
+						JGitText.get().couldNotLockHEAD, ru.getRef(), rc);
+			default:
+				throw new JGitInternalException(MessageFormat.format(
+						JGitText.get().updatingRefFailed, Constants.HEAD,
+						commitId.toString(), rc));
 		}
 	}
 
@@ -451,7 +451,7 @@ public class CommitCommand extends GitCommand<RevCommit> {
 								long contentLength = fTree
 										.getEntryContentLength();
 								try (InputStream inputStream = fTree
-										.openEntryStream()) {
+											 .openEntryStream()) {
 									dcEntry.setObjectId(inserter.insert(
 											Constants.OBJ_BLOB, contentLength,
 											inputStream));
@@ -466,8 +466,8 @@ public class CommitCommand extends GitCommand<RevCommit> {
 
 						if (emptyCommit
 								&& (hTree == null || !hTree.idEqual(fTree)
-										|| hTree.getEntryRawMode() != fTree
-												.getEntryRawMode()))
+								|| hTree.getEntryRawMode() != fTree
+								.getEntryRawMode()))
 							// this is a change
 							emptyCommit = false;
 					} else {

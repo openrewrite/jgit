@@ -123,7 +123,7 @@ public final class BitmapWalker {
 	public BitmapBuilder findObjects(Iterable<? extends ObjectId> start, BitmapBuilder seen,
 			boolean ignoreMissing)
 			throws MissingObjectException, IncorrectObjectTypeException,
-				   IOException {
+			IOException {
 		if (!ignoreMissing) {
 			return findObjectsWalk(start, seen, false);
 		}
@@ -244,8 +244,8 @@ public final class BitmapWalker {
 
 		@Override
 		public final boolean include(ObjectWalk walker, AnyObjectId objid)
-			throws MissingObjectException, IncorrectObjectTypeException,
-			       IOException {
+				throws MissingObjectException, IncorrectObjectTypeException,
+				IOException {
 			return !bitmap.contains(objid);
 		}
 	}

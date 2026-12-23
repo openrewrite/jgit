@@ -267,7 +267,7 @@ public class RemoteConfig implements Serializable {
 			// Ignore current entry if not longer than previous match
 			if (match != null
 					&& match.getKey().length() > replacement.getKey()
-							.length()) {
+					.length()) {
 				continue;
 			}
 			if (!uri.startsWith(replacement.getKey())) {
