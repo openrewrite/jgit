@@ -50,16 +50,16 @@ abstract class HttpAuthMethod {
 	 */
 	public enum Type {
 		NONE {
-			@Override
-			public HttpAuthMethod method(String hdr) {
-				return None.INSTANCE;
-			}
+		@Override
+		public HttpAuthMethod method(String hdr) {
+			return None.INSTANCE;
+		}
 
-			@Override
-			public String getSchemeName() {
-				return "None"; //$NON-NLS-1$
-			}
-		},
+		@Override
+		public String getSchemeName() {
+			return "None"; //$NON-NLS-1$
+		}
+	},
 		BASIC {
 			@Override
 			public HttpAuthMethod method(String hdr) {
@@ -93,6 +93,7 @@ abstract class HttpAuthMethod {
 				return "Negotiate"; //$NON-NLS-1$
 			}
 		};
+
 		/**
 		 * Creates a HttpAuthMethod instance configured with the provided HTTP
 		 * WWW-Authenticate header.
@@ -248,6 +249,7 @@ abstract class HttpAuthMethod {
 	/** Performs no user authentication. */
 	private static class None extends HttpAuthMethod {
 		static final None INSTANCE = new None();
+
 		public None() {
 			super(Type.NONE);
 		}
@@ -480,6 +482,7 @@ abstract class HttpAuthMethod {
 				.detect();
 
 		private static final Oid OID;
+
 		static {
 			try {
 				// OID for SPNEGO

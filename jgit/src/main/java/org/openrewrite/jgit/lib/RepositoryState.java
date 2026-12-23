@@ -14,6 +14,7 @@
 package org.openrewrite.jgit.lib;
 
 import org.openrewrite.jgit.internal.JGitText;
+
 /**
  * Important state of the repository that affects what can and cannot bed
  * done. This is things like unhandled conflicted merges and unfinished rebase.
@@ -24,70 +25,104 @@ import org.openrewrite.jgit.internal.JGitText;
 public enum RepositoryState {
 	/** Has no work tree and cannot be used for normal editing. */
 	BARE {
-		@Override
-		public boolean canCheckout() { return false; }
+	@Override
+	public boolean canCheckout() {
+		return false;
+	}
 
-		@Override
-		public boolean canResetHead() { return false; }
+	@Override
+	public boolean canResetHead() {
+		return false;
+	}
 
-		@Override
-		public boolean canCommit() { return false; }
+	@Override
+	public boolean canCommit() {
+		return false;
+	}
 
-		@Override
-		public boolean canAmend() { return false; }
+	@Override
+	public boolean canAmend() {
+		return false;
+	}
 
-		@Override
-		public boolean isRebasing() { return false; }
+	@Override
+	public boolean isRebasing() {
+		return false;
+	}
 
-		@Override
-		public String getDescription() {
-			return JGitText.get().repositoryState_bare;
-		}
-	},
+	@Override
+	public String getDescription() {
+		return JGitText.get().repositoryState_bare;
+	}
+},
 
 	/**
 	 * A safe state for working normally
 	 * */
 	SAFE {
 		@Override
-		public boolean canCheckout() { return true; }
+		public boolean canCheckout() {
+			return true;
+		}
 
 		@Override
-		public boolean canResetHead() { return true; }
+		public boolean canResetHead() {
+			return true;
+		}
 
 		@Override
-		public boolean canCommit() { return true; }
+		public boolean canCommit() {
+			return true;
+		}
 
 		@Override
-		public boolean canAmend() { return true; }
+		public boolean canAmend() {
+			return true;
+		}
 
 		@Override
-		public boolean isRebasing() { return false; }
+		public boolean isRebasing() {
+			return false;
+		}
 
 		@Override
-		public String getDescription() { return JGitText.get().repositoryState_normal; }
+		public String getDescription() {
+			return JGitText.get().repositoryState_normal;
+		}
 	},
 
 	/** An unfinished merge. Must resolve or reset before continuing normally
 	 */
 	MERGING {
 		@Override
-		public boolean canCheckout() { return false; }
+		public boolean canCheckout() {
+			return false;
+		}
 
 		@Override
-		public boolean canResetHead() { return true; }
+		public boolean canResetHead() {
+			return true;
+		}
 
 		@Override
-		public boolean canCommit() { return false; }
+		public boolean canCommit() {
+			return false;
+		}
 
 		@Override
-		public boolean canAmend() { return false; }
+		public boolean canAmend() {
+			return false;
+		}
 
 		@Override
-		public boolean isRebasing() { return false; }
+		public boolean isRebasing() {
+			return false;
+		}
 
 		@Override
-		public String getDescription() { return JGitText.get().repositoryState_conflicts; }
+		public String getDescription() {
+			return JGitText.get().repositoryState_conflicts;
+		}
 	},
 
 	/**
@@ -96,44 +131,68 @@ public enum RepositoryState {
 	 */
 	MERGING_RESOLVED {
 		@Override
-		public boolean canCheckout() { return true; }
+		public boolean canCheckout() {
+			return true;
+		}
 
 		@Override
-		public boolean canResetHead() { return true; }
+		public boolean canResetHead() {
+			return true;
+		}
 
 		@Override
-		public boolean canCommit() { return true; }
+		public boolean canCommit() {
+			return true;
+		}
 
 		@Override
-		public boolean canAmend() { return false; }
+		public boolean canAmend() {
+			return false;
+		}
 
 		@Override
-		public boolean isRebasing() { return false; }
+		public boolean isRebasing() {
+			return false;
+		}
 
 		@Override
-		public String getDescription() { return JGitText.get().repositoryState_merged; }
+		public String getDescription() {
+			return JGitText.get().repositoryState_merged;
+		}
 	},
 
 	/** An unfinished cherry-pick. Must resolve or reset before continuing normally
 	 */
 	CHERRY_PICKING {
 		@Override
-		public boolean canCheckout() { return false; }
+		public boolean canCheckout() {
+			return false;
+		}
 
 		@Override
-		public boolean canResetHead() { return true; }
+		public boolean canResetHead() {
+			return true;
+		}
 
 		@Override
-		public boolean canCommit() { return false; }
+		public boolean canCommit() {
+			return false;
+		}
 
 		@Override
-		public boolean canAmend() { return false; }
+		public boolean canAmend() {
+			return false;
+		}
 
 		@Override
-		public boolean isRebasing() { return false; }
+		public boolean isRebasing() {
+			return false;
+		}
 
 		@Override
-		public String getDescription() { return JGitText.get().repositoryState_conflicts; }
+		public String getDescription() {
+			return JGitText.get().repositoryState_conflicts;
+		}
 	},
 
 	/**
@@ -142,44 +201,68 @@ public enum RepositoryState {
 	 */
 	CHERRY_PICKING_RESOLVED {
 		@Override
-		public boolean canCheckout() { return true; }
+		public boolean canCheckout() {
+			return true;
+		}
 
 		@Override
-		public boolean canResetHead() { return true; }
+		public boolean canResetHead() {
+			return true;
+		}
 
 		@Override
-		public boolean canCommit() { return true; }
+		public boolean canCommit() {
+			return true;
+		}
 
 		@Override
-		public boolean canAmend() { return false; }
+		public boolean canAmend() {
+			return false;
+		}
 
 		@Override
-		public boolean isRebasing() { return false; }
+		public boolean isRebasing() {
+			return false;
+		}
 
 		@Override
-		public String getDescription() { return JGitText.get().repositoryState_merged; }
+		public String getDescription() {
+			return JGitText.get().repositoryState_merged;
+		}
 	},
 
 	/** An unfinished revert. Must resolve or reset before continuing normally
 	 */
 	REVERTING {
 		@Override
-		public boolean canCheckout() { return false; }
+		public boolean canCheckout() {
+			return false;
+		}
 
 		@Override
-		public boolean canResetHead() { return true; }
+		public boolean canResetHead() {
+			return true;
+		}
 
 		@Override
-		public boolean canCommit() { return false; }
+		public boolean canCommit() {
+			return false;
+		}
 
 		@Override
-		public boolean canAmend() { return false; }
+		public boolean canAmend() {
+			return false;
+		}
 
 		@Override
-		public boolean isRebasing() { return false; }
+		public boolean isRebasing() {
+			return false;
+		}
 
 		@Override
-		public String getDescription() { return JGitText.get().repositoryState_conflicts; }
+		public String getDescription() {
+			return JGitText.get().repositoryState_conflicts;
+		}
 	},
 
 	/**
@@ -188,22 +271,34 @@ public enum RepositoryState {
 	 */
 	REVERTING_RESOLVED {
 		@Override
-		public boolean canCheckout() { return true; }
+		public boolean canCheckout() {
+			return true;
+		}
 
 		@Override
-		public boolean canResetHead() { return true; }
+		public boolean canResetHead() {
+			return true;
+		}
 
 		@Override
-		public boolean canCommit() { return true; }
+		public boolean canCommit() {
+			return true;
+		}
 
 		@Override
-		public boolean canAmend() { return false; }
+		public boolean canAmend() {
+			return false;
+		}
 
 		@Override
-		public boolean isRebasing() { return false; }
+		public boolean isRebasing() {
+			return false;
+		}
 
 		@Override
-		public String getDescription() { return JGitText.get().repositoryState_merged; }
+		public String getDescription() {
+			return JGitText.get().repositoryState_merged;
+		}
 	},
 
 	/**
@@ -211,22 +306,34 @@ public enum RepositoryState {
 	 */
 	REBASING {
 		@Override
-		public boolean canCheckout() { return false; }
+		public boolean canCheckout() {
+			return false;
+		}
 
 		@Override
-		public boolean canResetHead() { return false; }
+		public boolean canResetHead() {
+			return false;
+		}
 
 		@Override
-		public boolean canCommit() { return true; }
+		public boolean canCommit() {
+			return true;
+		}
 
 		@Override
-		public boolean canAmend() { return true; }
+		public boolean canAmend() {
+			return true;
+		}
 
 		@Override
-		public boolean isRebasing() { return true; }
+		public boolean isRebasing() {
+			return true;
+		}
 
 		@Override
-		public String getDescription() { return JGitText.get().repositoryState_rebaseOrApplyMailbox; }
+		public String getDescription() {
+			return JGitText.get().repositoryState_rebaseOrApplyMailbox;
+		}
 	},
 
 	/**
@@ -234,22 +341,34 @@ public enum RepositoryState {
 	 */
 	REBASING_REBASING {
 		@Override
-		public boolean canCheckout() { return false; }
+		public boolean canCheckout() {
+			return false;
+		}
 
 		@Override
-		public boolean canResetHead() { return false; }
+		public boolean canResetHead() {
+			return false;
+		}
 
 		@Override
-		public boolean canCommit() { return true; }
+		public boolean canCommit() {
+			return true;
+		}
 
 		@Override
-		public boolean canAmend() { return true; }
+		public boolean canAmend() {
+			return true;
+		}
 
 		@Override
-		public boolean isRebasing() { return true; }
+		public boolean isRebasing() {
+			return true;
+		}
 
 		@Override
-		public String getDescription() { return JGitText.get().repositoryState_rebase; }
+		public String getDescription() {
+			return JGitText.get().repositoryState_rebase;
+		}
 	},
 
 	/**
@@ -257,22 +376,34 @@ public enum RepositoryState {
 	 */
 	APPLY {
 		@Override
-		public boolean canCheckout() { return false; }
+		public boolean canCheckout() {
+			return false;
+		}
 
 		@Override
-		public boolean canResetHead() { return false; }
+		public boolean canResetHead() {
+			return false;
+		}
 
 		@Override
-		public boolean canCommit() { return true; }
+		public boolean canCommit() {
+			return true;
+		}
 
 		@Override
-		public boolean canAmend() { return true; }
+		public boolean canAmend() {
+			return true;
+		}
 
 		@Override
-		public boolean isRebasing() { return false; }
+		public boolean isRebasing() {
+			return false;
+		}
 
 		@Override
-		public String getDescription() { return JGitText.get().repositoryState_applyMailbox; }
+		public String getDescription() {
+			return JGitText.get().repositoryState_applyMailbox;
+		}
 	},
 
 	/**
@@ -280,22 +411,34 @@ public enum RepositoryState {
 	 */
 	REBASING_MERGE {
 		@Override
-		public boolean canCheckout() { return false; }
+		public boolean canCheckout() {
+			return false;
+		}
 
 		@Override
-		public boolean canResetHead() { return false; }
+		public boolean canResetHead() {
+			return false;
+		}
 
 		@Override
-		public boolean canCommit() { return true; }
+		public boolean canCommit() {
+			return true;
+		}
 
 		@Override
-		public boolean canAmend() { return true; }
+		public boolean canAmend() {
+			return true;
+		}
 
 		@Override
-		public boolean isRebasing() { return true; }
+		public boolean isRebasing() {
+			return true;
+		}
 
 		@Override
-		public String getDescription() { return JGitText.get().repositoryState_rebaseWithMerge; }
+		public String getDescription() {
+			return JGitText.get().repositoryState_rebaseWithMerge;
+		}
 	},
 
 	/**
@@ -303,22 +446,34 @@ public enum RepositoryState {
 	 */
 	REBASING_INTERACTIVE {
 		@Override
-		public boolean canCheckout() { return false; }
+		public boolean canCheckout() {
+			return false;
+		}
 
 		@Override
-		public boolean canResetHead() { return false; }
+		public boolean canResetHead() {
+			return false;
+		}
 
 		@Override
-		public boolean canCommit() { return true; }
+		public boolean canCommit() {
+			return true;
+		}
 
 		@Override
-		public boolean canAmend() { return true; }
+		public boolean canAmend() {
+			return true;
+		}
 
 		@Override
-		public boolean isRebasing() { return true; }
+		public boolean isRebasing() {
+			return true;
+		}
 
 		@Override
-		public String getDescription() { return JGitText.get().repositoryState_rebaseInteractive; }
+		public String getDescription() {
+			return JGitText.get().repositoryState_rebaseInteractive;
+		}
 	},
 
 	/**
@@ -327,24 +482,36 @@ public enum RepositoryState {
 	BISECTING {
 		/* Changing head is a normal operation when bisecting */
 		@Override
-		public boolean canCheckout() { return true; }
+		public boolean canCheckout() {
+			return true;
+		}
 
 		/* Do not reset, checkout instead */
 		@Override
-		public boolean canResetHead() { return false; }
+		public boolean canResetHead() {
+			return false;
+		}
 
 		/* Commit during bisect is useful */
 		@Override
-		public boolean canCommit() { return true; }
+		public boolean canCommit() {
+			return true;
+		}
 
 		@Override
-		public boolean canAmend() { return false; }
+		public boolean canAmend() {
+			return false;
+		}
 
 		@Override
-		public boolean isRebasing() { return false; }
+		public boolean isRebasing() {
+			return false;
+		}
 
 		@Override
-		public String getDescription() { return JGitText.get().repositoryState_bisecting; }
+		public String getDescription() {
+			return JGitText.get().repositoryState_bisecting;
+		}
 	};
 
 	/**

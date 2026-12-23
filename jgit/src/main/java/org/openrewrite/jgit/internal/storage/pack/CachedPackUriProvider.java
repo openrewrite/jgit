@@ -33,7 +33,7 @@ public interface CachedPackUriProvider {
 	 */
 	@Nullable
 	PackInfo getInfo(CachedPack pack, Collection<String> protocolsSupported)
-		throws IOException;
+			throws IOException;
 
 	/**
 	 * Information about a packfile.

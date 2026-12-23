@@ -385,7 +385,7 @@ public class DirCacheCheckout {
 					}
 				} else
 					update(m.getEntryPathString(), m.getEntryObjectId(),
-						m.getEntryFileMode());
+							m.getEntryFileMode());
 			} else if (f == null || !m.idEqual(i)) {
 				// The working tree file is missing or the merge content differs
 				// from index content
@@ -625,26 +625,26 @@ public class DirCacheCheckout {
 			return new ArrayList<>(0);
 		}
 		switch (n) {
-		case 0:
-			return strings;
-		case 1:
-			strings.remove(indicesToRemove.get(0));
-			return strings;
-		default:
-			int length = strings.size();
-			ArrayList<String> result = new ArrayList<>(length - n);
-			// Process indicesToRemove from the back; we know that it
-			// contains indices in descending order.
-			int j = n - 1;
-			int idx = indicesToRemove.get(j);
-			for (int i = 0; i < length; i++) {
-				if (i == idx) {
-					idx = (--j >= 0) ? indicesToRemove.get(j) : -1;
-				} else {
-					result.add(strings.get(i));
+			case 0:
+				return strings;
+			case 1:
+				strings.remove(indicesToRemove.get(0));
+				return strings;
+			default:
+				int length = strings.size();
+				ArrayList<String> result = new ArrayList<>(length - n);
+				// Process indicesToRemove from the back; we know that it
+				// contains indices in descending order.
+				int j = n - 1;
+				int idx = indicesToRemove.get(j);
+				for (int i = 0; i < length; i++) {
+					if (i == idx) {
+						idx = (--j >= 0) ? indicesToRemove.get(j) : -1;
+					} else {
+						result.add(strings.get(i));
+					}
 				}
-			}
-			return result;
+				return result;
 		}
 	}
 
@@ -654,7 +654,7 @@ public class DirCacheCheckout {
 		return a.substring(0, as + 1).equals(b.substring(0, bs + 1));
 	}
 
-	 private void removeEmptyParents(File f) {
+	private void removeEmptyParents(File f) {
 		File parentFile = f.getParentFile();
 
 		while (parentFile != null && !parentFile.equals(repo.getWorkTree())) {
@@ -789,73 +789,73 @@ public class DirCacheCheckout {
 			// they represent no conflict, e.g. 0xFFF, 0xDDD, ... The following
 			// switch processes all relevant cases.
 			switch (ffMask) {
-			case 0xDDF: // 1 2
-				if (f != null && isModifiedSubtree_IndexWorkingtree(name)) {
-					conflict(name, dce, h, m); // 1
-				} else {
-					update(name, mId, mMode); // 2
-				}
+				case 0xDDF: // 1 2
+					if (f != null && isModifiedSubtree_IndexWorkingtree(name)) {
+						conflict(name, dce, h, m); // 1
+					} else {
+						update(name, mId, mMode); // 2
+					}
 
-				break;
-			case 0xDFD: // 3 4
-				keep(name, dce, f);
-				break;
-			case 0xF0D: // 18
-				remove(name);
-				break;
-			case 0xDFF: // 5 5b 6 6b
-				if (equalIdAndMode(iId, iMode, mId, mMode))
-					keep(name, dce, f); // 5 6
-				else
-					conflict(name, dce, h, m); // 5b 6b
-				break;
-			case 0xFDD: // 10 11
-				// TODO: make use of tree extension as soon as available in jgit
-				// we would like to do something like
-				// if (!equalIdAndMode(iId, iMode, mId, mMode)
-				//   conflict(name, i.getDirCacheEntry(), h, m);
-				// But since we don't know the id of a tree in the index we do
-				// nothing here and wait that conflicts between index and merge
-				// are found later
-				break;
-			case 0xD0F: // 19
-				update(name, mId, mMode);
-				break;
-			case 0xDF0: // conflict without a rule
-			case 0x0FD: // 15
-				conflict(name, dce, h, m);
-				break;
-			case 0xFDF: // 7 8 9
-				if (equalIdAndMode(hId, hMode, mId, mMode)) {
-					if (isModifiedSubtree_IndexWorkingtree(name))
-						conflict(name, dce, h, m); // 8
+					break;
+				case 0xDFD: // 3 4
+					keep(name, dce, f);
+					break;
+				case 0xF0D: // 18
+					remove(name);
+					break;
+				case 0xDFF: // 5 5b 6 6b
+					if (equalIdAndMode(iId, iMode, mId, mMode))
+						keep(name, dce, f); // 5 6
 					else
-						update(name, mId, mMode); // 7
-				} else
-					conflict(name, dce, h, m); // 9
-				break;
-			case 0xFD0: // keep without a rule
-				keep(name, dce, f);
-				break;
-			case 0xFFD: // 12 13 14
-				if (equalIdAndMode(hId, hMode, iId, iMode))
-					if (f != null
-							&& f.isModified(dce, true,
-									this.walk.getObjectReader()))
-						conflict(name, dce, h, m); // 13
-					else
-						remove(name); // 12
-				else
-					conflict(name, dce, h, m); // 14
-				break;
-			case 0x0DF: // 16 17
-				if (!isModifiedSubtree_IndexWorkingtree(name))
+						conflict(name, dce, h, m); // 5b 6b
+					break;
+				case 0xFDD: // 10 11
+					// TODO: make use of tree extension as soon as available in jgit
+					// we would like to do something like
+					// if (!equalIdAndMode(iId, iMode, mId, mMode)
+					//   conflict(name, i.getDirCacheEntry(), h, m);
+					// But since we don't know the id of a tree in the index we do
+					// nothing here and wait that conflicts between index and merge
+					// are found later
+					break;
+				case 0xD0F: // 19
 					update(name, mId, mMode);
-				else
+					break;
+				case 0xDF0: // conflict without a rule
+				case 0x0FD: // 15
 					conflict(name, dce, h, m);
-				break;
-			default:
-				keep(name, dce, f);
+					break;
+				case 0xFDF: // 7 8 9
+					if (equalIdAndMode(hId, hMode, mId, mMode)) {
+						if (isModifiedSubtree_IndexWorkingtree(name))
+							conflict(name, dce, h, m); // 8
+						else
+							update(name, mId, mMode); // 7
+					} else
+						conflict(name, dce, h, m); // 9
+					break;
+				case 0xFD0: // keep without a rule
+					keep(name, dce, f);
+					break;
+				case 0xFFD: // 12 13 14
+					if (equalIdAndMode(hId, hMode, iId, iMode))
+						if (f != null
+								&& f.isModified(dce, true,
+								this.walk.getObjectReader()))
+							conflict(name, dce, h, m); // 13
+						else
+							remove(name); // 12
+					else
+						conflict(name, dce, h, m); // 14
+					break;
+				case 0x0DF: // 16 17
+					if (!isModifiedSubtree_IndexWorkingtree(name))
+						update(name, mId, mMode);
+					else
+						conflict(name, dce, h, m);
+					break;
+				default:
+					keep(name, dce, f);
 			}
 			return;
 		}
@@ -894,7 +894,7 @@ public class DirCacheCheckout {
 					// workingtree-file
 					if (mId == null
 							|| !equalIdAndMode(mId, mMode,
-									f.getEntryObjectId(), f.getEntryFileMode())) {
+							f.getEntryObjectId(), f.getEntryFileMode())) {
 						conflict(name, null, h, m);
 						return;
 					}
@@ -967,18 +967,18 @@ public class DirCacheCheckout {
 
 				if (m == null
 						|| !isModified_IndexTree(name, iId, iMode, mId, mMode,
-								mergeCommitTree)) {
+						mergeCommitTree)) {
 					// Merge contains nothing or the same as Index
 					// Nothing in Head
 					// Something in Index
-					if (m==null && walk.isDirectoryFileConflict()) {
+					if (m == null && walk.isDirectoryFileConflict()) {
 						// Nothing in Merge and current path is part of
 						// File/Folder conflict
 						// Nothing in Head
 						// Something in Index
 						if (dce != null
 								&& (f == null || f.isModified(dce, true,
-										this.walk.getObjectReader())))
+								this.walk.getObjectReader())))
 							// No file or file is dirty
 							// Nothing in Merge and current path is part of
 							// File/Folder conflict
@@ -1048,7 +1048,7 @@ public class DirCacheCheckout {
 						// Something in Head
 						if (f != null
 								&& f.isModified(dce, true,
-										this.walk.getObjectReader())) {
+								this.walk.getObjectReader())) {
 							// file is dirty
 							// Index contains the same as Head
 							// Something different from a submodule in Index
@@ -1090,9 +1090,9 @@ public class DirCacheCheckout {
 				// Something in Index
 				if (!equalIdAndMode(hId, hMode, mId, mMode)
 						&& isModified_IndexTree(name, iId, iMode, hId, hMode,
-								headCommitTree)
+						headCommitTree)
 						&& isModified_IndexTree(name, iId, iMode, mId, mMode,
-								mergeCommitTree))
+						mergeCommitTree))
 					// All three contents in Head, Merge, Index differ from each
 					// other
 					// -> All contents differ. Report a conflict.
@@ -1104,60 +1104,60 @@ public class DirCacheCheckout {
 					// Something in Head
 					// Something in Index
 
-				if (!isModified_IndexTree(name, iId, iMode, hId, hMode,
-						headCommitTree)
-						&& isModified_IndexTree(name, iId, iMode, mId, mMode,
-								mergeCommitTree)) {
+					if (!isModified_IndexTree(name, iId, iMode, hId, hMode,
+							headCommitTree)
+							&& isModified_IndexTree(name, iId, iMode, mId, mMode,
+							mergeCommitTree)) {
 						// Head contains the same as Index. Merge differs
 						// Something in Merge
 
-					// For submodules just update the index with the new SHA-1
-					if (dce != null
-							&& FileMode.GITLINK.equals(dce.getFileMode())) {
-						// Index and Head contain the same submodule. Merge
-						// differs
-						// Something in Merge
-						// -> Nothing new in index. Move to merge.
-						// Potentially updates the file
+						// For submodules just update the index with the new SHA-1
+						if (dce != null
+								&& FileMode.GITLINK.equals(dce.getFileMode())) {
+							// Index and Head contain the same submodule. Merge
+							// differs
+							// Something in Merge
+							// -> Nothing new in index. Move to merge.
+							// Potentially updates the file
 
-						// TODO check that we don't overwrite some unsaved
-						// file content
-						update(name, mId, mMode);
-					} else if (dce != null
-							&& (f != null && f.isModified(dce, true,
-									this.walk.getObjectReader()))) {
-						// File exists and is dirty
-						// Head and Index don't contain a submodule
-						// Head contains the same as Index. Merge differs
-						// Something in Merge
-						// -> Merge wants the index and file to be updated
-						// but the file is dirty. Report a conflict
-						conflict(name, dce, h, m);
+							// TODO check that we don't overwrite some unsaved
+							// file content
+							update(name, mId, mMode);
+						} else if (dce != null
+								&& (f != null && f.isModified(dce, true,
+								this.walk.getObjectReader()))) {
+							// File exists and is dirty
+							// Head and Index don't contain a submodule
+							// Head contains the same as Index. Merge differs
+							// Something in Merge
+							// -> Merge wants the index and file to be updated
+							// but the file is dirty. Report a conflict
+							conflict(name, dce, h, m);
+						} else {
+							// File doesn't exist or is clean
+							// Head and Index don't contain a submodule
+							// Head contains the same as Index. Merge differs
+							// Something in Merge
+							// -> Standard case when switching between branches:
+							// Nothing new in index but something different in
+							// Merge. Update index and file
+							update(name, mId, mMode);
+						}
 					} else {
-						// File doesn't exist or is clean
-						// Head and Index don't contain a submodule
-						// Head contains the same as Index. Merge differs
+						// Head differs from index or merge is same as index
+						// At least two of the contents of Head, Index, Merge
+						// are the same
 						// Something in Merge
-						// -> Standard case when switching between branches:
-						// Nothing new in index but something different in
-						// Merge. Update index and file
-						update(name, mId, mMode);
+						// Something in Head
+						// Something in Index
+
+						// Can be formulated as: Either all three states are
+						// equal or Merge is equal to Head or Index and differs
+						// to the other one.
+						// -> In all three cases we don't touch index and file.
+
+						keep(name, dce, f);
 					}
-				} else {
-					// Head differs from index or merge is same as index
-					// At least two of the contents of Head, Index, Merge
-					// are the same
-					// Something in Merge
-					// Something in Head
-					// Something in Index
-
-					// Can be formulated as: Either all three states are
-					// equal or Merge is equal to Head or Index and differs
-					// to the other one.
-					// -> In all three cases we don't touch index and file.
-
-					keep(name, dce, f);
-				}
 			}
 		}
 	}
@@ -1492,7 +1492,7 @@ public class DirCacheCheckout {
 			nonNullEolStreamType = EolStreamType.DIRECT;
 		}
 		try (OutputStream channel = EolStreamTypeUtil.wrapOutputStream(
-				os, nonNullEolStreamType)) {
+					 os, nonNullEolStreamType)) {
 			if (checkoutMetadata.smudgeFilterCommand != null) {
 				if (FilterCommandRegistry
 						.isRegistered(checkoutMetadata.smudgeFilterCommand)) {
@@ -1576,8 +1576,8 @@ public class DirCacheCheckout {
 	private static void checkValidPath(CanonicalTreeParser t)
 			throws InvalidPathException {
 		ObjectChecker chk = new ObjectChecker()
-			.setSafeForWindows(SystemReader.getInstance().isWindows())
-			.setSafeForMacOS(SystemReader.getInstance().isMacOS());
+				.setSafeForWindows(SystemReader.getInstance().isWindows())
+				.setSafeForMacOS(SystemReader.getInstance().isMacOS());
 		for (CanonicalTreeParser i = t; i != null; i = i.getParent())
 			checkValidPathSegment(chk, i);
 	}

@@ -586,7 +586,7 @@ public class BlameGenerator implements AutoCloseable {
 		if (remaining == 0)
 			return done();
 
-		for (;;) {
+		for (; ; ) {
 			Candidate n = pop();
 			if (n == null)
 				return done();
@@ -605,10 +605,10 @@ public class BlameGenerator implements AutoCloseable {
 				// survives and should not appear to be deleted.
 
 			} else /* if (pCnt == 0) */{
-				// Root commit, with at least one surviving region.
-				// Assign the remaining blame here.
-				return result(n);
-			}
+					// Root commit, with at least one surviving region.
+					// Assign the remaining blame here.
+					return result(n);
+				}
 		}
 	}
 
@@ -684,7 +684,7 @@ public class BlameGenerator implements AutoCloseable {
 			return;
 		}
 
-		for (Candidate p = n;; p = n) {
+		for (Candidate p = n; ; p = n) {
 			n = p.queueNext;
 			if (n == null || time >= n.getTime()) {
 				toInsert.queueNext = n;

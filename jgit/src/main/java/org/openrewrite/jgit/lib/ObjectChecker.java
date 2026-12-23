@@ -118,41 +118,42 @@ public class ObjectChecker {
 	public enum ErrorType {
 		// @formatter:off
 		// These names match git-core so that fsck section keys also match.
-		/***/ NULL_SHA1,
-		/***/ DUPLICATE_ENTRIES,
-		/***/ TREE_NOT_SORTED,
-		/***/ ZERO_PADDED_FILEMODE,
-		/***/ EMPTY_NAME,
-		/***/ FULL_PATHNAME,
-		/***/ HAS_DOT,
-		/***/ HAS_DOTDOT,
-		/***/ HAS_DOTGIT,
-		/***/ BAD_OBJECT_SHA1,
-		/***/ BAD_PARENT_SHA1,
-		/***/ BAD_TREE_SHA1,
-		/***/ MISSING_AUTHOR,
-		/***/ MISSING_COMMITTER,
-		/***/ MISSING_OBJECT,
-		/***/ MISSING_TREE,
-		/***/ MISSING_TYPE_ENTRY,
-		/***/ MISSING_TAG_ENTRY,
-		/***/ BAD_DATE,
-		/***/ BAD_EMAIL,
-		/***/ BAD_TIMEZONE,
-		/***/ MISSING_EMAIL,
-		/***/ MISSING_SPACE_BEFORE_DATE,
-		/** @since 5.2 */ GITMODULES_BLOB,
-		/** @since 5.2 */ GITMODULES_LARGE,
-		/** @since 5.2 */ GITMODULES_NAME,
-		/** @since 5.2 */ GITMODULES_PARSE,
-		/** @since 5.2 */ GITMODULES_PATH,
-		/** @since 5.2 */ GITMODULES_SYMLINK,
-		/** @since 5.2 */ GITMODULES_URL,
-		/***/ UNKNOWN_TYPE,
+		/***/	NULL_SHA1,
+		/***/	DUPLICATE_ENTRIES,
+		/***/	TREE_NOT_SORTED,
+		/***/	ZERO_PADDED_FILEMODE,
+		/***/	EMPTY_NAME,
+		/***/	FULL_PATHNAME,
+		/***/	HAS_DOT,
+		/***/	HAS_DOTDOT,
+		/***/	HAS_DOTGIT,
+		/***/	BAD_OBJECT_SHA1,
+		/***/	BAD_PARENT_SHA1,
+		/***/	BAD_TREE_SHA1,
+		/***/	MISSING_AUTHOR,
+		/***/	MISSING_COMMITTER,
+		/***/	MISSING_OBJECT,
+		/***/	MISSING_TREE,
+		/***/	MISSING_TYPE_ENTRY,
+		/***/	MISSING_TAG_ENTRY,
+		/***/	BAD_DATE,
+		/***/	BAD_EMAIL,
+		/***/	BAD_TIMEZONE,
+		/***/	MISSING_EMAIL,
+		/***/	MISSING_SPACE_BEFORE_DATE,
+		/** @since 5.2 */	GITMODULES_BLOB,
+		/** @since 5.2 */	GITMODULES_LARGE,
+		/** @since 5.2 */	GITMODULES_NAME,
+		/** @since 5.2 */	GITMODULES_PARSE,
+		/** @since 5.2 */	GITMODULES_PATH,
+		/** @since 5.2 */	GITMODULES_SYMLINK,
+		/** @since 5.2 */	GITMODULES_URL,
+		/***/	UNKNOWN_TYPE,
 
 		// These are unique to JGit.
-		/***/ WIN32_BAD_NAME,
-		/***/ BAD_UTF8;
+		/***/	WIN32_BAD_NAME,
+		/***/	BAD_UTF8;
+
 		// @formatter:on
 
 		/** @return camelCaseVersion of the name. */
@@ -332,28 +333,28 @@ public class ObjectChecker {
 	public void check(@Nullable AnyObjectId id, int objType, byte[] raw)
 			throws CorruptObjectException {
 		switch (objType) {
-		case OBJ_COMMIT:
-			checkCommit(id, raw);
-			break;
-		case OBJ_TAG:
-			checkTag(id, raw);
-			break;
-		case OBJ_TREE:
-			checkTree(id, raw);
-			break;
-		case OBJ_BLOB:
-			BlobObjectChecker checker = newBlobObjectChecker();
-			if (checker == null) {
-				checkBlob(raw);
-			} else {
-				checker.update(raw, 0, raw.length);
-				checker.endBlob(id);
-			}
-			break;
-		default:
-			report(UNKNOWN_TYPE, id, MessageFormat.format(
-					JGitText.get().corruptObjectInvalidType2,
-					Integer.valueOf(objType)));
+			case OBJ_COMMIT:
+				checkCommit(id, raw);
+				break;
+			case OBJ_TAG:
+				checkTag(id, raw);
+				break;
+			case OBJ_TREE:
+				checkTree(id, raw);
+				break;
+			case OBJ_BLOB:
+				BlobObjectChecker checker = newBlobObjectChecker();
+				if (checker == null) {
+					checkBlob(raw);
+				} else {
+					checker.update(raw, 0, raw.length);
+					checker.endBlob(id);
+				}
+				break;
+			default:
+				report(UNKNOWN_TYPE, id, MessageFormat.format(
+						JGitText.get().corruptObjectInvalidType2,
+						Integer.valueOf(objType)));
 		}
 	}
 
@@ -536,9 +537,9 @@ public class ObjectChecker {
 			final int thisNamePos, final int thisNameEnd) {
 		final int sz = raw.length;
 		int nextPtr = thisNameEnd + 1 + Constants.OBJECT_ID_LENGTH;
-		for (;;) {
+		for (; ; ) {
 			int nextMode = 0;
-			for (;;) {
+			for (; ; ) {
 				if (nextPtr >= sz)
 					return false;
 				final byte c = raw[nextPtr++];
@@ -549,7 +550,7 @@ public class ObjectChecker {
 			}
 
 			final int nextNamePos = nextPtr;
-			for (;;) {
+			for (; ; ) {
 				if (nextPtr == sz)
 					return false;
 				final byte c = raw[nextPtr++];
@@ -605,7 +606,7 @@ public class ObjectChecker {
 
 		while (ptr < sz) {
 			int thisMode = 0;
-			for (;;) {
+			for (; ; ) {
 				if (ptr == sz) {
 					throw new CorruptObjectException(
 							JGitText.get().corruptObjectTruncatedInMode);
@@ -801,28 +802,28 @@ public class ObjectChecker {
 
 		if (raw[ptr] == '.') {
 			switch (end - ptr) {
-			case 1:
-				report(HAS_DOT, id, JGitText.get().corruptObjectNameDot);
-				break;
-			case 2:
-				if (raw[ptr + 1] == '.') {
-					report(HAS_DOTDOT, id,
-							JGitText.get().corruptObjectNameDotDot);
-				}
-				break;
-			case 4:
-				if (isGit(raw, ptr + 1)) {
-					report(HAS_DOTGIT, id, String.format(
-							JGitText.get().corruptObjectInvalidName,
-							RawParseUtils.decode(raw, ptr, end)));
-				}
-				break;
-			default:
-				if (end - ptr > 4 && isNormalizedGit(raw, ptr + 1, end)) {
-					report(HAS_DOTGIT, id, String.format(
-							JGitText.get().corruptObjectInvalidName,
-							RawParseUtils.decode(raw, ptr, end)));
-				}
+				case 1:
+					report(HAS_DOT, id, JGitText.get().corruptObjectNameDot);
+					break;
+				case 2:
+					if (raw[ptr + 1] == '.') {
+						report(HAS_DOTDOT, id,
+								JGitText.get().corruptObjectNameDotDot);
+					}
+					break;
+				case 4:
+					if (isGit(raw, ptr + 1)) {
+						report(HAS_DOTGIT, id, String.format(
+								JGitText.get().corruptObjectInvalidName,
+								RawParseUtils.decode(raw, ptr, end)));
+					}
+					break;
+				default:
+					if (end - ptr > 4 && isNormalizedGit(raw, ptr + 1, end)) {
+						report(HAS_DOTGIT, id, String.format(
+								JGitText.get().corruptObjectInvalidName,
+								RawParseUtils.decode(raw, ptr, end)));
+					}
 			}
 		} else if (isGitTilde1(raw, ptr, end)) {
 			report(HAS_DOTGIT, id, String.format(
@@ -856,64 +857,64 @@ public class ObjectChecker {
 		int g = 0;
 		while (ptr < end) {
 			switch (raw[ptr]) {
-			case (byte) 0xe2: // http://www.utf8-chartable.de/unicode-utf8-table.pl?start=8192
-				if (!checkTruncatedIgnorableUTF8(raw, ptr, end, id)) {
+				case (byte) 0xe2: // http://www.utf8-chartable.de/unicode-utf8-table.pl?start=8192
+					if (!checkTruncatedIgnorableUTF8(raw, ptr, end, id)) {
+						return false;
+					}
+					switch (raw[ptr + 1]) {
+						case (byte) 0x80:
+							switch (raw[ptr + 2]) {
+								case (byte) 0x8c:	// U+200C 0xe2808c ZERO WIDTH NON-JOINER
+								case (byte) 0x8d:	// U+200D 0xe2808d ZERO WIDTH JOINER
+								case (byte) 0x8e:	// U+200E 0xe2808e LEFT-TO-RIGHT MARK
+								case (byte) 0x8f:	// U+200F 0xe2808f RIGHT-TO-LEFT MARK
+								case (byte) 0xaa:	// U+202A 0xe280aa LEFT-TO-RIGHT EMBEDDING
+								case (byte) 0xab:	// U+202B 0xe280ab RIGHT-TO-LEFT EMBEDDING
+								case (byte) 0xac:	// U+202C 0xe280ac POP DIRECTIONAL FORMATTING
+								case (byte) 0xad:	// U+202D 0xe280ad LEFT-TO-RIGHT OVERRIDE
+								case (byte) 0xae:	// U+202E 0xe280ae RIGHT-TO-LEFT OVERRIDE
+									ignorable = true;
+									ptr += 3;
+									continue;
+								default:
+									return false;
+							}
+						case (byte) 0x81:
+							switch (raw[ptr + 2]) {
+								case (byte) 0xaa:	// U+206A 0xe281aa INHIBIT SYMMETRIC SWAPPING
+								case (byte) 0xab:	// U+206B 0xe281ab ACTIVATE SYMMETRIC SWAPPING
+								case (byte) 0xac:	// U+206C 0xe281ac INHIBIT ARABIC FORM SHAPING
+								case (byte) 0xad:	// U+206D 0xe281ad ACTIVATE ARABIC FORM SHAPING
+								case (byte) 0xae:	// U+206E 0xe281ae NATIONAL DIGIT SHAPES
+								case (byte) 0xaf:	// U+206F 0xe281af NOMINAL DIGIT SHAPES
+									ignorable = true;
+									ptr += 3;
+									continue;
+								default:
+									return false;
+							}
+						default:
+							return false;
+					}
+				case (byte) 0xef: // http://www.utf8-chartable.de/unicode-utf8-table.pl?start=65024
+					if (!checkTruncatedIgnorableUTF8(raw, ptr, end, id)) {
+						return false;
+					}
+					// U+FEFF 0xefbbbf ZERO WIDTH NO-BREAK SPACE
+					if ((raw[ptr + 1] == (byte) 0xbb)
+							&& (raw[ptr + 2] == (byte) 0xbf)) {
+						ignorable = true;
+						ptr += 3;
+						continue;
+					}
 					return false;
-				}
-				switch (raw[ptr + 1]) {
-				case (byte) 0x80:
-					switch (raw[ptr + 2]) {
-					case (byte) 0x8c:	// U+200C 0xe2808c ZERO WIDTH NON-JOINER
-					case (byte) 0x8d:	// U+200D 0xe2808d ZERO WIDTH JOINER
-					case (byte) 0x8e:	// U+200E 0xe2808e LEFT-TO-RIGHT MARK
-					case (byte) 0x8f:	// U+200F 0xe2808f RIGHT-TO-LEFT MARK
-					case (byte) 0xaa:	// U+202A 0xe280aa LEFT-TO-RIGHT EMBEDDING
-					case (byte) 0xab:	// U+202B 0xe280ab RIGHT-TO-LEFT EMBEDDING
-					case (byte) 0xac:	// U+202C 0xe280ac POP DIRECTIONAL FORMATTING
-					case (byte) 0xad:	// U+202D 0xe280ad LEFT-TO-RIGHT OVERRIDE
-					case (byte) 0xae:	// U+202E 0xe280ae RIGHT-TO-LEFT OVERRIDE
-						ignorable = true;
-						ptr += 3;
-						continue;
-					default:
-						return false;
-					}
-				case (byte) 0x81:
-					switch (raw[ptr + 2]) {
-					case (byte) 0xaa:	// U+206A 0xe281aa INHIBIT SYMMETRIC SWAPPING
-					case (byte) 0xab:	// U+206B 0xe281ab ACTIVATE SYMMETRIC SWAPPING
-					case (byte) 0xac:	// U+206C 0xe281ac INHIBIT ARABIC FORM SHAPING
-					case (byte) 0xad:	// U+206D 0xe281ad ACTIVATE ARABIC FORM SHAPING
-					case (byte) 0xae:	// U+206E 0xe281ae NATIONAL DIGIT SHAPES
-					case (byte) 0xaf:	// U+206F 0xe281af NOMINAL DIGIT SHAPES
-						ignorable = true;
-						ptr += 3;
-						continue;
-					default:
-						return false;
-					}
 				default:
-					return false;
-				}
-			case (byte) 0xef: // http://www.utf8-chartable.de/unicode-utf8-table.pl?start=65024
-				if (!checkTruncatedIgnorableUTF8(raw, ptr, end, id)) {
-					return false;
-				}
-				// U+FEFF 0xefbbbf ZERO WIDTH NO-BREAK SPACE
-				if ((raw[ptr + 1] == (byte) 0xbb)
-						&& (raw[ptr + 2] == (byte) 0xbf)) {
-					ignorable = true;
-					ptr += 3;
-					continue;
-				}
-				return false;
-			default:
-				if (g == path.length) {
-					return false;
-				}
-				if (toLower(raw[ptr++]) != path[g++]) {
-					return false;
-				}
+					if (g == path.length) {
+						return false;
+					}
+					if (toLower(raw[ptr++]) != path[g++]) {
+						return false;
+					}
 			}
 		}
 		if (g == path.length && ignorable) {
@@ -954,81 +955,81 @@ public class ObjectChecker {
 	private void checkNotWindowsDevice(byte[] raw, int ptr, int end,
 			@Nullable AnyObjectId id) throws CorruptObjectException {
 		switch (toLower(raw[ptr])) {
-		case 'a': // AUX
-			if (end - ptr >= 3
-					&& toLower(raw[ptr + 1]) == 'u'
-					&& toLower(raw[ptr + 2]) == 'x'
-					&& (end - ptr == 3 || raw[ptr + 3] == '.')) {
-				report(WIN32_BAD_NAME, id,
-						JGitText.get().corruptObjectInvalidNameAux);
-			}
-			break;
+			case 'a': // AUX
+				if (end - ptr >= 3
+						&& toLower(raw[ptr + 1]) == 'u'
+						&& toLower(raw[ptr + 2]) == 'x'
+						&& (end - ptr == 3 || raw[ptr + 3] == '.')) {
+					report(WIN32_BAD_NAME, id,
+							JGitText.get().corruptObjectInvalidNameAux);
+				}
+				break;
 
-		case 'c': // CON, COM[1-9]
-			if (end - ptr >= 3
-					&& toLower(raw[ptr + 2]) == 'n'
-					&& toLower(raw[ptr + 1]) == 'o'
-					&& (end - ptr == 3 || raw[ptr + 3] == '.')) {
-				report(WIN32_BAD_NAME, id,
-						JGitText.get().corruptObjectInvalidNameCon);
-			}
-			if (end - ptr >= 4
-					&& toLower(raw[ptr + 2]) == 'm'
-					&& toLower(raw[ptr + 1]) == 'o'
-					&& isPositiveDigit(raw[ptr + 3])
-					&& (end - ptr == 4 || raw[ptr + 4] == '.')) {
-				report(WIN32_BAD_NAME, id, String.format(
-						JGitText.get().corruptObjectInvalidNameCom,
-						Character.valueOf(((char) raw[ptr + 3]))));
-			}
-			break;
+			case 'c': // CON, COM[1-9]
+				if (end - ptr >= 3
+						&& toLower(raw[ptr + 2]) == 'n'
+						&& toLower(raw[ptr + 1]) == 'o'
+						&& (end - ptr == 3 || raw[ptr + 3] == '.')) {
+					report(WIN32_BAD_NAME, id,
+							JGitText.get().corruptObjectInvalidNameCon);
+				}
+				if (end - ptr >= 4
+						&& toLower(raw[ptr + 2]) == 'm'
+						&& toLower(raw[ptr + 1]) == 'o'
+						&& isPositiveDigit(raw[ptr + 3])
+						&& (end - ptr == 4 || raw[ptr + 4] == '.')) {
+					report(WIN32_BAD_NAME, id, String.format(
+							JGitText.get().corruptObjectInvalidNameCom,
+							Character.valueOf(((char) raw[ptr + 3]))));
+				}
+				break;
 
-		case 'l': // LPT[1-9]
-			if (end - ptr >= 4
-					&& toLower(raw[ptr + 1]) == 'p'
-					&& toLower(raw[ptr + 2]) == 't'
-					&& isPositiveDigit(raw[ptr + 3])
-					&& (end - ptr == 4 || raw[ptr + 4] == '.')) {
-				report(WIN32_BAD_NAME, id, String.format(
-						JGitText.get().corruptObjectInvalidNameLpt,
-						Character.valueOf(((char) raw[ptr + 3]))));
-			}
-			break;
+			case 'l': // LPT[1-9]
+				if (end - ptr >= 4
+						&& toLower(raw[ptr + 1]) == 'p'
+						&& toLower(raw[ptr + 2]) == 't'
+						&& isPositiveDigit(raw[ptr + 3])
+						&& (end - ptr == 4 || raw[ptr + 4] == '.')) {
+					report(WIN32_BAD_NAME, id, String.format(
+							JGitText.get().corruptObjectInvalidNameLpt,
+							Character.valueOf(((char) raw[ptr + 3]))));
+				}
+				break;
 
-		case 'n': // NUL
-			if (end - ptr >= 3
-					&& toLower(raw[ptr + 1]) == 'u'
-					&& toLower(raw[ptr + 2]) == 'l'
-					&& (end - ptr == 3 || raw[ptr + 3] == '.')) {
-				report(WIN32_BAD_NAME, id,
-						JGitText.get().corruptObjectInvalidNameNul);
-			}
-			break;
+			case 'n': // NUL
+				if (end - ptr >= 3
+						&& toLower(raw[ptr + 1]) == 'u'
+						&& toLower(raw[ptr + 2]) == 'l'
+						&& (end - ptr == 3 || raw[ptr + 3] == '.')) {
+					report(WIN32_BAD_NAME, id,
+							JGitText.get().corruptObjectInvalidNameNul);
+				}
+				break;
 
-		case 'p': // PRN
-			if (end - ptr >= 3
-					&& toLower(raw[ptr + 1]) == 'r'
-					&& toLower(raw[ptr + 2]) == 'n'
-					&& (end - ptr == 3 || raw[ptr + 3] == '.')) {
-				report(WIN32_BAD_NAME, id,
-						JGitText.get().corruptObjectInvalidNamePrn);
-			}
-			break;
+			case 'p': // PRN
+				if (end - ptr >= 3
+						&& toLower(raw[ptr + 1]) == 'r'
+						&& toLower(raw[ptr + 2]) == 'n'
+						&& (end - ptr == 3 || raw[ptr + 3] == '.')) {
+					report(WIN32_BAD_NAME, id,
+							JGitText.get().corruptObjectInvalidNamePrn);
+				}
+				break;
 		}
 	}
 
 	private static boolean isInvalidOnWindows(byte c) {
 		// Windows disallows "special" characters in a path component.
 		switch (c) {
-		case '"':
-		case '*':
-		case ':':
-		case '<':
-		case '>':
-		case '?':
-		case '\\':
-		case '|':
-			return true;
+			case '"':
+			case '*':
+			case ':':
+			case '<':
+			case '>':
+			case '?':
+			case '\\':
+			case '|':
+				return true;
 		}
 		return 1 <= c && c <= 31;
 	}
@@ -1074,8 +1075,8 @@ public class ObjectChecker {
 		}
 		return (end - start == dotGitmodules.length
 				&& RawParseUtils.match(buf, start, dotGitmodules) != -1)
-			|| (macosx && isMacHFSGitmodules(buf, start, end, id))
-			|| (windows && isNTFSGitmodules(buf, start, end));
+				|| (macosx && isMacHFSGitmodules(buf, start, end, id))
+				|| (windows && isNTFSGitmodules(buf, start, end));
 	}
 
 	private boolean matchLowerCase(byte[] b, int ptr, byte[] src) {
@@ -1101,11 +1102,11 @@ public class ObjectChecker {
 		}
 
 		// "gitmod" or a prefix of "gi7eba", followed by...
-		byte[] gitmod = new byte[]{'g', 'i', 't', 'm', 'o', 'd', '~'};
+		byte[] gitmod = new byte[] { 'g', 'i', 't', 'm', 'o', 'd', '~' };
 		if (matchLowerCase(buf, start, gitmod)) {
 			start += 6;
 		} else {
-			byte[] gi7eba = new byte[]{'g', 'i', '7', 'e', 'b', 'a'};
+			byte[] gi7eba = new byte[] { 'g', 'i', '7', 'e', 'b', 'a' };
 			for (int i = 0; i < gi7eba.length; i++, start++) {
 				byte c = (byte) toLower(buf[start]);
 				if (c == '~') {

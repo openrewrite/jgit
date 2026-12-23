@@ -64,7 +64,7 @@ class DepthGenerator extends Generator {
 			IncorrectObjectTypeException, IOException {
 		super(s.firstParent);
 		pending = new FIFORevQueue(firstParent);
-		walk = (RevWalk)w;
+		walk = (RevWalk) w;
 
 		this.depth = w.getDepth();
 		this.deepenSince = w.getDeepenSince();
@@ -77,7 +77,7 @@ class DepthGenerator extends Generator {
 		// Begin by sucking out all of the source's commits, and
 		// adding them to the pending queue
 		FIFORevQueue unshallowCommits = new FIFORevQueue();
-		for (;;) {
+		for (; ; ) {
 			RevCommit c = s.next();
 			if (c == null)
 				break;
@@ -89,7 +89,7 @@ class DepthGenerator extends Generator {
 		}
 		// Move unshallow commits to the front so that the REINTERESTING flag
 		// carry over code is executed first.
-		for (;;) {
+		for (; ; ) {
 			RevCommit c = unshallowCommits.next();
 			if (c == null) {
 				break;
@@ -146,7 +146,7 @@ class DepthGenerator extends Generator {
 		// marking depths as we go.  This means that if a commit is
 		// reachable by more than one route, we are guaranteed to
 		// arrive by the shortest route first.
-		for (;;) {
+		for (; ; ) {
 			final DepthWalk.Commit c = (DepthWalk.Commit) pending.next();
 			if (c == null)
 				return null;
@@ -182,7 +182,7 @@ class DepthGenerator extends Generator {
 							p.parseHeaders(walk);
 						}
 						failsDeepenSince =
-							p.getCommitTime() < deepenSince;
+								p.getCommitTime() < deepenSince;
 					}
 
 					dp.depth = newDepth;
@@ -205,7 +205,7 @@ class DepthGenerator extends Generator {
 				// below us is new to the client.  Mark its parent as
 				// re-interesting, and carry that flag downward to all
 				// of its ancestors.
-				if(c.has(UNSHALLOW) || c.has(REINTERESTING)) {
+				if (c.has(UNSHALLOW) || c.has(REINTERESTING)) {
 					p.add(REINTERESTING);
 					p.flags &= ~RevWalk.UNINTERESTING;
 				}

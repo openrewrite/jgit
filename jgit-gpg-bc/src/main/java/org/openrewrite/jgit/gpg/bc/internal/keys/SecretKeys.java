@@ -130,7 +130,7 @@ public final class SecretKeys {
 				if (!matches(rawData, 1, PROTECTED_KEY)) {
 					// Not encrypted human-readable format.
 					try (InputStream sIn = new ByteArrayInputStream(
-							convertSexpression(rawData))) {
+								 convertSexpression(rawData))) {
 						return parser.parseSecretKey(sIn, null, publicKey);
 					}
 				}
@@ -206,22 +206,22 @@ public final class SecretKeys {
 		int depth = 1;
 		while (depth > 0) {
 			switch (sExp[i]) {
-			case '(':
-				depth++;
-				break;
-			case ')':
-				depth--;
-				break;
-			default:
-				// We must be on a length
-				int j = i;
-				while (sExp[j] >= '0' && sExp[j] <= '9') {
-					j++;
-				}
-				// j is on the colon
-				int length = Integer.parseInt(
-						new String(sExp, i, j - i, StandardCharsets.US_ASCII));
-				i = j + length;
+				case '(':
+					depth++;
+					break;
+				case ')':
+					depth--;
+					break;
+				default:
+					// We must be on a length
+					int j = i;
+					while (sExp[j] >= '0' && sExp[j] <= '9') {
+						j++;
+					}
+					// j is on the colon
+					int length = Integer.parseInt(
+							new String(sExp, i, j - i, StandardCharsets.US_ASCII));
+					i = j + length;
 			}
 			i++;
 		}
@@ -281,7 +281,7 @@ public final class SecretKeys {
 			throws IOException {
 		int pos = 0;
 		try (ByteArrayOutputStream out = new ByteArrayOutputStream(
-				humanForm.length)) {
+					 humanForm.length)) {
 			while (pos < humanForm.length) {
 				byte b = humanForm[pos];
 				if (b == '(' || b == ')') {
@@ -392,67 +392,67 @@ public final class SecretKeys {
 			}
 			b = in[i++];
 			switch (b) {
-			case 'b':
-				out[j++] = '\b';
-				break;
-			case 'f':
-				out[j++] = '\f';
-				break;
-			case 'n':
-				out[j++] = '\n';
-				break;
-			case 'r':
-				out[j++] = '\r';
-				break;
-			case 't':
-				out[j++] = '\t';
-				break;
-			case 'v':
-				out[j++] = 0x0B;
-				break;
-			case '"':
-			case '\'':
-			case '\\':
-				out[j++] = b;
-				break;
-			case '\r':
-				// Escaped literal line end. If an LF is following, skip that,
-				// too.
-				if (i < to && in[i] == '\n') {
-					i++;
-				}
-				break;
-			case '\n':
-				// Same for LF possibly followed by CR.
-				if (i < to && in[i] == '\r') {
-					i++;
-				}
-				break;
-			case 'x':
-				if (i + 1 >= to || !isHex(in[i]) || !isHex(in[i + 1])) {
-					throw new StreamCorruptedException(
-							BCText.get().sexprStringInvalidHexEscape);
-				}
-				out[j++] = (byte) ((nibble(in[i]) << 4) | nibble(in[i + 1]));
-				i += 2;
-				break;
-			case '0':
-			case '1':
-			case '2':
-			case '3':
-				if (i + 2 >= to || !isOctal(in[i]) || !isOctal(in[i + 1])
-						|| !isOctal(in[i + 2])) {
-					throw new StreamCorruptedException(
-							BCText.get().sexprStringInvalidOctalEscape);
-				}
-				out[j++] = (byte) (((((in[i] - '0') << 3)
-						| (in[i + 1] - '0')) << 3) | (in[i + 2] - '0'));
-				i += 3;
-				break;
-			default:
-				throw new StreamCorruptedException(MessageFormat.format(
-						BCText.get().sexprStringInvalidEscape,
-						Integer.toHexString(b & 0xFF)));
+				case 'b':
+					out[j++] = '\b';
+					break;
+				case 'f':
+					out[j++] = '\f';
+					break;
+				case 'n':
+					out[j++] = '\n';
+					break;
+				case 'r':
+					out[j++] = '\r';
+					break;
+				case 't':
+					out[j++] = '\t';
+					break;
+				case 'v':
+					out[j++] = 0x0B;
+					break;
+				case '"':
+				case '\'':
+				case '\\':
+					out[j++] = b;
+					break;
+				case '\r':
+					// Escaped literal line end. If an LF is following, skip that,
+					// too.
+					if (i < to && in[i] == '\n') {
+						i++;
+					}
+					break;
+				case '\n':
+					// Same for LF possibly followed by CR.
+					if (i < to && in[i] == '\r') {
+						i++;
+					}
+					break;
+				case 'x':
+					if (i + 1 >= to || !isHex(in[i]) || !isHex(in[i + 1])) {
+						throw new StreamCorruptedException(
+								BCText.get().sexprStringInvalidHexEscape);
+					}
+					out[j++] = (byte) ((nibble(in[i]) << 4) | nibble(in[i + 1]));
+					i += 2;
+					break;
+				case '0':
+				case '1':
+				case '2':
+				case '3':
+					if (i + 2 >= to || !isOctal(in[i]) || !isOctal(in[i + 1])
+							|| !isOctal(in[i + 2])) {
+						throw new StreamCorruptedException(
+								BCText.get().sexprStringInvalidOctalEscape);
+					}
+					out[j++] = (byte) (((((in[i] - '0') << 3)
+							| (in[i + 1] - '0')) << 3) | (in[i + 2] - '0'));
+					i += 3;
+					break;
+				default:
+					throw new StreamCorruptedException(MessageFormat.format(
+							BCText.get().sexprStringInvalidEscape,
+							Integer.toHexString(b & 0xFF)));
 			}
 		}
 		return Arrays.copyOf(out, j);
@@ -478,7 +478,7 @@ public final class SecretKeys {
 		int[] nameLow = { 'k', 'e', 'y', ':' };
 		int[] nameCap = { 'K', 'E', 'Y', ':' };
 		int nameIdx = 0;
-		for (;;) {
+		for (; ; ) {
 			int next = in.read();
 			if (next < 0) {
 				throw new EOFException();
@@ -500,7 +500,7 @@ public final class SecretKeys {
 		int last = ':';
 		byte[] rawData;
 		try (ByteArrayOutputStream out = new ByteArrayOutputStream(8192)) {
-			for (;;) {
+			for (; ; ) {
 				int next = in.read();
 				if (next < 0) {
 					break;
@@ -521,7 +521,7 @@ public final class SecretKeys {
 		// GPG trims off trailing whitespace, and a line having only whitespace
 		// is a single LF.
 		try (ByteArrayOutputStream out = new ByteArrayOutputStream(
-				rawData.length)) {
+					 rawData.length)) {
 			int lineStart = 0;
 			boolean trimLeading = true;
 			while (lineStart < rawData.length) {
@@ -557,21 +557,21 @@ public final class SecretKeys {
 
 	private static boolean isTokenChar(int ch) {
 		switch (ch) {
-		case '-':
-		case '.':
-		case '/':
-		case '_':
-		case ':':
-		case '*':
-		case '+':
-		case '=':
-			return true;
-		default:
-			if ((ch >= 'a' && ch <= 'z') || (ch >= 'A' && ch <= 'Z')
-					|| (ch >= '0' && ch <= '9')) {
+			case '-':
+			case '.':
+			case '/':
+			case '_':
+			case ':':
+			case '*':
+			case '+':
+			case '=':
 				return true;
-			}
-			return false;
+			default:
+				if ((ch >= 'a' && ch <= 'z') || (ch >= 'A' && ch <= 'Z')
+						|| (ch >= '0' && ch <= '9')) {
+					return true;
+				}
+				return false;
 		}
 	}
 

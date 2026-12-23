@@ -53,7 +53,7 @@ public class DfsRepositoryDescription {
 	/** {@inheritDoc} */
 	@Override
 	public boolean equals(Object b) {
-		if (b instanceof DfsRepositoryDescription){
+		if (b instanceof DfsRepositoryDescription) {
 			String name = getRepositoryName();
 			String otherName = ((DfsRepositoryDescription) b).getRepositoryName();
 			return name != null ? name.equals(otherName) : this == b;

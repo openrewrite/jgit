@@ -68,7 +68,7 @@ public class DiffEntry {
 	/**
 	 * Create an empty DiffEntry
 	 */
-	protected DiffEntry(){
+	protected DiffEntry() {
 		// reduce the visibility of the default constructor
 	}
 
@@ -515,21 +515,21 @@ public class DiffEntry {
 		buf.append(changeType);
 		buf.append(" ");
 		switch (changeType) {
-		case ADD:
-			buf.append(newPath);
-			break;
-		case COPY:
-			buf.append(oldPath + "->" + newPath);
-			break;
-		case DELETE:
-			buf.append(oldPath);
-			break;
-		case MODIFY:
-			buf.append(oldPath);
-			break;
-		case RENAME:
-			buf.append(oldPath + "->" + newPath);
-			break;
+			case ADD:
+				buf.append(newPath);
+				break;
+			case COPY:
+				buf.append(oldPath + "->" + newPath);
+				break;
+			case DELETE:
+				buf.append(oldPath);
+				break;
+			case MODIFY:
+				buf.append(oldPath);
+				break;
+			case RENAME:
+				buf.append(oldPath + "->" + newPath);
+				break;
 		}
 		buf.append("]");
 		return buf.toString();

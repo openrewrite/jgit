@@ -120,20 +120,20 @@ public abstract class FileMode {
 	 */
 	public static final FileMode fromBits(int bits) {
 		switch (bits & TYPE_MASK) {
-		case TYPE_MISSING:
-			if (bits == 0)
-				return MISSING;
-			break;
-		case TYPE_TREE:
-			return TREE;
-		case TYPE_FILE:
-			if ((bits & 0111) != 0)
-				return EXECUTABLE_FILE;
-			return REGULAR_FILE;
-		case TYPE_SYMLINK:
-			return SYMLINK;
-		case TYPE_GITLINK:
-			return GITLINK;
+			case TYPE_MISSING:
+				if (bits == 0)
+					return MISSING;
+				break;
+			case TYPE_TREE:
+				return TREE;
+			case TYPE_FILE:
+				if ((bits & 0111) != 0)
+					return EXECUTABLE_FILE;
+				return REGULAR_FILE;
+			case TYPE_SYMLINK:
+				return SYMLINK;
+			case TYPE_GITLINK:
+				return GITLINK;
 		}
 
 		return new FileMode(bits, Constants.OBJ_BAD) {

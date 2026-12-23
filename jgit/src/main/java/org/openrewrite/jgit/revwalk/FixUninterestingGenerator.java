@@ -41,7 +41,7 @@ final class FixUninterestingGenerator extends Generator {
 	@Override
 	RevCommit next() throws MissingObjectException,
 			IncorrectObjectTypeException, IOException {
-		for (;;) {
+		for (; ; ) {
 			final RevCommit c = pending.next();
 			if (c == null)
 				return null;

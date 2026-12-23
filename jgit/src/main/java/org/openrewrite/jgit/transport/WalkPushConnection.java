@@ -195,7 +195,7 @@ class WalkPushConnection extends BaseConnection implements PushConnection {
 		PackFile pack = null;
 		PackFile idx = null;
 		try (PackWriter writer = new PackWriter(transport.getPackConfig(),
-				local.newObjectReader())) {
+					 local.newObjectReader())) {
 
 			final Set<ObjectId> need = new HashSet<>();
 			final Set<ObjectId> have = new HashSet<>();
@@ -238,14 +238,14 @@ class WalkPushConnection extends BaseConnection implements PushConnection {
 			//
 			String wt = "Put " + pack.getName().substring(0, 12); //$NON-NLS-1$
 			try (OutputStream os = new BufferedOutputStream(
-					dest.writeFile(pack.getPath(), monitor,
-							wt + "." + pack.getPackExt().getExtension()))) { //$NON-NLS-1$
+						 dest.writeFile(pack.getPath(), monitor,
+								 wt + "." + pack.getPackExt().getExtension()))) { //$NON-NLS-1$
 				writer.writePack(monitor, monitor, os);
 			}
 
 			try (OutputStream os = new BufferedOutputStream(
-					dest.writeFile(idx.getPath(), monitor,
-							wt + "." + idx.getPackExt().getExtension()))) { //$NON-NLS-1$
+						 dest.writeFile(idx.getPath(), monitor,
+								 wt + "." + idx.getPackExt().getExtension()))) { //$NON-NLS-1$
 				writer.writeIndex(os);
 			}
 

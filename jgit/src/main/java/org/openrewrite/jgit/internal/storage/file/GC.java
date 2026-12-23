@@ -327,7 +327,7 @@ public class GC {
 		ObjectDirectory dir = repo.getObjectDatabase();
 		ObjectDirectoryInserter inserter = dir.newInserter();
 		boolean shouldLoosen = !"now".equals(getPruneExpireStr()) && //$NON-NLS-1$
-			getExpireDate() < Long.MAX_VALUE;
+				getExpireDate() < Long.MAX_VALUE;
 
 		prunePreserved();
 		long packExpireDate = getPackExpireDate();
@@ -342,8 +342,8 @@ public class GC {
 
 			if (!oldPack.shouldBeKept()
 					&& repo.getFS()
-							.lastModifiedInstant(oldPack.getPackFile())
-							.toEpochMilli() < packExpireDate) {
+					.lastModifiedInstant(oldPack.getPackFile())
+					.toEpochMilli() < packExpireDate) {
 				if (shouldLoosen) {
 					loosen(inserter, reader, oldPack, ids);
 				}
@@ -665,8 +665,8 @@ public class GC {
 
 	private String getPruneExpireStr() {
 		return repo.getConfig().getString(
-                        ConfigConstants.CONFIG_GC_SECTION, null,
-                        ConfigConstants.CONFIG_KEY_PRUNEEXPIRE);
+				ConfigConstants.CONFIG_GC_SECTION, null,
+				ConfigConstants.CONFIG_KEY_PRUNEEXPIRE);
 	}
 
 	private long getPackExpireDate() throws ParseException {
@@ -893,7 +893,7 @@ public class GC {
 		// operations trying to create a reference are not impacted
 		Instant threshold = Instant.now().minus(30, ChronoUnit.SECONDS);
 		try (Stream<Path> entries = Files.list(refs)
-				.filter(Files::isDirectory)) {
+					 .filter(Files::isDirectory)) {
 			Iterator<Path> iterator = entries.iterator();
 			while (iterator.hasNext()) {
 				try (Stream<Path> s = Files.list(iterator.next())) {
@@ -994,7 +994,7 @@ public class GC {
 			return;
 		}
 		try (DirectoryStream<Path> stream =
-				Files.newDirectoryStream(packDir, "gc_*_tmp")) { //$NON-NLS-1$
+					 Files.newDirectoryStream(packDir, "gc_*_tmp")) { //$NON-NLS-1$
 			stream.forEach(t -> {
 				try {
 					Instant lastModified = Files.getLastModifiedTime(t)
@@ -1102,22 +1102,22 @@ public class GC {
 				checkCancelled();
 				ObjectId objectId = treeWalk.getObjectId(0);
 				switch (treeWalk.getRawMode(0) & FileMode.TYPE_MASK) {
-				case FileMode.TYPE_MISSING:
-				case FileMode.TYPE_GITLINK:
-					continue;
-				case FileMode.TYPE_TREE:
-				case FileMode.TYPE_FILE:
-				case FileMode.TYPE_SYMLINK:
-					ret.add(objectId);
-					continue;
-				default:
-					throw new IOException(MessageFormat.format(
-							JGitText.get().corruptObjectInvalidMode3,
-							String.format("%o", //$NON-NLS-1$
-									Integer.valueOf(treeWalk.getRawMode(0))),
-							(objectId == null) ? "null" : objectId.name(), //$NON-NLS-1$
-							treeWalk.getPathString(), //
-							repo.getIndexFile()));
+					case FileMode.TYPE_MISSING:
+					case FileMode.TYPE_GITLINK:
+						continue;
+					case FileMode.TYPE_TREE:
+					case FileMode.TYPE_FILE:
+					case FileMode.TYPE_SYMLINK:
+						ret.add(objectId);
+						continue;
+					default:
+						throw new IOException(MessageFormat.format(
+								JGitText.get().corruptObjectInvalidMode3,
+								String.format("%o", //$NON-NLS-1$
+										Integer.valueOf(treeWalk.getRawMode(0))),
+								(objectId == null) ? "null" : objectId.name(), //$NON-NLS-1$
+								treeWalk.getPathString(), //
+								repo.getIndexFile()));
 				}
 			}
 			return ret;
@@ -1146,8 +1146,8 @@ public class GC {
 			return Integer.signum(o1.hashCode() - o2.hashCode());
 		});
 		try (PackWriter pw = new PackWriter(
-				pconfig,
-				repo.newObjectReader())) {
+					 pconfig,
+					 repo.newObjectReader())) {
 			// prepare the PackWriter
 			pw.setDeltaBaseAsOffset(true);
 			pw.setReuseDeltaCommits(false);
@@ -1566,7 +1566,7 @@ public class GC {
 					Path fileName = file.getFileName();
 					return file.toFile().isFile() && fileName != null
 							&& PATTERN_LOOSE_OBJECT.matcher(fileName.toString())
-									.matches();
+							.matches();
 				})) {
 			for (Iterator<Path> iter = stream.iterator(); iter.hasNext(); iter
 					.next()) {

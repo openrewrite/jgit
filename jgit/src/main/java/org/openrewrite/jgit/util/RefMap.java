@@ -265,7 +265,7 @@ public class RefMap extends AbstractMap<String, Ref> {
 			BinaryOperator<Ref> mergeFunction) {
 		return Collectors.collectingAndThen(RefList.toRefList(mergeFunction),
 				(refs) -> new RefMap("", //$NON-NLS-1$
-							refs, RefList.emptyList(),
+						refs, RefList.emptyList(),
 						RefList.emptyList()));
 	}
 

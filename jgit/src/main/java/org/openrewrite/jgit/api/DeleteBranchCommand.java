@@ -113,13 +113,13 @@ public class DeleteBranchCommand extends GitCommand<List<String>> {
 
 				boolean ok = true;
 				switch (deleteResult) {
-				case IO_FAILURE:
-				case LOCK_FAILURE:
-				case REJECTED:
-					ok = false;
-					break;
-				default:
-					break;
+					case IO_FAILURE:
+					case LOCK_FAILURE:
+					case REJECTED:
+						ok = false;
+						break;
+					default:
+						break;
 				}
 
 				if (ok) {

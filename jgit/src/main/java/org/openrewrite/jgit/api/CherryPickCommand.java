@@ -182,7 +182,7 @@ public class CherryPickCommand extends GitCommand<CherryPickResult> {
 					String message;
 					if (unmergedPaths != null) {
 						message = new MergeMessageFormatter()
-							.formatWithConflicts(srcCommit.getFullMessage(),
+								.formatWithConflicts(srcCommit.getFullMessage(),
 										unmergedPaths);
 					} else {
 						message = srcCommit.getFullMessage();

@@ -120,7 +120,7 @@ public class SideBandInputStream extends InputStream {
 	private void needDataPacket() throws IOException {
 		if (eof || (channel == CH_DATA && available > 0))
 			return;
-		for (;;) {
+		for (; ; ) {
 			available = pckIn.readLength();
 			if (available == 0) {
 				eof = true;
@@ -133,25 +133,25 @@ public class SideBandInputStream extends InputStream {
 				continue;
 
 			switch (channel) {
-			case CH_DATA:
-				return;
-			case CH_PROGRESS:
-				progress(readString(available));
-				continue;
-			case CH_ERROR:
-				eof = true;
-				throw new TransportException(remote(readString(available)));
-			default:
-				throw new PackProtocolException(
-						MessageFormat.format(JGitText.get().invalidChannel,
-								Integer.valueOf(channel)));
+				case CH_DATA:
+					return;
+				case CH_PROGRESS:
+					progress(readString(available));
+					continue;
+				case CH_ERROR:
+					eof = true;
+					throw new TransportException(remote(readString(available)));
+				default:
+					throw new PackProtocolException(
+							MessageFormat.format(JGitText.get().invalidChannel,
+									Integer.valueOf(channel)));
 			}
 		}
 	}
 
 	private void progress(String pkt) throws IOException {
 		pkt = progressBuffer + pkt;
-		for (;;) {
+		for (; ; ) {
 			final int lf = pkt.indexOf('\n');
 			final int cr = pkt.indexOf('\r');
 			final int s;

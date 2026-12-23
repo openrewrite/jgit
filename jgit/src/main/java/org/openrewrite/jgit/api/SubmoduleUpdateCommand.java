@@ -175,7 +175,7 @@ public class SubmoduleUpdateCommand extends
 					continue;
 
 				try (Repository submoduleRepo = getOrCloneSubmodule(generator,
-						url); RevWalk walk = new RevWalk(submoduleRepo)) {
+							 url); RevWalk walk = new RevWalk(submoduleRepo)) {
 					RevCommit commit = walk
 							.parseCommit(generator.getObjectId());
 

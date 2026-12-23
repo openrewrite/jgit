@@ -205,7 +205,7 @@ class PackDirectory {
 	ObjectLoader open(WindowCursor curs, AnyObjectId objectId) {
 		PackList pList;
 		do {
-			SEARCH: for (;;) {
+			SEARCH: for (; ; ) {
 				pList = packList.get();
 				for (Pack p : pList.packs) {
 					try {
@@ -231,7 +231,7 @@ class PackDirectory {
 	long getSize(WindowCursor curs, AnyObjectId id) {
 		PackList pList;
 		do {
-			SEARCH: for (;;) {
+			SEARCH: for (; ; ) {
 				pList = packList.get();
 				for (Pack p : pList.packs) {
 					try {
@@ -258,7 +258,7 @@ class PackDirectory {
 	void selectRepresentation(PackWriter packer, ObjectToPack otp,
 			WindowCursor curs) {
 		PackList pList = packList.get();
-		SEARCH: for (;;) {
+		SEARCH: for (; ; ) {
 			for (Pack p : pList.packs) {
 				try {
 					LocalObjectRepresentation rep = p.representation(curs, otp);

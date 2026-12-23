@@ -120,15 +120,15 @@ public abstract class QuotedString {
 			int start = 0, i = 0;
 			for (; i < in.length(); i++) {
 				switch (in.charAt(i)) {
-				case '\'':
-				case '!':
-					r.append(in, start, i);
-					r.append('\'');
-					r.append('\\');
-					r.append(in.charAt(i));
-					r.append('\'');
-					start = i + 1;
-					break;
+					case '\'':
+					case '!':
+						r.append(in, start, i);
+						r.append('\'');
+						r.append('\\');
+						r.append(in.charAt(i));
+						r.append('\'');
+						start = i + 1;
+						break;
 				}
 			}
 			r.append(in, start, i);
@@ -144,18 +144,18 @@ public abstract class QuotedString {
 			while (ip < ie) {
 				final byte b = in[ip++];
 				switch (b) {
-				case '\'':
-					inquote = !inquote;
-					continue;
-				case '\\':
-					if (inquote || ip == ie)
-						r[rPtr++] = b; // literal within a quote
-					else
-						r[rPtr++] = in[ip++];
-					continue;
-				default:
-					r[rPtr++] = b;
-					continue;
+					case '\'':
+						inquote = !inquote;
+						continue;
+					case '\\':
+						if (inquote || ip == ie)
+							r[rPtr++] = b; // literal within a quote
+						else
+							r[rPtr++] = in[ip++];
+						continue;
+					default:
+						r[rPtr++] = b;
+						continue;
 				}
 			}
 			return RawParseUtils.decode(UTF_8, r, 0, rPtr);
@@ -190,6 +190,7 @@ public abstract class QuotedString {
 	/** Quoting style that obeys the rules Git applies to file names */
 	public static final class GitPathStyle extends QuotedString {
 		private static final byte[] quote;
+
 		static {
 			quote = new byte[128];
 			Arrays.fill(quote, (byte) -1);
@@ -300,58 +301,58 @@ public abstract class QuotedString {
 				}
 
 				switch (in[inPtr++]) {
-				case 'a':
-					r[rPtr++] = 0x07 /* \a = BEL */;
-					continue;
-				case 'b':
-					r[rPtr++] = '\b';
-					continue;
-				case 'f':
-					r[rPtr++] = '\f';
-					continue;
-				case 'n':
-					r[rPtr++] = '\n';
-					continue;
-				case 'r':
-					r[rPtr++] = '\r';
-					continue;
-				case 't':
-					r[rPtr++] = '\t';
-					continue;
-				case 'v':
-					r[rPtr++] = 0x0B/* \v = VT */;
-					continue;
+					case 'a':
+						r[rPtr++] = 0x07 /* \a = BEL */;
+						continue;
+					case 'b':
+						r[rPtr++] = '\b';
+						continue;
+					case 'f':
+						r[rPtr++] = '\f';
+						continue;
+					case 'n':
+						r[rPtr++] = '\n';
+						continue;
+					case 'r':
+						r[rPtr++] = '\r';
+						continue;
+					case 't':
+						r[rPtr++] = '\t';
+						continue;
+					case 'v':
+						r[rPtr++] = 0x0B/* \v = VT */;
+						continue;
 
-				case '\\':
-				case '"':
-					r[rPtr++] = in[inPtr - 1];
-					continue;
+					case '\\':
+					case '"':
+						r[rPtr++] = in[inPtr - 1];
+						continue;
 
-				case '0':
-				case '1':
-				case '2':
-				case '3': {
-					int cp = in[inPtr - 1] - '0';
-					for (int n = 1; n < 3 && inPtr < inEnd; n++) {
-						final byte c = in[inPtr];
-						if ('0' <= c && c <= '7') {
-							cp <<= 3;
-							cp |= c - '0';
-							inPtr++;
-						} else {
-							break;
+					case '0':
+					case '1':
+					case '2':
+					case '3': {
+						int cp = in[inPtr - 1] - '0';
+						for (int n = 1; n < 3 && inPtr < inEnd; n++) {
+							final byte c = in[inPtr];
+							if ('0' <= c && c <= '7') {
+								cp <<= 3;
+								cp |= c - '0';
+								inPtr++;
+							} else {
+								break;
+							}
 						}
+						r[rPtr++] = (byte) cp;
+						continue;
 					}
-					r[rPtr++] = (byte) cp;
-					continue;
-				}
 
-				default:
-					// Any other code is taken literally.
-					//
-					r[rPtr++] = '\\';
-					r[rPtr++] = in[inPtr - 1];
-					continue;
+					default:
+						// Any other code is taken literally.
+						//
+						r[rPtr++] = '\\';
+						r[rPtr++] = in[inPtr - 1];
+						continue;
 				}
 			}
 

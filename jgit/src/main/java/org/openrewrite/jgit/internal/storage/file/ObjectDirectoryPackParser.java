@@ -375,7 +375,7 @@ public class ObjectDirectoryPackParser extends PackParser {
 		out.write(buf, 0, 12);
 		packDigest.update(buf, 0, 12);
 
-		for (;;) {
+		for (; ; ) {
 			final int n = out.read(buf);
 			if (n < 0)
 				break;

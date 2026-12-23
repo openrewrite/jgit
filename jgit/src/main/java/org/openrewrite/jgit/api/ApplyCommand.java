@@ -150,39 +150,39 @@ public class ApplyCommand extends GitCommand<ApplyResult> {
 						new File(repo.getWorkTree(), fh.getOldPath()),
 						new File(repo.getWorkTree(), fh.getNewPath()));
 				switch (type) {
-				case ADD:
-					f = getFile(fh.getNewPath(), true, directoryCache);
-					apply(repository, fh.getNewPath(), cache, f, fh);
-					break;
-				case MODIFY:
-					f = getFile(fh.getOldPath(), false, directoryCache);
-					apply(repository, fh.getOldPath(), cache, f, fh);
-					break;
-				case DELETE:
-					f = getFile(fh.getOldPath(), false, directoryCache);
-					if (!f.delete())
-						throw new PatchApplyException(MessageFormat.format(
-								JGitText.get().cannotDeleteFile, f));
-					break;
-				case RENAME:
-					f = getFile(fh.getOldPath(), false, directoryCache);
-					File dest = getFile(fh.getNewPath(), false, directoryCache);
-					try {
-						directoryCache.safeCreateParentDirectory(fh.getNewPath(), dest.getParentFile(), false);
-						FileUtils.rename(f, dest,
-								StandardCopyOption.ATOMIC_MOVE);
-					} catch (IOException e) {
-						throw new PatchApplyException(MessageFormat.format(
-								JGitText.get().renameFileFailed, f, dest), e);
-					}
-					apply(repository, fh.getOldPath(), cache, dest, fh);
-					break;
-				case COPY:
-					f = getFile(fh.getOldPath(), false, directoryCache);
-					File target = getFile(fh.getNewPath(), false, directoryCache);
-					directoryCache.safeCreateParentDirectory(fh.getNewPath(), target.getParentFile(), false);
-					Files.copy(f.toPath(), target.toPath());
-					apply(repository, fh.getOldPath(), cache, target, fh);
+					case ADD:
+						f = getFile(fh.getNewPath(), true, directoryCache);
+						apply(repository, fh.getNewPath(), cache, f, fh);
+						break;
+					case MODIFY:
+						f = getFile(fh.getOldPath(), false, directoryCache);
+						apply(repository, fh.getOldPath(), cache, f, fh);
+						break;
+					case DELETE:
+						f = getFile(fh.getOldPath(), false, directoryCache);
+						if (!f.delete())
+							throw new PatchApplyException(MessageFormat.format(
+									JGitText.get().cannotDeleteFile, f));
+						break;
+					case RENAME:
+						f = getFile(fh.getOldPath(), false, directoryCache);
+						File dest = getFile(fh.getNewPath(), false, directoryCache);
+						try {
+							directoryCache.safeCreateParentDirectory(fh.getNewPath(), dest.getParentFile(), false);
+							FileUtils.rename(f, dest,
+									StandardCopyOption.ATOMIC_MOVE);
+						} catch (IOException e) {
+							throw new PatchApplyException(MessageFormat.format(
+									JGitText.get().renameFileFailed, f, dest), e);
+						}
+						apply(repository, fh.getOldPath(), cache, dest, fh);
+						break;
+					case COPY:
+						f = getFile(fh.getOldPath(), false, directoryCache);
+						File target = getFile(fh.getNewPath(), false, directoryCache);
+						directoryCache.safeCreateParentDirectory(fh.getNewPath(), target.getParentFile(), false);
+						Files.copy(f.toPath(), target.toPath());
+						apply(repository, fh.getOldPath(), cache, target, fh);
 				}
 				r.addUpdatedFile(f);
 			}
@@ -278,7 +278,7 @@ public class ApplyCommand extends GitCommand<ApplyResult> {
 						// Can't use file.openEntryStream() as it would do CR-LF
 						// conversion as usual, not as wanted by us.
 						try (InputStream input = filterClean(repository, path,
-								new FileInputStream(f), convertCrLf, command)) {
+									 new FileInputStream(f), convertCrLf, command)) {
 							raw = new RawText(
 									IO.readWholeStream(input, 0).array());
 						}
@@ -298,7 +298,7 @@ public class ApplyCommand extends GitCommand<ApplyResult> {
 		} else {
 			if (convertCrLf) {
 				try (InputStream input = EolStreamTypeUtil.wrapInputStream(
-						new FileInputStream(f), EolStreamType.TEXT_LF)) {
+							 new FileInputStream(f), EolStreamType.TEXT_LF)) {
 					raw = new RawText(IO.readWholeStream(input, 0).array());
 				}
 				checkOut = new CheckoutMetadata(EolStreamType.TEXT_CRLF, null);
@@ -515,69 +515,69 @@ public class ApplyCommand extends GitCommand<ApplyResult> {
 		TemporaryBuffer buffer = new TemporaryBuffer.LocalFile(null);
 		try {
 			switch (hunk.getType()) {
-			case LITERAL_DEFLATED:
-				// This just overwrites the file. We need to check the hash of
-				// the base.
-				checkOid(fh.getOldId().toObjectId(), id, fh.getChangeType(), f,
-						path);
-				initHash(hash, hunk.getSize());
-				try (OutputStream out = buffer;
-						InputStream inflated = new SHA1InputStream(hash,
-								new InflaterInputStream(
-										new BinaryHunkInputStream(
-												new ByteArrayInputStream(
-														hunk.getBuffer(), start,
-														length))))) {
-					DirCacheCheckout.getContent(repository, path, checkOut,
-							new StreamLoader(() -> inflated, hunk.getSize()),
-							null, out);
-					if (!fh.getNewId().toObjectId().equals(hash.toObjectId())) {
-						throw new PatchApplyException(MessageFormat.format(
-								JGitText.get().applyBinaryResultOidWrong,
-								path));
-					}
-				}
-				try (InputStream bufIn = buffer.openInputStream()) {
-					Files.copy(bufIn, f.toPath(),
-							StandardCopyOption.REPLACE_EXISTING);
-				}
-				break;
-			case DELTA_DEFLATED:
-				// Unfortunately delta application needs random access to the
-				// base to construct the result.
-				byte[] base;
-				try (InputStream input = loader.load()) {
-					base = IO.readWholeStream(input, 0).array();
-				}
-				// At least stream the result!
-				try (BinaryDeltaInputStream input = new BinaryDeltaInputStream(
-						base,
-						new InflaterInputStream(new BinaryHunkInputStream(
-								new ByteArrayInputStream(hunk.getBuffer(),
-										start, length))))) {
-					long finalSize = input.getExpectedResultSize();
-					initHash(hash, finalSize);
+				case LITERAL_DEFLATED:
+					// This just overwrites the file. We need to check the hash of
+					// the base.
+					checkOid(fh.getOldId().toObjectId(), id, fh.getChangeType(), f,
+							path);
+					initHash(hash, hunk.getSize());
 					try (OutputStream out = buffer;
-							SHA1InputStream hashed = new SHA1InputStream(hash,
-									input)) {
+						 InputStream inflated = new SHA1InputStream(hash,
+								 new InflaterInputStream(
+										 new BinaryHunkInputStream(
+												 new ByteArrayInputStream(
+														 hunk.getBuffer(), start,
+														 length))))) {
 						DirCacheCheckout.getContent(repository, path, checkOut,
-								new StreamLoader(() -> hashed, finalSize), null,
-								out);
-						if (!fh.getNewId().toObjectId()
-								.equals(hash.toObjectId())) {
+								new StreamLoader(() -> inflated, hunk.getSize()),
+								null, out);
+						if (!fh.getNewId().toObjectId().equals(hash.toObjectId())) {
 							throw new PatchApplyException(MessageFormat.format(
 									JGitText.get().applyBinaryResultOidWrong,
 									path));
 						}
 					}
-				}
-				try (InputStream bufIn = buffer.openInputStream()) {
-					Files.copy(bufIn, f.toPath(),
-							StandardCopyOption.REPLACE_EXISTING);
-				}
-				break;
-			default:
-				break;
+					try (InputStream bufIn = buffer.openInputStream()) {
+						Files.copy(bufIn, f.toPath(),
+								StandardCopyOption.REPLACE_EXISTING);
+					}
+					break;
+				case DELTA_DEFLATED:
+					// Unfortunately delta application needs random access to the
+					// base to construct the result.
+					byte[] base;
+					try (InputStream input = loader.load()) {
+						base = IO.readWholeStream(input, 0).array();
+					}
+					// At least stream the result!
+					try (BinaryDeltaInputStream input = new BinaryDeltaInputStream(
+								 base,
+								 new InflaterInputStream(new BinaryHunkInputStream(
+										 new ByteArrayInputStream(hunk.getBuffer(),
+												 start, length))))) {
+						long finalSize = input.getExpectedResultSize();
+						initHash(hash, finalSize);
+						try (OutputStream out = buffer;
+							 SHA1InputStream hashed = new SHA1InputStream(hash,
+									 input)) {
+							DirCacheCheckout.getContent(repository, path, checkOut,
+									new StreamLoader(() -> hashed, finalSize), null,
+									out);
+							if (!fh.getNewId().toObjectId()
+									.equals(hash.toObjectId())) {
+								throw new PatchApplyException(MessageFormat.format(
+										JGitText.get().applyBinaryResultOidWrong,
+										path));
+							}
+						}
+					}
+					try (InputStream bufIn = buffer.openInputStream()) {
+						Files.copy(bufIn, f.toPath(),
+								StandardCopyOption.REPLACE_EXISTING);
+					}
+					break;
+				default:
+					break;
 			}
 		} finally {
 			buffer.destroy();
@@ -687,17 +687,17 @@ public class ApplyCommand extends GitCommand<ApplyResult> {
 					continue;
 				}
 				switch (hunkLine.array()[hunkLine.position()]) {
-				case ' ':
-					applyAt++;
-					break;
-				case '-':
-					newLines.remove(applyAt);
-					break;
-				case '+':
-					newLines.add(applyAt++, slice(hunkLine, 1));
-					break;
-				default:
-					break;
+					case ' ':
+						applyAt++;
+						break;
+					case '-':
+						newLines.remove(applyAt);
+						break;
+					case '+':
+						newLines.add(applyAt++, slice(hunkLine, 1));
+						break;
+					default:
+						break;
 				}
 			}
 			afterLastHunk = applyAt;
@@ -719,7 +719,7 @@ public class ApplyCommand extends GitCommand<ApplyResult> {
 		try {
 			try (OutputStream out = buffer) {
 				for (Iterator<ByteBuffer> l = newLines.iterator(); l
-						.hasNext();) {
+						.hasNext(); ) {
 					ByteBuffer line = l.next();
 					if (line == null) {
 						// Must be the marker for the final newline
@@ -760,17 +760,17 @@ public class ApplyCommand extends GitCommand<ApplyResult> {
 				continue;
 			}
 			switch (hunkLine.array()[hunkLine.position()]) {
-			case ' ':
-			case '-':
-				if (pos >= limit
-						|| !equalsIgnoringTrailingWhitespace(
-								newLines.get(pos), slice(hunkLine, 1))) {
-					return false;
-				}
-				pos++;
-				break;
-			default:
-				break;
+				case ' ':
+				case '-':
+					if (pos >= limit
+							|| !equalsIgnoringTrailingWhitespace(
+							newLines.get(pos), slice(hunkLine, 1))) {
+						return false;
+					}
+					pos++;
+					break;
+				default:
+					break;
 			}
 		}
 		return true;

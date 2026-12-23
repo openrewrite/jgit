@@ -117,14 +117,14 @@ public abstract class PackIndexWriter {
 	public static PackIndexWriter createVersion(final OutputStream dst,
 			final int version) {
 		switch (version) {
-		case 1:
-			return new PackIndexWriterV1(dst);
-		case 2:
-			return new PackIndexWriterV2(dst);
-		default:
-			throw new IllegalArgumentException(MessageFormat.format(
-					JGitText.get().unsupportedPackIndexVersion,
-					Integer.valueOf(version)));
+			case 1:
+				return new PackIndexWriterV1(dst);
+			case 2:
+				return new PackIndexWriterV2(dst);
+			default:
+				throw new IllegalArgumentException(MessageFormat.format(
+						JGitText.get().unsupportedPackIndexVersion,
+						Integer.valueOf(version)));
 		}
 	}
 
@@ -149,7 +149,7 @@ public abstract class PackIndexWriter {
 	 */
 	protected PackIndexWriter(OutputStream dst) {
 		out = new DigestOutputStream(dst instanceof BufferedOutputStream ? dst
-				: new BufferedOutputStream(dst),
+						: new BufferedOutputStream(dst),
 				Constants.newMessageDigest());
 		tmp = new byte[4 + Constants.OBJECT_ID_LENGTH];
 	}

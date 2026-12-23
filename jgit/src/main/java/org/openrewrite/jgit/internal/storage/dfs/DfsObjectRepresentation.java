@@ -46,11 +46,11 @@ class DfsObjectRepresentation extends StoredObjectRepresentation {
 	@Override
 	public boolean wasDeltaAttempted() {
 		switch (pack.getPackDescription().getPackSource()) {
-		case GC:
-		case GC_REST:
-			return true;
-		default:
-			return false;
+			case GC:
+			case GC_REST:
+				return true;
+			default:
+				return false;
 		}
 	}
 }

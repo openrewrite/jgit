@@ -346,7 +346,7 @@ public class TransportSftp extends SshTransport implements WalkTransport {
 				}
 			}
 			throw new TransportException(MessageFormat.format(
-						JGitText.get().cannotMkdirObjectPath, objectsPath, path,
+					JGitText.get().cannotMkdirObjectPath, objectsPath, path,
 					err.getMessage()), err);
 		}
 

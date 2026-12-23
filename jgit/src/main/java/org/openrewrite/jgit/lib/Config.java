@@ -165,45 +165,45 @@ public class Config {
 			// * Needing an escape sequence is not sufficient reason to quote the
 			//   value.
 			switch (c) {
-			case '\0':
-				// Unix command line calling convention cannot pass a '\0' as an
-				// argument, so there is no equivalent way in C git to store a null byte
-				// in a config value.
-				throw new IllegalArgumentException(
-						JGitText.get().configValueContainsNullByte);
+				case '\0':
+					// Unix command line calling convention cannot pass a '\0' as an
+					// argument, so there is no equivalent way in C git to store a null byte
+					// in a config value.
+					throw new IllegalArgumentException(
+							JGitText.get().configValueContainsNullByte);
 
-			case '\n':
-				r.append('\\').append('n');
-				break;
+				case '\n':
+					r.append('\\').append('n');
+					break;
 
-			case '\t':
-				r.append('\\').append('t');
-				break;
+				case '\t':
+					r.append('\\').append('t');
+					break;
 
-			case '\b':
-				// Doesn't match `git config foo.bar $'x\by'`, which doesn't escape the
-				// \x08, but since both escaped and unescaped forms are readable, we'll
-				// prefer internal consistency here.
-				r.append('\\').append('b');
-				break;
+				case '\b':
+					// Doesn't match `git config foo.bar $'x\by'`, which doesn't escape the
+					// \x08, but since both escaped and unescaped forms are readable, we'll
+					// prefer internal consistency here.
+					r.append('\\').append('b');
+					break;
 
-			case '\\':
-				r.append('\\').append('\\');
-				break;
+				case '\\':
+					r.append('\\').append('\\');
+					break;
 
-			case '"':
-				r.append('\\').append('"');
-				break;
+				case '"':
+					r.append('\\').append('"');
+					break;
 
-			case '#':
-			case ';':
-				needQuote = true;
-				r.append(c);
-				break;
+				case '#':
+				case ';':
+					needQuote = true;
+					r.append(c);
+					break;
 
-			default:
-				r.append(c);
-				break;
+				default:
+					r.append(c);
+					break;
 			}
 		}
 
@@ -222,22 +222,22 @@ public class Config {
 			// git-config(1) lists the limited set of supported escape sequences
 			// (which is even more limited for subsection names than for values).
 			switch (c) {
-			case '\0':
-				throw new IllegalArgumentException(
-						JGitText.get().configSubsectionContainsNullByte);
+				case '\0':
+					throw new IllegalArgumentException(
+							JGitText.get().configSubsectionContainsNullByte);
 
-			case '\n':
-				throw new IllegalArgumentException(
-						JGitText.get().configSubsectionContainsNewline);
+				case '\n':
+					throw new IllegalArgumentException(
+							JGitText.get().configSubsectionContainsNewline);
 
-			case '\\':
-			case '"':
-				r.append('\\').append(c);
-				break;
+				case '\\':
+				case '"':
+					r.append('\\').append(c);
+					break;
 
-			default:
-				r.append(c);
-				break;
+				default:
+					r.append(c);
+					break;
 			}
 		}
 
@@ -867,7 +867,7 @@ public class Config {
 	public void unset(final String section, final String subsection,
 			final String name) {
 		setStringList(section, subsection, name, Collections
-				.<String> emptyList());
+				.<String>emptyList());
 	}
 
 	/**
@@ -1109,7 +1109,7 @@ public class Config {
 		ConfigLine last = null;
 		ConfigLine e = new ConfigLine();
 		e.includedFrom = includedFrom;
-		for (;;) {
+		for (; ; ) {
 			int input = in.read();
 			if (-1 == input) {
 				if (e.section != null)
@@ -1216,7 +1216,7 @@ public class Config {
 	}
 
 	private ConfigSnapshot newState() {
-		return new ConfigSnapshot(Collections.<ConfigLine> emptyList(),
+		return new ConfigSnapshot(Collections.<ConfigLine>emptyList(),
 				getBaseState());
 	}
 
@@ -1248,7 +1248,7 @@ public class Config {
 	private static String readSectionName(StringReader in)
 			throws ConfigInvalidException {
 		final StringBuilder name = new StringBuilder();
-		for (;;) {
+		for (; ; ) {
 			int c = in.read();
 			if (c < 0)
 				throw new ConfigInvalidException(JGitText.get().unexpectedEndOfConfigFile);
@@ -1259,7 +1259,7 @@ public class Config {
 			}
 
 			if (' ' == c || '\t' == c) {
-				for (;;) {
+				for (; ; ) {
 					c = in.read();
 					if (c < 0)
 						throw new ConfigInvalidException(JGitText.get().unexpectedEndOfConfigFile);
@@ -1287,7 +1287,7 @@ public class Config {
 	private static String readKeyName(StringReader in)
 			throws ConfigInvalidException {
 		final StringBuilder name = new StringBuilder();
-		for (;;) {
+		for (; ; ) {
 			int c = in.read();
 			if (c < 0)
 				throw new ConfigInvalidException(JGitText.get().unexpectedEndOfConfigFile);
@@ -1296,7 +1296,7 @@ public class Config {
 				break;
 
 			if (' ' == c || '\t' == c) {
-				for (;;) {
+				for (; ; ) {
 					c = in.read();
 					if (c < 0)
 						throw new ConfigInvalidException(JGitText.get().unexpectedEndOfConfigFile);
@@ -1334,7 +1334,7 @@ public class Config {
 	private static String readSubsectionName(StringReader in)
 			throws ConfigInvalidException {
 		StringBuilder r = new StringBuilder();
-		for (;;) {
+		for (; ; ) {
 			int c = in.read();
 			if (c < 0) {
 				break;
@@ -1347,19 +1347,19 @@ public class Config {
 			if ('\\' == c) {
 				c = in.read();
 				switch (c) {
-				case -1:
-					throw new ConfigInvalidException(JGitText.get().endOfFileInEscape);
+					case -1:
+						throw new ConfigInvalidException(JGitText.get().endOfFileInEscape);
 
-				case '\\':
-				case '"':
-					r.append((char) c);
-					continue;
+					case '\\':
+					case '"':
+						r.append((char) c);
+						continue;
 
-				default:
-					// C git simply drops backslashes if the escape sequence is not
-					// recognized.
-					r.append((char) c);
-					continue;
+					default:
+						// C git simply drops backslashes if the escape sequence is not
+						// recognized.
+						r.append((char) c);
+						continue;
 				}
 			}
 			if ('"' == c) {
@@ -1378,7 +1378,7 @@ public class Config {
 		boolean quote = false;
 		boolean inLeadingSpace = true;
 
-		for (;;) {
+		for (; ; ) {
 			int c = in.read();
 			if (c < 0) {
 				break;
@@ -1420,36 +1420,36 @@ public class Config {
 			if ('\\' == c) {
 				c = in.read();
 				switch (c) {
-				case -1:
-					throw new ConfigInvalidException(JGitText.get().endOfFileInEscape);
-				case '\n':
-					continue;
-				case 't':
-					value.append('\t');
-					continue;
-				case 'b':
-					value.append('\b');
-					continue;
-				case 'n':
-					value.append('\n');
-					continue;
-				case '\\':
-					value.append('\\');
-					continue;
-				case '"':
-					value.append('"');
-					continue;
-				case '\r': {
-					int next = in.read();
-					if (next == '\n') {
-						continue; // CR-LF
-					} else if (next >= 0) {
-						in.reset();
+					case -1:
+						throw new ConfigInvalidException(JGitText.get().endOfFileInEscape);
+					case '\n':
+						continue;
+					case 't':
+						value.append('\t');
+						continue;
+					case 'b':
+						value.append('\b');
+						continue;
+					case 'n':
+						value.append('\n');
+						continue;
+					case '\\':
+						value.append('\\');
+						continue;
+					case '"':
+						value.append('"');
+						continue;
+					case '\r': {
+						int next = in.read();
+						if (next == '\n') {
+							continue; // CR-LF
+						} else if (next >= 0) {
+							in.reset();
+						}
+						break;
 					}
-					break;
-				}
-				default:
-					break;
+					default:
+						break;
 				}
 				throw new ConfigInvalidException(
 						MessageFormat.format(JGitText.get().badEscape,

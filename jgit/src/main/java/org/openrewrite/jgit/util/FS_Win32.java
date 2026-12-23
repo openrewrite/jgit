@@ -150,8 +150,8 @@ public class FS_Win32 extends FS {
 				String w;
 				try {
 					w = readPipe(userHome(),
-						new String[]{"bash", "--login", "-c", "which git"}, // //$NON-NLS-1$ //$NON-NLS-2$ //$NON-NLS-3$ //$NON-NLS-4$
-						Charset.defaultCharset().name());
+							new String[] { "bash", "--login", "-c", "which git" }, // //$NON-NLS-1$ //$NON-NLS-2$ //$NON-NLS-3$ //$NON-NLS-4$
+							Charset.defaultCharset().name());
 				} catch (CommandFailedException e) {
 					LOG.warn(e.getMessage());
 					return null;

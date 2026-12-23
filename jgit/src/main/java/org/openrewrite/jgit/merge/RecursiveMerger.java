@@ -148,7 +148,7 @@ public class RecursiveMerger extends ResolveMerger {
 			throw new NoMergeBaseException(NoMergeBaseException.MergeBaseFailureReason.TOO_MANY_MERGE_BASES, MessageFormat.format(
 					JGitText.get().mergeRecursiveTooManyMergeBasesFor,
 					Integer.valueOf(MAX_BASES), a.name(), b.name(),
-							Integer.valueOf(baseCommits.size())));
+					Integer.valueOf(baseCommits.size())));
 
 		// We know we have more than one base commit. We have to do merges now
 		// to determine a single base commit. We don't want to spoil the current
@@ -173,8 +173,8 @@ public class RecursiveMerger extends ResolveMerger {
 					throw new NoMergeBaseException(
 							NoMergeBaseException.MergeBaseFailureReason.TOO_MANY_MERGE_BASES,
 							MessageFormat.format(
-							JGitText.get().mergeRecursiveTooManyMergeBasesFor,
-							Integer.valueOf(MAX_BASES), a.name(), b.name(),
+									JGitText.get().mergeRecursiveTooManyMergeBasesFor,
+									Integer.valueOf(MAX_BASES), a.name(), b.name(),
 									Integer.valueOf(baseCommits.size())));
 				parents.add(nextBase);
 				RevCommit bc = getBaseCommit(currentBase, nextBase,

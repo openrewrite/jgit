@@ -46,12 +46,12 @@ public abstract class DiffAlgorithm {
 	 */
 	public static DiffAlgorithm getAlgorithm(SupportedAlgorithm alg) {
 		switch (alg) {
-		case MYERS:
-			return MyersDiff.INSTANCE;
-		case HISTOGRAM:
-			return new HistogramDiff();
-		default:
-			throw new IllegalArgumentException();
+			case MYERS:
+				return MyersDiff.INSTANCE;
+			case HISTOGRAM:
+				return new HistogramDiff();
+			default:
+				throw new IllegalArgumentException();
 		}
 	}
 
@@ -79,26 +79,26 @@ public abstract class DiffAlgorithm {
 		Edit region = cmp.reduceCommonStartEnd(a, b, coverEdit(a, b));
 
 		switch (region.getType()) {
-		case INSERT:
-		case DELETE:
-			return EditList.singleton(region);
-
-		case REPLACE: {
-			if (region.getLengthA() == 1 && region.getLengthB() == 1)
+			case INSERT:
+			case DELETE:
 				return EditList.singleton(region);
 
-			SubsequenceComparator<S> cs = new SubsequenceComparator<>(cmp);
-			Subsequence<S> as = Subsequence.a(a, region);
-			Subsequence<S> bs = Subsequence.b(b, region);
-			EditList e = Subsequence.toBase(diffNonCommon(cs, as, bs), as, bs);
-			return normalize(cmp, e, a, b);
-		}
+			case REPLACE: {
+				if (region.getLengthA() == 1 && region.getLengthB() == 1)
+					return EditList.singleton(region);
 
-		case EMPTY:
-			return new EditList(0);
+				SubsequenceComparator<S> cs = new SubsequenceComparator<>(cmp);
+				Subsequence<S> as = Subsequence.a(a, region);
+				Subsequence<S> bs = Subsequence.b(b, region);
+				EditList e = Subsequence.toBase(diffNonCommon(cs, as, bs), as, bs);
+				return normalize(cmp, e, a, b);
+			}
 
-		default:
-			throw new IllegalStateException();
+			case EMPTY:
+				return new EditList(0);
+
+			default:
+				throw new IllegalStateException();
 		}
 	}
 
@@ -182,7 +182,7 @@ public abstract class DiffAlgorithm {
 	 * @since 4.7
 	 */
 	private static <S extends Sequence> EditList normalize(
-		SequenceComparator<? super S> cmp, EditList e, S a, S b) {
+			SequenceComparator<? super S> cmp, EditList e, S a, S b) {
 		Edit prev = null;
 		for (int i = e.size() - 1; i >= 0; i--) {
 			Edit cur = e.get(i);
@@ -193,12 +193,12 @@ public abstract class DiffAlgorithm {
 
 			if (curType == Edit.Type.INSERT) {
 				while (cur.endA < maxA && cur.endB < maxB
-					&& cmp.equals(b, cur.beginB, b, cur.endB)) {
+						&& cmp.equals(b, cur.beginB, b, cur.endB)) {
 					cur.shift(1);
 				}
 			} else if (curType == Edit.Type.DELETE) {
 				while (cur.endA < maxA && cur.endB < maxB
-					&& cmp.equals(a, cur.beginA, a, cur.endA)) {
+						&& cmp.equals(a, cur.beginA, a, cur.endA)) {
 					cur.shift(1);
 				}
 			}

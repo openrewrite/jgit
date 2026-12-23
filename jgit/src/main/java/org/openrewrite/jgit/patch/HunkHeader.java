@@ -205,36 +205,36 @@ public class HunkHeader {
 
 			SCAN: for (; c < endOffset; c = nextLF(buf, c)) {
 				switch (buf[c]) {
-				case ' ':
-				case '\n':
-					in = null;
-					oLine++;
-					nLine++;
-					continue;
+					case ' ':
+					case '\n':
+						in = null;
+						oLine++;
+						nLine++;
+						continue;
 
-				case '-':
-					if (in == null) {
-						in = new Edit(oLine - 1, nLine - 1);
-						editList.add(in);
-					}
-					oLine++;
-					in.extendA();
-					continue;
+					case '-':
+						if (in == null) {
+							in = new Edit(oLine - 1, nLine - 1);
+							editList.add(in);
+						}
+						oLine++;
+						in.extendA();
+						continue;
 
-				case '+':
-					if (in == null) {
-						in = new Edit(oLine - 1, nLine - 1);
-						editList.add(in);
-					}
-					nLine++;
-					in.extendB();
-					continue;
+					case '+':
+						if (in == null) {
+							in = new Edit(oLine - 1, nLine - 1);
+							editList.add(in);
+						}
+						nLine++;
+						in.extendB();
+						continue;
 
-				case '\\': // Matches "\ No newline at end of file"
-					continue;
+					case '\\': // Matches "\ No newline at end of file"
+						continue;
 
-				default:
-					break SCAN;
+					default:
+						break SCAN;
 				}
 			}
 		}
@@ -269,24 +269,24 @@ public class HunkHeader {
 
 		SCAN: for (; c < end; last = c, c = nextLF(buf, c)) {
 			switch (buf[c]) {
-			case ' ':
-			case '\n':
-				nContext++;
-				continue;
+				case ' ':
+				case '\n':
+					nContext++;
+					continue;
 
-			case '-':
-				old.nDeleted++;
-				continue;
+				case '-':
+					old.nDeleted++;
+					continue;
 
-			case '+':
-				old.nAdded++;
-				continue;
+				case '+':
+					old.nAdded++;
+					continue;
 
-			case '\\': // Matches "\ No newline at end of file"
-				continue;
+				case '\\': // Matches "\ No newline at end of file"
+					continue;
 
-			default:
-				break SCAN;
+				default:
+					break SCAN;
 			}
 		}
 
@@ -342,20 +342,20 @@ public class HunkHeader {
 		SCAN: for (ptr = eol; ptr < endOffset; ptr = eol) {
 			eol = nextLF(buf, ptr);
 			switch (buf[ptr]) {
-			case ' ':
-			case '\n':
-			case '\\':
-				out[0].write(buf, ptr, eol - ptr);
-				out[1].write(buf, ptr, eol - ptr);
-				break;
-			case '-':
-				out[0].write(buf, ptr, eol - ptr);
-				break;
-			case '+':
-				out[1].write(buf, ptr, eol - ptr);
-				break;
-			default:
-				break SCAN;
+				case ' ':
+				case '\n':
+				case '\\':
+					out[0].write(buf, ptr, eol - ptr);
+					out[1].write(buf, ptr, eol - ptr);
+					break;
+				case '-':
+					out[0].write(buf, ptr, eol - ptr);
+					break;
+				case '+':
+					out[1].write(buf, ptr, eol - ptr);
+					break;
+				default:
+					break SCAN;
 			}
 		}
 	}
@@ -371,20 +371,20 @@ public class HunkHeader {
 		SCAN: for (ptr = eol; ptr < endOffset; ptr = eol) {
 			eol = nextLF(buf, ptr);
 			switch (buf[ptr]) {
-			case ' ':
-			case '\n':
-			case '\\':
-				copyLine(sb, text, offsets, 0);
-				skipLine(text, offsets, 1);
-				break;
-			case '-':
-				copyLine(sb, text, offsets, 0);
-				break;
-			case '+':
-				copyLine(sb, text, offsets, 1);
-				break;
-			default:
-				break SCAN;
+				case ' ':
+				case '\n':
+				case '\\':
+					copyLine(sb, text, offsets, 0);
+					skipLine(text, offsets, 1);
+					break;
+				case '-':
+					copyLine(sb, text, offsets, 0);
+					break;
+				case '+':
+					copyLine(sb, text, offsets, 1);
+					break;
+				default:
+					break SCAN;
 			}
 		}
 	}

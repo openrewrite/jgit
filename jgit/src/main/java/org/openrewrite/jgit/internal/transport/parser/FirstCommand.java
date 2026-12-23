@@ -51,8 +51,8 @@ public final class FirstCommand {
 		}
 		Set<String> opts =
 				asList(line.substring(nul + 1).split(" ")) //$NON-NLS-1$
-					.stream()
-					.collect(toSet());
+						.stream()
+						.collect(toSet());
 		return new FirstCommand(line.substring(0, nul), unmodifiableSet(opts));
 	}
 

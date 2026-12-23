@@ -142,7 +142,7 @@ public class TagBuilder extends ObjectBuilder {
 	public byte[] build() throws UnsupportedEncodingException {
 		ByteArrayOutputStream os = new ByteArrayOutputStream();
 		try (OutputStreamWriter w = new OutputStreamWriter(os,
-				getEncoding())) {
+					 getEncoding())) {
 
 			os.write(hobject);
 			os.write(' ');

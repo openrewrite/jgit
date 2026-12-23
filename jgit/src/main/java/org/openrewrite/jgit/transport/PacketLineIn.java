@@ -60,7 +60,7 @@ public class PacketLineIn {
 	 *             string is the delimiter.
 	 */
 	@Deprecated
-	public static final String DELIM = new String(); /* must not string pool */
+	public static final String DELIM = new String();    /* must not string pool */
 
 	enum AckNackResult {
 		/** NAK */
@@ -148,14 +148,14 @@ public class PacketLineIn {
 
 			final String arg = line.substring(44);
 			switch (arg) {
-			case " continue": //$NON-NLS-1$
-				return AckNackResult.ACK_CONTINUE;
-			case " common": //$NON-NLS-1$
-				return AckNackResult.ACK_COMMON;
-			case " ready": //$NON-NLS-1$
-				return AckNackResult.ACK_READY;
-			default:
-				break;
+				case " continue": //$NON-NLS-1$
+					return AckNackResult.ACK_CONTINUE;
+				case " common": //$NON-NLS-1$
+					return AckNackResult.ACK_COMMON;
+				case " ready": //$NON-NLS-1$
+					return AckNackResult.ACK_READY;
+				default:
+					break;
 			}
 		}
 		if (line.startsWith("ERR ")) //$NON-NLS-1$
@@ -303,7 +303,7 @@ public class PacketLineIn {
 	}
 
 	void discardUntilEnd() throws IOException {
-		for (;;) {
+		for (; ; ) {
 			int n = readLength();
 			if (n == 0) {
 				break;
@@ -349,7 +349,7 @@ public class PacketLineIn {
 	private IOException invalidHeader() {
 		return new IOException(MessageFormat.format(JGitText.get().invalidPacketLineHeader,
 				"" + (char) lineBuffer[0] + (char) lineBuffer[1] //$NON-NLS-1$
-				+ (char) lineBuffer[2] + (char) lineBuffer[3]));
+						+ (char) lineBuffer[2] + (char) lineBuffer[3]));
 	}
 
 	private IOException invalidHeader(Throwable cause) {

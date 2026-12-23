@@ -618,17 +618,17 @@ public abstract class PackParser {
 
 		ObjectTypeAndSize info = openDatabase(oe, new ObjectTypeAndSize());
 		switch (info.type) {
-		case Constants.OBJ_COMMIT:
-		case Constants.OBJ_TREE:
-		case Constants.OBJ_BLOB:
-		case Constants.OBJ_TAG:
-			visit.data = inflateAndReturn(Source.DATABASE, info.size);
-			visit.id = oe;
-			break;
-		default:
-			throw new IOException(MessageFormat.format(
-					JGitText.get().unknownObjectType,
-					Integer.valueOf(info.type)));
+			case Constants.OBJ_COMMIT:
+			case Constants.OBJ_TREE:
+			case Constants.OBJ_BLOB:
+			case Constants.OBJ_TAG:
+				visit.data = inflateAndReturn(Source.DATABASE, info.size);
+				visit.id = oe;
+				break;
+			default:
+				throw new IOException(MessageFormat.format(
+						JGitText.get().unknownObjectType,
+						Integer.valueOf(info.type)));
 		}
 
 		if (!checkCRC(oe.getCRC())) {
@@ -648,14 +648,14 @@ public abstract class PackParser {
 			progress.update(1);
 			info = openDatabase(visit.delta, info);
 			switch (info.type) {
-			case Constants.OBJ_OFS_DELTA:
-			case Constants.OBJ_REF_DELTA:
-				break;
+				case Constants.OBJ_OFS_DELTA:
+				case Constants.OBJ_REF_DELTA:
+					break;
 
-			default:
-				throw new IOException(MessageFormat.format(
-						JGitText.get().unknownObjectType,
-						Integer.valueOf(info.type)));
+				default:
+					throw new IOException(MessageFormat.format(
+							JGitText.get().unknownObjectType,
+							Integer.valueOf(info.type)));
 			}
 
 			byte[] delta = inflateAndReturn(Source.DATABASE, info.size);
@@ -700,20 +700,20 @@ public abstract class PackParser {
 			throws IOException {
 		if (0 < maxObjectSizeLimit && maxObjectSizeLimit < size) {
 			switch (typeCode) {
-			case Constants.OBJ_COMMIT:
-			case Constants.OBJ_TREE:
-			case Constants.OBJ_BLOB:
-			case Constants.OBJ_TAG:
-				throw new TooLargeObjectInPackException(size, maxObjectSizeLimit);
+				case Constants.OBJ_COMMIT:
+				case Constants.OBJ_TREE:
+				case Constants.OBJ_BLOB:
+				case Constants.OBJ_TAG:
+					throw new TooLargeObjectInPackException(size, maxObjectSizeLimit);
 
-			case Constants.OBJ_OFS_DELTA:
-			case Constants.OBJ_REF_DELTA:
-				throw new TooLargeObjectInPackException(size, maxObjectSizeLimit);
+				case Constants.OBJ_OFS_DELTA:
+				case Constants.OBJ_REF_DELTA:
+					throw new TooLargeObjectInPackException(size, maxObjectSizeLimit);
 
-			default:
-				throw new IOException(MessageFormat.format(
-						JGitText.get().unknownObjectType,
-						Integer.valueOf(typeCode)));
+				default:
+					throw new IOException(MessageFormat.format(
+							JGitText.get().unknownObjectType,
+							Integer.valueOf(typeCode)));
 			}
 		}
 		if (size > Integer.MAX_VALUE - 8) {
@@ -755,34 +755,34 @@ public abstract class PackParser {
 		info.size = sz;
 
 		switch (info.type) {
-		case Constants.OBJ_COMMIT:
-		case Constants.OBJ_TREE:
-		case Constants.OBJ_BLOB:
-		case Constants.OBJ_TAG:
-			onObjectHeader(Source.DATABASE, hdrBuf, 0, hdrPtr);
-			break;
+			case Constants.OBJ_COMMIT:
+			case Constants.OBJ_TREE:
+			case Constants.OBJ_BLOB:
+			case Constants.OBJ_TAG:
+				onObjectHeader(Source.DATABASE, hdrBuf, 0, hdrPtr);
+				break;
 
-		case Constants.OBJ_OFS_DELTA:
-			c = readFrom(Source.DATABASE);
-			hdrBuf[hdrPtr++] = (byte) c;
-			while ((c & 128) != 0) {
+			case Constants.OBJ_OFS_DELTA:
 				c = readFrom(Source.DATABASE);
 				hdrBuf[hdrPtr++] = (byte) c;
-			}
-			onObjectHeader(Source.DATABASE, hdrBuf, 0, hdrPtr);
-			break;
+				while ((c & 128) != 0) {
+					c = readFrom(Source.DATABASE);
+					hdrBuf[hdrPtr++] = (byte) c;
+				}
+				onObjectHeader(Source.DATABASE, hdrBuf, 0, hdrPtr);
+				break;
 
-		case Constants.OBJ_REF_DELTA:
-			System.arraycopy(buf, fill(Source.DATABASE, 20), hdrBuf, hdrPtr, 20);
-			hdrPtr += 20;
-			use(20);
-			onObjectHeader(Source.DATABASE, hdrBuf, 0, hdrPtr);
-			break;
+			case Constants.OBJ_REF_DELTA:
+				System.arraycopy(buf, fill(Source.DATABASE, 20), hdrBuf, hdrPtr, 20);
+				hdrPtr += 20;
+				use(20);
+				onObjectHeader(Source.DATABASE, hdrBuf, 0, hdrPtr);
+				break;
 
-		default:
-			throw new IOException(MessageFormat.format(
-					JGitText.get().unknownObjectType,
-					Integer.valueOf(info.type)));
+			default:
+				throw new IOException(MessageFormat.format(
+						JGitText.get().unknownObjectType,
+						Integer.valueOf(info.type)));
 		}
 		return info;
 	}
@@ -971,67 +971,67 @@ public abstract class PackParser {
 		checkIfTooLarge(typeCode, sz);
 
 		switch (typeCode) {
-		case Constants.OBJ_COMMIT:
-		case Constants.OBJ_TREE:
-		case Constants.OBJ_BLOB:
-		case Constants.OBJ_TAG:
-			stats.addWholeObject(typeCode);
-			onBeginWholeObject(streamPosition, typeCode, sz);
-			onObjectHeader(Source.INPUT, hdrBuf, 0, hdrPtr);
-			whole(streamPosition, typeCode, sz);
-			break;
+			case Constants.OBJ_COMMIT:
+			case Constants.OBJ_TREE:
+			case Constants.OBJ_BLOB:
+			case Constants.OBJ_TAG:
+				stats.addWholeObject(typeCode);
+				onBeginWholeObject(streamPosition, typeCode, sz);
+				onObjectHeader(Source.INPUT, hdrBuf, 0, hdrPtr);
+				whole(streamPosition, typeCode, sz);
+				break;
 
-		case Constants.OBJ_OFS_DELTA: {
-			stats.addOffsetDelta();
-			c = readFrom(Source.INPUT);
-			hdrBuf[hdrPtr++] = (byte) c;
-			long ofs = c & 127;
-			while ((c & 128) != 0) {
-				ofs += 1;
+			case Constants.OBJ_OFS_DELTA: {
+				stats.addOffsetDelta();
 				c = readFrom(Source.INPUT);
 				hdrBuf[hdrPtr++] = (byte) c;
-				ofs <<= 7;
-				ofs += (c & 127);
+				long ofs = c & 127;
+				while ((c & 128) != 0) {
+					ofs += 1;
+					c = readFrom(Source.INPUT);
+					hdrBuf[hdrPtr++] = (byte) c;
+					ofs <<= 7;
+					ofs += (c & 127);
+				}
+				final long base = streamPosition - ofs;
+				onBeginOfsDelta(streamPosition, base, sz);
+				onObjectHeader(Source.INPUT, hdrBuf, 0, hdrPtr);
+				inflateAndSkip(Source.INPUT, sz);
+				UnresolvedDelta n = onEndDelta();
+				n.position = streamPosition;
+				n.next = baseByPos.put(base, n);
+				n.sizeBeforeInflating = streamPosition() - streamPosition;
+				deltaCount++;
+				break;
 			}
-			final long base = streamPosition - ofs;
-			onBeginOfsDelta(streamPosition, base, sz);
-			onObjectHeader(Source.INPUT, hdrBuf, 0, hdrPtr);
-			inflateAndSkip(Source.INPUT, sz);
-			UnresolvedDelta n = onEndDelta();
-			n.position = streamPosition;
-			n.next = baseByPos.put(base, n);
-			n.sizeBeforeInflating = streamPosition() - streamPosition;
-			deltaCount++;
-			break;
-		}
 
-		case Constants.OBJ_REF_DELTA: {
-			stats.addRefDelta();
-			c = fill(Source.INPUT, 20);
-			final ObjectId base = ObjectId.fromRaw(buf, c);
-			System.arraycopy(buf, c, hdrBuf, hdrPtr, 20);
-			hdrPtr += 20;
-			use(20);
-			DeltaChain r = baseById.get(base);
-			if (r == null) {
-				r = new DeltaChain(base);
-				baseById.add(r);
+			case Constants.OBJ_REF_DELTA: {
+				stats.addRefDelta();
+				c = fill(Source.INPUT, 20);
+				final ObjectId base = ObjectId.fromRaw(buf, c);
+				System.arraycopy(buf, c, hdrBuf, hdrPtr, 20);
+				hdrPtr += 20;
+				use(20);
+				DeltaChain r = baseById.get(base);
+				if (r == null) {
+					r = new DeltaChain(base);
+					baseById.add(r);
+				}
+				onBeginRefDelta(streamPosition, base, sz);
+				onObjectHeader(Source.INPUT, hdrBuf, 0, hdrPtr);
+				inflateAndSkip(Source.INPUT, sz);
+				UnresolvedDelta n = onEndDelta();
+				n.position = streamPosition;
+				n.sizeBeforeInflating = streamPosition() - streamPosition;
+				r.add(n);
+				deltaCount++;
+				break;
 			}
-			onBeginRefDelta(streamPosition, base, sz);
-			onObjectHeader(Source.INPUT, hdrBuf, 0, hdrPtr);
-			inflateAndSkip(Source.INPUT, sz);
-			UnresolvedDelta n = onEndDelta();
-			n.position = streamPosition;
-			n.sizeBeforeInflating = streamPosition() - streamPosition;
-			r.add(n);
-			deltaCount++;
-			break;
-		}
 
-		default:
-			throw new IOException(
-					MessageFormat.format(JGitText.get().unknownObjectType,
-							Integer.valueOf(typeCode)));
+			default:
+				throw new IOException(
+						MessageFormat.format(JGitText.get().unknownObjectType,
+								Integer.valueOf(typeCode)));
 		}
 	}
 
@@ -1220,25 +1220,25 @@ public abstract class PackParser {
 			int free = buf.length - next;
 			if (free + bAvail < need) {
 				switch (src) {
-				case INPUT:
-					sync();
-					break;
-				case DATABASE:
-					if (bAvail > 0)
-						System.arraycopy(buf, bOffset, buf, 0, bAvail);
-					bOffset = 0;
-					break;
+					case INPUT:
+						sync();
+						break;
+					case DATABASE:
+						if (bAvail > 0)
+							System.arraycopy(buf, bOffset, buf, 0, bAvail);
+						bOffset = 0;
+						break;
 				}
 				next = bAvail;
 				free = buf.length - next;
 			}
 			switch (src) {
-			case INPUT:
-				next = in.read(buf, next, free);
-				break;
-			case DATABASE:
-				next = readDatabase(buf, next, free);
-				break;
+				case INPUT:
+					next = in.read(buf, next, free);
+					break;
+				case DATABASE:
+					next = readDatabase(buf, next, free);
+					break;
 			}
 			if (next <= 0)
 				throw new EOFException(
@@ -1816,7 +1816,7 @@ public abstract class PackParser {
 			//
 			if (read(skipBuffer) != -1 || actualSize != expectedSize) {
 				throw new CorruptObjectException(MessageFormat.format(JGitText
-						.get().packfileCorruptionDetected,
+								.get().packfileCorruptionDetected,
 						JGitText.get().wrongDecompressedLength));
 			}
 

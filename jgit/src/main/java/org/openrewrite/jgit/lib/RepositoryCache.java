@@ -266,7 +266,7 @@ public class RepositoryCache {
 
 	private boolean isExpired(Repository db) {
 		return db != null && db.useCnt.get() <= 0
-			&& (System.currentTimeMillis() - db.closedAt.get() > expireAfter);
+				&& (System.currentTimeMillis() - db.closedAt.get() > expireAfter);
 	}
 
 	private void unregisterAndCloseRepository(Key location) {
@@ -447,7 +447,7 @@ public class RepositoryCache {
 			return fs.resolve(dir, Constants.OBJECTS).exists()
 					&& fs.resolve(dir, "refs").exists() //$NON-NLS-1$
 					&& (fs.resolve(dir, Constants.REFTABLE).exists()
-							|| isValidHead(new File(dir, Constants.HEAD)));
+					|| isValidHead(new File(dir, Constants.HEAD)));
 		}
 
 		private static boolean isValidHead(File head) {

@@ -224,7 +224,7 @@ public final class FilterSpec {
 		if (isNoOp()) {
 			return null;
 		} else if (types.equals(ObjectTypes.allow(OBJ_TREE, OBJ_COMMIT, OBJ_TAG)) &&
-					blobLimit == -1 && treeDepthLimit == -1) {
+				blobLimit == -1 && treeDepthLimit == -1) {
 			return OPTION_FILTER + " blob:none"; //$NON-NLS-1$
 		} else if (types.equals(ObjectTypes.ALL) && blobLimit >= 0 && treeDepthLimit == -1) {
 			return OPTION_FILTER + " blob:limit=" + blobLimit; //$NON-NLS-1$

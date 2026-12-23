@@ -170,28 +170,28 @@ public class TagCommand extends GitCommand<Ref> {
 		tagRef.setRefLogMessage("tagged " + name, false); //$NON-NLS-1$
 		Result updateResult = tagRef.update(revWalk);
 		switch (updateResult) {
-		case NEW:
-		case FORCED:
-			return repo.exactRef(refName);
-		case LOCK_FAILURE:
-			throw new ConcurrentRefUpdateException(
-					JGitText.get().couldNotLockHEAD, tagRef.getRef(),
-					updateResult);
-		case NO_CHANGE:
-			if (forceUpdate) {
+			case NEW:
+			case FORCED:
 				return repo.exactRef(refName);
-			}
-			throw new RefAlreadyExistsException(MessageFormat
-					.format(JGitText.get().tagAlreadyExists, newTagToString),
-					updateResult);
-		case REJECTED:
-			throw new RefAlreadyExistsException(MessageFormat.format(
-					JGitText.get().tagAlreadyExists, newTagToString),
-					updateResult);
-		default:
-			throw new JGitInternalException(MessageFormat.format(
-					JGitText.get().updatingRefFailed, refName, newTagToString,
-					updateResult));
+			case LOCK_FAILURE:
+				throw new ConcurrentRefUpdateException(
+						JGitText.get().couldNotLockHEAD, tagRef.getRef(),
+						updateResult);
+			case NO_CHANGE:
+				if (forceUpdate) {
+					return repo.exactRef(refName);
+				}
+				throw new RefAlreadyExistsException(MessageFormat
+								.format(JGitText.get().tagAlreadyExists, newTagToString),
+						updateResult);
+			case REJECTED:
+				throw new RefAlreadyExistsException(MessageFormat.format(
+								JGitText.get().tagAlreadyExists, newTagToString),
+						updateResult);
+			default:
+				throw new JGitInternalException(MessageFormat.format(
+						JGitText.get().updatingRefFailed, refName, newTagToString,
+						updateResult));
 		}
 	}
 

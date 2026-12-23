@@ -68,7 +68,7 @@ public class IO {
 		try (SilentFileInputStream in = new SilentFileInputStream(path)) {
 			byte[] buf = new byte[limit];
 			int cnt = 0;
-			for (;;) {
+			for (; ; ) {
 				int n = in.read(buf, cnt, buf.length - cnt);
 				if (n <= 0)
 					break;
@@ -106,7 +106,7 @@ public class IO {
 
 			byte[] buf = new byte[(int) sz];
 			int valid = 0;
-			for (;;) {
+			for (; ; ) {
 				if (buf.length == valid) {
 					if (buf.length == max) {
 						int next = in.read();
@@ -171,7 +171,7 @@ public class IO {
 			return ByteBuffer.wrap(out, 0, pos);
 
 		try (TemporaryBuffer.Heap tmp = new TemporaryBuffer.Heap(
-				Integer.MAX_VALUE)) {
+					 Integer.MAX_VALUE)) {
 			tmp.write(out);
 			tmp.write(last);
 			tmp.copy(in);

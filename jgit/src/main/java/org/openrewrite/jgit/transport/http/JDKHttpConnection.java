@@ -34,6 +34,7 @@ import javax.net.ssl.TrustManager;
 import org.openrewrite.jgit.annotations.NonNull;
 import org.openrewrite.jgit.internal.transport.http.DelegatingSSLSocketFactory;
 import org.openrewrite.jgit.util.HttpSupport;
+
 /**
  * A {@link org.openrewrite.jgit.transport.http.HttpConnection} which simply
  * delegates every call to a {@link java.net.HttpURLConnection}. This is the

@@ -155,7 +155,7 @@ class WalkFetchConnection extends BaseFetchConnection {
 	private final ObjectReader reader;
 
 	WalkFetchConnection(WalkTransport t, WalkRemoteObjectDatabase w) {
-		Transport wt = (Transport)t;
+		Transport wt = (Transport) t;
 		local = wt.local;
 		objCheck = wt.getObjectChecker();
 		inserter = local.newObjectInserter();
@@ -284,20 +284,20 @@ class WalkFetchConnection extends BaseFetchConnection {
 		}
 
 		switch (obj.getType()) {
-		case Constants.OBJ_BLOB:
-			processBlob(obj);
-			break;
-		case Constants.OBJ_TREE:
-			processTree(obj);
-			break;
-		case Constants.OBJ_COMMIT:
-			processCommit(obj);
-			break;
-		case Constants.OBJ_TAG:
-			processTag(obj);
-			break;
-		default:
-			throw new TransportException(MessageFormat.format(JGitText.get().unknownObjectType, id.name()));
+			case Constants.OBJ_BLOB:
+				processBlob(obj);
+				break;
+			case Constants.OBJ_TREE:
+				processTree(obj);
+				break;
+			case Constants.OBJ_COMMIT:
+				processCommit(obj);
+				break;
+			case Constants.OBJ_TAG:
+				processTag(obj);
+				break;
+			default:
+				throw new TransportException(MessageFormat.format(JGitText.get().unknownObjectType, id.name()));
 		}
 
 		// If we had any prior errors fetching this object they are
@@ -312,7 +312,7 @@ class WalkFetchConnection extends BaseFetchConnection {
 				obj.add(COMPLETE);
 			else
 				throw new TransportException(MessageFormat.format(JGitText
-						.get().cannotReadBlob, obj.name()),
+								.get().cannotReadBlob, obj.name()),
 						new MissingObjectException(obj, Constants.TYPE_BLOB));
 		} catch (IOException error) {
 			throw new TransportException(MessageFormat.format(
@@ -328,18 +328,18 @@ class WalkFetchConnection extends BaseFetchConnection {
 				final int sType = mode.getObjectType();
 
 				switch (sType) {
-				case Constants.OBJ_BLOB:
-				case Constants.OBJ_TREE:
-					treeWalk.getObjectId(idBuffer, 0);
-					needs(revWalk.lookupAny(idBuffer, sType));
-					continue;
-
-				default:
-					if (FileMode.GITLINK.equals(mode))
+					case Constants.OBJ_BLOB:
+					case Constants.OBJ_TREE:
+						treeWalk.getObjectId(idBuffer, 0);
+						needs(revWalk.lookupAny(idBuffer, sType));
 						continue;
-					treeWalk.getObjectId(idBuffer, 0);
-					throw new CorruptObjectException(MessageFormat.format(JGitText.get().invalidModeFor
-							, mode, idBuffer.name(), treeWalk.getPathString(), obj.getId().name()));
+
+					default:
+						if (FileMode.GITLINK.equals(mode))
+							continue;
+						treeWalk.getObjectId(idBuffer, 0);
+						throw new CorruptObjectException(MessageFormat.format(JGitText.get().invalidModeFor
+						, mode, idBuffer.name(), treeWalk.getPathString(), obj.getId().name()));
 				}
 			}
 		} catch (IOException ioe) {
@@ -377,7 +377,7 @@ class WalkFetchConnection extends BaseFetchConnection {
 		if (alreadyHave(id))
 			return;
 
-		for (;;) {
+		for (; ; ) {
 			// Try a pack file we know about, but don't have yet. Odds are
 			// that if it has this object, it has others related to it so
 			// getting the pack is a good bet.
@@ -689,22 +689,22 @@ class WalkFetchConnection extends BaseFetchConnection {
 		}
 
 		switch (obj.getType()) {
-		case Constants.OBJ_BLOB:
-			obj.add(COMPLETE);
-			break;
-		case Constants.OBJ_COMMIT:
-			pushLocalCommit((RevCommit) obj);
-			break;
-		case Constants.OBJ_TREE:
-			markTreeComplete((RevTree) obj);
-			break;
+			case Constants.OBJ_BLOB:
+				obj.add(COMPLETE);
+				break;
+			case Constants.OBJ_COMMIT:
+				pushLocalCommit((RevCommit) obj);
+				break;
+			case Constants.OBJ_TREE:
+				markTreeComplete((RevTree) obj);
+				break;
 		}
 	}
 
 	private void markLocalCommitsComplete(int until)
 			throws TransportException {
 		try {
-			for (;;) {
+			for (; ; ) {
 				final RevCommit c = localCommitQueue.peek();
 				if (c == null || c.getCommitTime() < until)
 					return;
@@ -740,26 +740,26 @@ class WalkFetchConnection extends BaseFetchConnection {
 			final int sType = mode.getObjectType();
 
 			switch (sType) {
-			case Constants.OBJ_BLOB:
-				treeWalk.getObjectId(idBuffer, 0);
-				revWalk.lookupAny(idBuffer, sType).add(COMPLETE);
-				continue;
-
-			case Constants.OBJ_TREE: {
-				treeWalk.getObjectId(idBuffer, 0);
-				final RevObject o = revWalk.lookupAny(idBuffer, sType);
-				if (!o.has(COMPLETE)) {
-					o.add(COMPLETE);
-					treeWalk.enterSubtree();
-				}
-				continue;
-			}
-			default:
-				if (FileMode.GITLINK.equals(mode))
+				case Constants.OBJ_BLOB:
+					treeWalk.getObjectId(idBuffer, 0);
+					revWalk.lookupAny(idBuffer, sType).add(COMPLETE);
 					continue;
-				treeWalk.getObjectId(idBuffer, 0);
-				throw new CorruptObjectException(MessageFormat.format(JGitText.get().corruptObjectInvalidMode3
-						, mode, idBuffer.name(), treeWalk.getPathString(), tree.name()));
+
+				case Constants.OBJ_TREE: {
+					treeWalk.getObjectId(idBuffer, 0);
+					final RevObject o = revWalk.lookupAny(idBuffer, sType);
+					if (!o.has(COMPLETE)) {
+						o.add(COMPLETE);
+						treeWalk.enterSubtree();
+					}
+					continue;
+				}
+				default:
+					if (FileMode.GITLINK.equals(mode))
+						continue;
+					treeWalk.getObjectId(idBuffer, 0);
+					throw new CorruptObjectException(MessageFormat.format(JGitText.get().corruptObjectInvalidMode3
+					, mode, idBuffer.name(), treeWalk.getPathString(), tree.name()));
 			}
 		}
 	}
@@ -798,7 +798,7 @@ class WalkFetchConnection extends BaseFetchConnection {
 
 			if (local.getObjectDatabase() instanceof ObjectDirectory) {
 				tmpIdx = new File(((ObjectDirectory) local.getObjectDatabase())
-								.getDirectory(),
+						.getDirectory(),
 						"walk-" + tn + ".walkidx"); //$NON-NLS-1$ //$NON-NLS-2$
 			}
 		}

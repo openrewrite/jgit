@@ -791,7 +791,7 @@ public class DiffFormatter implements AutoCloseable {
 	 */
 	public void format(EditList edits, RawText a, RawText b)
 			throws IOException {
-		for (int curIdx = 0; curIdx < edits.size();) {
+		for (int curIdx = 0; curIdx < edits.size(); ) {
 			Edit curEdit = edits.get(curIdx);
 			final int endIdx = findCombinedEnd(edits, curIdx);
 			final Edit endEdit = edits.get(endIdx);
@@ -924,28 +924,28 @@ public class DiffFormatter implements AutoCloseable {
 		out.write(' ');
 		out.write(prefix);
 		switch (cnt) {
-		case 0:
-			// If the range is empty, its beginning number must be the
-			// line just before the range, or 0 if the range is at the
-			// start of the file stream. Here, begin is always 1 based,
-			// so an empty file would produce "0,0".
-			//
-			out.write(encodeASCII(begin - 1));
-			out.write(',');
-			out.write('0');
-			break;
+			case 0:
+				// If the range is empty, its beginning number must be the
+				// line just before the range, or 0 if the range is at the
+				// start of the file stream. Here, begin is always 1 based,
+				// so an empty file would produce "0,0".
+				//
+				out.write(encodeASCII(begin - 1));
+				out.write(',');
+				out.write('0');
+				break;
 
-		case 1:
-			// If the range is exactly one line, produce only the number.
-			//
-			out.write(encodeASCII(begin));
-			break;
+			case 1:
+				// If the range is exactly one line, produce only the number.
+				//
+				out.write(encodeASCII(begin));
+				break;
 
-		default:
-			out.write(encodeASCII(begin));
-			out.write(',');
-			out.write(encodeASCII(cnt));
-			break;
+			default:
+				out.write(encodeASCII(begin));
+				out.write(',');
+				out.write(encodeASCII(cnt));
+				break;
 		}
 	}
 
@@ -1117,12 +1117,12 @@ public class DiffFormatter implements AutoCloseable {
 			if (ids.size() == 1) {
 				id = AbbreviatedObjectId.fromObjectId(ids.iterator().next());
 				switch (side) {
-				case OLD:
-					entry.oldId = id;
-					break;
-				case NEW:
-					entry.newId = id;
-					break;
+					case OLD:
+						entry.oldId = id;
+						break;
+					case NEW:
+						entry.newId = id;
+						break;
 				}
 			} else if (ids.isEmpty())
 				throw new MissingObjectException(id, Constants.OBJ_BLOB);
@@ -1186,47 +1186,47 @@ public class DiffFormatter implements AutoCloseable {
 		}
 
 		switch (type) {
-		case ADD:
-			o.write(encodeASCII("new file mode ")); //$NON-NLS-1$
-			newMode.copyTo(o);
-			o.write('\n');
-			break;
-
-		case DELETE:
-			o.write(encodeASCII("deleted file mode ")); //$NON-NLS-1$
-			oldMode.copyTo(o);
-			o.write('\n');
-			break;
-
-		case RENAME:
-			o.write(encodeASCII("similarity index " + ent.getScore() + "%")); //$NON-NLS-1$ //$NON-NLS-2$
-			o.write('\n');
-
-			o.write(encode("rename from " + quotePath(oldp))); //$NON-NLS-1$
-			o.write('\n');
-
-			o.write(encode("rename to " + quotePath(newp))); //$NON-NLS-1$
-			o.write('\n');
-			break;
-
-		case COPY:
-			o.write(encodeASCII("similarity index " + ent.getScore() + "%")); //$NON-NLS-1$ //$NON-NLS-2$
-			o.write('\n');
-
-			o.write(encode("copy from " + quotePath(oldp))); //$NON-NLS-1$
-			o.write('\n');
-
-			o.write(encode("copy to " + quotePath(newp))); //$NON-NLS-1$
-			o.write('\n');
-			break;
-
-		case MODIFY:
-			if (0 < ent.getScore()) {
-				o.write(encodeASCII("dissimilarity index " //$NON-NLS-1$
-						+ (100 - ent.getScore()) + "%")); //$NON-NLS-1$
+			case ADD:
+				o.write(encodeASCII("new file mode ")); //$NON-NLS-1$
+				newMode.copyTo(o);
 				o.write('\n');
-			}
-			break;
+				break;
+
+			case DELETE:
+				o.write(encodeASCII("deleted file mode ")); //$NON-NLS-1$
+				oldMode.copyTo(o);
+				o.write('\n');
+				break;
+
+			case RENAME:
+				o.write(encodeASCII("similarity index " + ent.getScore() + "%")); //$NON-NLS-1$ //$NON-NLS-2$
+				o.write('\n');
+
+				o.write(encode("rename from " + quotePath(oldp))); //$NON-NLS-1$
+				o.write('\n');
+
+				o.write(encode("rename to " + quotePath(newp))); //$NON-NLS-1$
+				o.write('\n');
+				break;
+
+			case COPY:
+				o.write(encodeASCII("similarity index " + ent.getScore() + "%")); //$NON-NLS-1$ //$NON-NLS-2$
+				o.write('\n');
+
+				o.write(encode("copy from " + quotePath(oldp))); //$NON-NLS-1$
+				o.write('\n');
+
+				o.write(encode("copy to " + quotePath(newp))); //$NON-NLS-1$
+				o.write('\n');
+				break;
+
+			case MODIFY:
+				if (0 < ent.getScore()) {
+					o.write(encodeASCII("dissimilarity index " //$NON-NLS-1$
+							+ (100 - ent.getScore()) + "%")); //$NON-NLS-1$
+					o.write('\n');
+				}
+				break;
 		}
 
 		if (ent.getOldId() != null && !ent.getOldId().equals(ent.getNewId())) {
@@ -1266,20 +1266,20 @@ public class DiffFormatter implements AutoCloseable {
 		final String newp;
 
 		switch (ent.getChangeType()) {
-		case ADD:
-			oldp = DiffEntry.DEV_NULL;
-			newp = quotePath(newPrefix + ent.getNewPath());
-			break;
+			case ADD:
+				oldp = DiffEntry.DEV_NULL;
+				newp = quotePath(newPrefix + ent.getNewPath());
+				break;
 
-		case DELETE:
-			oldp = quotePath(oldPrefix + ent.getOldPath());
-			newp = DiffEntry.DEV_NULL;
-			break;
+			case DELETE:
+				oldp = quotePath(oldPrefix + ent.getOldPath());
+				newp = DiffEntry.DEV_NULL;
+				break;
 
-		default:
-			oldp = quotePath(oldPrefix + ent.getOldPath());
-			newp = quotePath(newPrefix + ent.getNewPath());
-			break;
+			default:
+				oldp = quotePath(oldPrefix + ent.getOldPath());
+				newp = quotePath(newPrefix + ent.getNewPath());
+				break;
 		}
 
 		o.write(encode("--- " + oldp + "\n")); //$NON-NLS-1$ //$NON-NLS-2$

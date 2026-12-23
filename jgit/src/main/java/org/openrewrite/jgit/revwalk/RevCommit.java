@@ -149,28 +149,28 @@ public class RevCommit extends RevObject {
 		if (parents == null) {
 			RevCommit[] pList = new RevCommit[1];
 			int nParents = 0;
-			for (;;) {
+			for (; ; ) {
 				if (raw[ptr] != 'p') {
 					break;
 				}
 				idBuffer.fromString(raw, ptr + 7);
 				final RevCommit p = walk.lookupCommit(idBuffer);
 				switch (nParents) {
-				case 0:
-					pList[nParents++] = p;
-					break;
-				case 1:
-					pList = new RevCommit[] { pList[0], p };
-					nParents = 2;
-					break;
-				default:
-					if (pList.length <= nParents) {
-						RevCommit[] old = pList;
-						pList = new RevCommit[pList.length + 32];
-						System.arraycopy(old, 0, pList, 0, nParents);
-					}
-					pList[nParents++] = p;
-					break;
+					case 0:
+						pList[nParents++] = p;
+						break;
+					case 1:
+						pList = new RevCommit[] { pList[0], p };
+						nParents = 2;
+						break;
+					default:
+						if (pList.length <= nParents) {
+							RevCommit[] old = pList;
+							pList = new RevCommit[pList.length + 32];
+							System.arraycopy(old, 0, pList, 0, nParents);
+						}
+						pList[nParents++] = p;
+						break;
 				}
 				ptr += 48;
 			}
@@ -210,7 +210,7 @@ public class RevCommit extends RevObject {
 	}
 
 	private static FIFORevQueue carryFlags1(RevCommit c, int carry, int depth) {
-		for(;;) {
+		for (; ; ) {
 			RevCommit[] pList = c.parents;
 			if (pList == null || pList.length == 0)
 				return null;
@@ -258,7 +258,7 @@ public class RevCommit extends RevObject {
 	private static void slowCarryFlags(FIFORevQueue q, int carry) {
 		// Commits in q have non-null parent arrays and have set all
 		// flags in carry. This loop finishes copying over the graph.
-		for (RevCommit c; (c = q.next()) != null;) {
+		for (RevCommit c; (c = q.next()) != null; ) {
 			for (RevCommit p : c.parents)
 				carryOneStep(q, carry, p);
 		}
@@ -380,7 +380,7 @@ public class RevCommit extends RevObject {
 	 */
 	public final byte[] getRawGpgSignature() {
 		final byte[] raw = buffer;
-		final byte[] header = {'g', 'p', 'g', 's', 'i', 'g'};
+		final byte[] header = { 'g', 'p', 'g', 's', 'i', 'g' };
 		final int start = RawParseUtils.headerStart(header, raw, 0);
 		if (start < 0) {
 			return null;
@@ -575,7 +575,7 @@ public class RevCommit extends RevObject {
 		final int msgB = RawParseUtils.commitMessage(raw, 0);
 		final ArrayList<FooterLine> r = new ArrayList<>(4);
 		final Charset enc = guessEncoding();
-		for (;;) {
+		for (; ; ) {
 			ptr = RawParseUtils.prevLF(raw, ptr);
 			if (ptr <= msgB)
 				break; // Don't parse commit headers as footer lines.

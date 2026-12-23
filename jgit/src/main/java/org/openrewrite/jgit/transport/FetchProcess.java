@@ -160,7 +160,7 @@ class FetchProcess {
 					expandSingle(spec, matched);
 			}
 
-			Collection<Ref> additionalTags = Collections.<Ref> emptyList();
+			Collection<Ref> additionalTags = Collections.<Ref>emptyList();
 			if (tagopt == TagOpt.AUTO_FOLLOW)
 				additionalTags = expandAutoFollowTags();
 			else if (tagopt == TagOpt.FETCH_TAGS)
@@ -357,7 +357,7 @@ class FetchProcess {
 		try {
 			if (lock.lock()) {
 				try (Writer w = new OutputStreamWriter(
-						lock.getOutputStream(), UTF_8)) {
+							 lock.getOutputStream(), UTF_8)) {
 					for (FetchHeadRecord h : fetchHeadUpdates) {
 						h.write(w);
 						result.add(h);

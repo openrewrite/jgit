@@ -342,29 +342,29 @@ public class ReceiveCommand {
 		this.newSymref = null;
 		this.name = name;
 		switch (type) {
-		case CREATE:
-			if (!ObjectId.zeroId().equals(oldId)) {
-				throw new IllegalArgumentException(
-						JGitText.get().createRequiresZeroOldId);
-			}
-			break;
-		case DELETE:
-			if (!ObjectId.zeroId().equals(newId)) {
-				throw new IllegalArgumentException(
-						JGitText.get().deleteRequiresZeroNewId);
-			}
-			break;
-		case UPDATE:
-		case UPDATE_NONFASTFORWARD:
-			if (ObjectId.zeroId().equals(newId)
-					|| ObjectId.zeroId().equals(oldId)) {
-				throw new IllegalArgumentException(
-						JGitText.get().updateRequiresOldIdAndNewId);
-			}
-			break;
-		default:
-			throw new IllegalStateException(
-					JGitText.get().enumValueNotSupported0);
+			case CREATE:
+				if (!ObjectId.zeroId().equals(oldId)) {
+					throw new IllegalArgumentException(
+							JGitText.get().createRequiresZeroOldId);
+				}
+				break;
+			case DELETE:
+				if (!ObjectId.zeroId().equals(newId)) {
+					throw new IllegalArgumentException(
+							JGitText.get().deleteRequiresZeroNewId);
+				}
+				break;
+			case UPDATE:
+			case UPDATE_NONFASTFORWARD:
+				if (ObjectId.zeroId().equals(newId)
+						|| ObjectId.zeroId().equals(oldId)) {
+					throw new IllegalArgumentException(
+							JGitText.get().updateRequiresOldIdAndNewId);
+				}
+				break;
+			default:
+				throw new IllegalStateException(
+						JGitText.get().enumValueNotSupported0);
 		}
 		this.type = type;
 	}
@@ -754,31 +754,31 @@ public class ReceiveCommand {
 			ru.setRefLogIdent(rp.getRefLogIdent());
 			ru.setRefLogMessage(refLogMessage, refLogIncludeResult);
 			switch (getType()) {
-			case DELETE:
-				if (!ObjectId.zeroId().equals(getOldId())) {
-					// We can only do a CAS style delete if the client
-					// didn't bork its delete request by sending the
-					// wrong zero id rather than the advertised one.
-					//
-					ru.setExpectedOldObjectId(getOldId());
-				}
-				ru.setForceUpdate(true);
-				setResult(ru.delete(rp.getRevWalk()));
-				break;
+				case DELETE:
+					if (!ObjectId.zeroId().equals(getOldId())) {
+						// We can only do a CAS style delete if the client
+						// didn't bork its delete request by sending the
+						// wrong zero id rather than the advertised one.
+						//
+						ru.setExpectedOldObjectId(getOldId());
+					}
+					ru.setForceUpdate(true);
+					setResult(ru.delete(rp.getRevWalk()));
+					break;
 
-			case CREATE:
-			case UPDATE:
-			case UPDATE_NONFASTFORWARD:
-				ru.setForceUpdate(rp.isAllowNonFastForwards());
-				ru.setExpectedOldObjectId(getOldId());
-				ru.setRefLogMessage("push", true); //$NON-NLS-1$
-				if (getNewSymref() != null) {
-					setResult(ru.link(getNewSymref()));
-				} else {
-					ru.setNewObjectId(getNewId());
-					setResult(ru.update(rp.getRevWalk()));
-				}
-				break;
+				case CREATE:
+				case UPDATE:
+				case UPDATE_NONFASTFORWARD:
+					ru.setForceUpdate(rp.isAllowNonFastForwards());
+					ru.setExpectedOldObjectId(getOldId());
+					ru.setRefLogMessage("push", true); //$NON-NLS-1$
+					if (getNewSymref() != null) {
+						setResult(ru.link(getNewSymref()));
+					} else {
+						ru.setNewObjectId(getNewId());
+						setResult(ru.update(rp.getRevWalk()));
+					}
+					break;
 			}
 		} catch (IOException err) {
 			reject(err);
@@ -806,41 +806,41 @@ public class ReceiveCommand {
 	 */
 	public void setResult(RefUpdate.Result r) {
 		switch (r) {
-		case NOT_ATTEMPTED:
-			setResult(Result.NOT_ATTEMPTED);
-			break;
+			case NOT_ATTEMPTED:
+				setResult(Result.NOT_ATTEMPTED);
+				break;
 
-		case LOCK_FAILURE:
-		case IO_FAILURE:
-			setResult(Result.LOCK_FAILURE);
-			break;
+			case LOCK_FAILURE:
+			case IO_FAILURE:
+				setResult(Result.LOCK_FAILURE);
+				break;
 
-		case NO_CHANGE:
-		case NEW:
-		case FORCED:
-		case FAST_FORWARD:
-			setResult(Result.OK);
-			break;
+			case NO_CHANGE:
+			case NEW:
+			case FORCED:
+			case FAST_FORWARD:
+				setResult(Result.OK);
+				break;
 
-		case REJECTED:
-			setResult(Result.REJECTED_NONFASTFORWARD);
-			break;
+			case REJECTED:
+				setResult(Result.REJECTED_NONFASTFORWARD);
+				break;
 
-		case REJECTED_CURRENT_BRANCH:
-			setResult(Result.REJECTED_CURRENT_BRANCH);
-			break;
+			case REJECTED_CURRENT_BRANCH:
+				setResult(Result.REJECTED_CURRENT_BRANCH);
+				break;
 
-		case REJECTED_MISSING_OBJECT:
-			setResult(Result.REJECTED_MISSING_OBJECT);
-			break;
+			case REJECTED_MISSING_OBJECT:
+				setResult(Result.REJECTED_MISSING_OBJECT);
+				break;
 
-		case REJECTED_OTHER_REASON:
-			setResult(Result.REJECTED_OTHER_REASON);
-			break;
+			case REJECTED_OTHER_REASON:
+				setResult(Result.REJECTED_OTHER_REASON);
+				break;
 
-		default:
-			setResult(Result.REJECTED_OTHER_REASON, r.name());
-			break;
+			default:
+				setResult(Result.REJECTED_OTHER_REASON, r.name());
+				break;
 		}
 	}
 

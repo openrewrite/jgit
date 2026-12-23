@@ -94,7 +94,7 @@ public class UnionInputStream extends InputStream {
 	/** {@inheritDoc} */
 	@Override
 	public int read() throws IOException {
-		for (;;) {
+		for (; ; ) {
 			final InputStream in = head();
 			final int r = in.read();
 			if (0 <= r)
@@ -111,7 +111,7 @@ public class UnionInputStream extends InputStream {
 	public int read(byte[] b, int off, int len) throws IOException {
 		if (len == 0)
 			return 0;
-		for (;;) {
+		for (; ; ) {
 			final InputStream in = head();
 			final int n = in.read(b, off, len);
 			if (0 < n)
@@ -168,7 +168,7 @@ public class UnionInputStream extends InputStream {
 	public void close() throws IOException {
 		IOException err = null;
 
-		for (Iterator<InputStream> i = streams.iterator(); i.hasNext();) {
+		for (Iterator<InputStream> i = streams.iterator(); i.hasNext(); ) {
 			try {
 				i.next().close();
 			} catch (IOException closeError) {

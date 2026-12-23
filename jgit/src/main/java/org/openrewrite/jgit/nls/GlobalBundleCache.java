@@ -33,7 +33,7 @@ import org.openrewrite.jgit.errors.TranslationStringMissingException;
  */
 class GlobalBundleCache {
 	private static final Map<Locale, Map<Class, TranslationBundle>> cachedBundles
-		= new HashMap<>();
+			= new HashMap<>();
 
 	/**
 	 * Looks up for a translation bundle in the global cache. If found returns

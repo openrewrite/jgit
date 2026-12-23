@@ -127,5 +127,7 @@ public class WorkingTreeOptions {
 	 *         folders containing .git entries will not be treated as gitlinks.
 	 * @since 4.3
 	 */
-	public boolean isDirNoGitLinks() { return dirNoGitLinks; }
+	public boolean isDirNoGitLinks() {
+		return dirNoGitLinks;
+	}
 }

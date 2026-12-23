@@ -289,7 +289,7 @@ public class DirCacheIterator extends AbstractTreeIterator {
 		final ObjectId objectId;
 
 		LazyLoadingAttributesNode(ObjectId objectId) {
-			super(Collections.<AttributesRule> emptyList());
+			super(Collections.<AttributesRule>emptyList());
 			this.objectId = objectId;
 
 		}

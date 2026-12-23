@@ -91,7 +91,7 @@ class RewriteGenerator extends Generator {
 	}
 
 	private RevCommit rewrite(RevCommit p) {
-		for (;;) {
+		for (; ; ) {
 			final RevCommit[] pList = p.parents;
 			if (pList.length > 1) {
 				// This parent is a merge, so keep it.

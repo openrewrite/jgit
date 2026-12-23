@@ -141,7 +141,7 @@ final class HistogramDiffIndex<S extends Sequence> {
 		lcs = new Edit(0, 0);
 		cnt = maxChainLength + 1;
 
-		for (int bPtr = region.beginB; bPtr < region.endB;)
+		for (int bPtr = region.beginB; bPtr < region.endB; )
 			bPtr = tryLongestCommonSequence(bPtr);
 
 		return hasCommon && maxChainLength < cnt ? null : lcs;
@@ -157,7 +157,7 @@ final class HistogramDiffIndex<S extends Sequence> {
 			final int tIdx = hash(a, ptr);
 
 			int chainLen = 0;
-			for (int rIdx = table[tIdx]; rIdx != 0;) {
+			for (int rIdx = table[tIdx]; rIdx != 0; ) {
 				final long rec = recs[rIdx];
 				if (cmp.equals(a, recPtr(rec), a, ptr)) {
 					// ptr is identical to another element. Insert it onto
@@ -215,7 +215,7 @@ final class HistogramDiffIndex<S extends Sequence> {
 				continue;
 
 			hasCommon = true;
-			TRY_LOCATIONS: for (;;) {
+			TRY_LOCATIONS: for (; ; ) {
 				int np = next[as - ptrShift];
 				int bs = bPtr;
 				int ae = as + 1;

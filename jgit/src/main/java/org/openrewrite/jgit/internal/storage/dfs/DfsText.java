@@ -27,8 +27,12 @@ public class DfsText extends TranslationBundle {
 	}
 
 	// @formatter:off
-	/***/ public String cannotReadIndex;
-	/***/ public String shortReadOfBlock;
-	/***/ public String shortReadOfIndex;
-	/***/ public String willNotStoreEmptyPack;
+	/***/
+	public String cannotReadIndex;
+	/***/
+	public String shortReadOfBlock;
+	/***/
+	public String shortReadOfIndex;
+	/***/
+	public String willNotStoreEmptyPack;
 }

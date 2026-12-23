@@ -60,14 +60,14 @@ public class BaseRepositoryBuilder<B extends BaseRepositoryBuilder, R extends Re
 	private static boolean isSymRef(byte[] ref) {
 		if (ref.length < 9)
 			return false;
-		return /**/ref[0] == 'g' //
-				&& ref[1] == 'i' //
-				&& ref[2] == 't' //
-				&& ref[3] == 'd' //
-				&& ref[4] == 'i' //
-				&& ref[5] == 'r' //
-				&& ref[6] == ':' //
-				&& ref[7] == ' ';
+		return /**/ ref[0] == 'g' //
+						&& ref[1] == 'i' //
+						&& ref[2] == 't' //
+						&& ref[3] == 'd' //
+						&& ref[4] == 'i' //
+						&& ref[5] == 'r' //
+						&& ref[6] == ':' //
+						&& ref[7] == ' ';
 	}
 
 	private static File getSymRef(File workTree, File dotGit, FS fs)

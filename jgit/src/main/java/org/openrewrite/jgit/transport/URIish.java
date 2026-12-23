@@ -100,17 +100,17 @@ public class URIish implements Serializable {
 	private static final Pattern FULL_URI = Pattern.compile("^" // //$NON-NLS-1$
 			+ SCHEME_P //
 			+ "(?:" // start a group containing hostname and all options only //$NON-NLS-1$
-					// availabe when a hostname is there
+			// availabe when a hostname is there
 			+ OPT_USER_PWD_P //
 			+ HOST_P //
 			+ OPT_PORT_P //
 			+ "(" // open a group capturing the user-home-dir-part //$NON-NLS-1$
 			+ (USER_HOME_P + "?") //$NON-NLS-1$
 			+ "(?:" // start non capturing group for host //$NON-NLS-1$
-					// separator or end of line
+			// separator or end of line
 			+ "[\\\\/])|$" //$NON-NLS-1$
 			+ ")" // close non capturing group for the host//$NON-NLS-1$
-					// separator or end of line
+			// separator or end of line
 			+ ")?" // close the optional group containing hostname //$NON-NLS-1$
 			+ "(.+)?" //$NON-NLS-1$
 			+ "$"); //$NON-NLS-1$
@@ -241,8 +241,8 @@ public class URIish implements Serializable {
 	}
 
 	private static int parseHexByte(byte c1, byte c2) {
-			return ((RawParseUtils.parseHexInt4(c1) << 4)
-					| RawParseUtils.parseHexInt4(c2));
+		return ((RawParseUtils.parseHexInt4(c1) << 4)
+				| RawParseUtils.parseHexInt4(c2));
 	}
 
 	private static String unescape(String s) throws URISyntaxException {
@@ -331,7 +331,7 @@ public class URIish implements Serializable {
 				&& p.charAt(0) == '/'
 				&& p.charAt(2) == ':'
 				&& ((p.charAt(1) >= 'A' && p.charAt(1) <= 'Z')
-						|| (p.charAt(1) >= 'a' && p.charAt(1) <= 'z')))
+				|| (p.charAt(1) >= 'a' && p.charAt(1) <= 'z')))
 			return p.substring(1);
 		else if (s != null && p.length() >= 2 && p.charAt(0) == '/'
 				&& p.charAt(1) == '~')

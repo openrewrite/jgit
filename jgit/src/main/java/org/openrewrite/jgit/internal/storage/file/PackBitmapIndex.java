@@ -61,7 +61,7 @@ public abstract class PackBitmapIndex {
 			File idxFile, PackIndex packIndex, PackReverseIndex reverseIndex)
 			throws IOException {
 		try (SilentFileInputStream fd = new SilentFileInputStream(
-				idxFile)) {
+					 idxFile)) {
 			try {
 				return read(fd, packIndex, reverseIndex);
 			} catch (IOException ioe) {

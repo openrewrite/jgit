@@ -225,7 +225,7 @@ public final class Attributes {
 			return false;
 		} else if (isCustom(Constants.ATTR_MERGE)
 				&& getValue(Constants.ATTR_MERGE)
-						.equals(Constants.ATTR_BUILTIN_BINARY_MERGER)) {
+				.equals(Constants.ATTR_BUILTIN_BINARY_MERGER)) {
 			return false;
 		}
 		return true;

@@ -164,21 +164,21 @@ public class HistogramDiff extends LowLevelDiffAlgorithm {
 
 		private void diff(Edit r) {
 			switch (r.getType()) {
-			case INSERT:
-			case DELETE:
-				edits.add(r);
-				break;
-
-			case REPLACE:
-				if (r.getLengthA() == 1 && r.getLengthB() == 1)
+				case INSERT:
+				case DELETE:
 					edits.add(r);
-				else
-					diffReplace(r);
-				break;
+					break;
 
-			case EMPTY:
-			default:
-				throw new IllegalStateException();
+				case REPLACE:
+					if (r.getLengthA() == 1 && r.getLengthB() == 1)
+						edits.add(r);
+					else
+						diffReplace(r);
+					break;
+
+				case EMPTY:
+				default:
+					throw new IllegalStateException();
 			}
 		}
 

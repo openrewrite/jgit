@@ -649,7 +649,7 @@ public final class DfsPackFile extends BlockBasedFile {
 			int type = Constants.OBJ_BAD;
 			boolean cached = false;
 
-			SEARCH: for (;;) {
+			SEARCH: for (; ; ) {
 				readFully(pos, ib, 0, 20, ctx);
 				int c = ib[0] & 0xff;
 				final int typeCode = (c >> 4) & 7;
@@ -663,73 +663,73 @@ public final class DfsPackFile extends BlockBasedFile {
 				}
 
 				switch (typeCode) {
-				case Constants.OBJ_COMMIT:
-				case Constants.OBJ_TREE:
-				case Constants.OBJ_BLOB:
-				case Constants.OBJ_TAG: {
-					if (delta != null) {
-						data = decompress(pos + p, (int) sz, ctx);
-						type = typeCode;
-						break SEARCH;
-					}
-
-					if (sz < ctx.getStreamFileThreshold()) {
-						data = decompress(pos + p, (int) sz, ctx);
-						if (data != null) {
-							return new ObjectLoader.SmallObject(typeCode, data);
+					case Constants.OBJ_COMMIT:
+					case Constants.OBJ_TREE:
+					case Constants.OBJ_BLOB:
+					case Constants.OBJ_TAG: {
+						if (delta != null) {
+							data = decompress(pos + p, (int) sz, ctx);
+							type = typeCode;
+							break SEARCH;
 						}
-					}
-					return new LargePackedWholeObject(typeCode, sz, pos, p, this, ctx.db);
-				}
 
-				case Constants.OBJ_OFS_DELTA: {
-					c = ib[p++] & 0xff;
-					long base = c & 127;
-					while ((c & 128) != 0) {
-						base += 1;
+						if (sz < ctx.getStreamFileThreshold()) {
+							data = decompress(pos + p, (int) sz, ctx);
+							if (data != null) {
+								return new ObjectLoader.SmallObject(typeCode, data);
+							}
+						}
+						return new LargePackedWholeObject(typeCode, sz, pos, p, this, ctx.db);
+					}
+
+					case Constants.OBJ_OFS_DELTA: {
 						c = ib[p++] & 0xff;
-						base <<= 7;
-						base += (c & 127);
-					}
-					base = pos - base;
-					delta = new Delta(delta, pos, (int) sz, p, base);
-					if (sz != delta.deltaSize) {
-						break SEARCH;
+						long base = c & 127;
+						while ((c & 128) != 0) {
+							base += 1;
+							c = ib[p++] & 0xff;
+							base <<= 7;
+							base += (c & 127);
+						}
+						base = pos - base;
+						delta = new Delta(delta, pos, (int) sz, p, base);
+						if (sz != delta.deltaSize) {
+							break SEARCH;
+						}
+
+						DeltaBaseCache.Entry e = ctx.getDeltaBaseCache().get(key, base);
+						if (e != null) {
+							type = e.type;
+							data = e.data;
+							cached = true;
+							break SEARCH;
+						}
+						pos = base;
+						continue SEARCH;
 					}
 
-					DeltaBaseCache.Entry e = ctx.getDeltaBaseCache().get(key, base);
-					if (e != null) {
-						type = e.type;
-						data = e.data;
-						cached = true;
-						break SEARCH;
-					}
-					pos = base;
-					continue SEARCH;
-				}
+					case Constants.OBJ_REF_DELTA: {
+						readFully(pos + p, ib, 0, 20, ctx);
+						long base = findDeltaBase(ctx, ObjectId.fromRaw(ib));
+						delta = new Delta(delta, pos, (int) sz, p + 20, base);
+						if (sz != delta.deltaSize) {
+							break SEARCH;
+						}
 
-				case Constants.OBJ_REF_DELTA: {
-					readFully(pos + p, ib, 0, 20, ctx);
-					long base = findDeltaBase(ctx, ObjectId.fromRaw(ib));
-					delta = new Delta(delta, pos, (int) sz, p + 20, base);
-					if (sz != delta.deltaSize) {
-						break SEARCH;
+						DeltaBaseCache.Entry e = ctx.getDeltaBaseCache().get(key, base);
+						if (e != null) {
+							type = e.type;
+							data = e.data;
+							cached = true;
+							break SEARCH;
+						}
+						pos = base;
+						continue SEARCH;
 					}
 
-					DeltaBaseCache.Entry e = ctx.getDeltaBaseCache().get(key, base);
-					if (e != null) {
-						type = e.type;
-						data = e.data;
-						cached = true;
-						break SEARCH;
-					}
-					pos = base;
-					continue SEARCH;
-				}
-
-				default:
-					throw new IOException(MessageFormat.format(
-							JGitText.get().unknownObjectType, Integer.valueOf(typeCode)));
+					default:
+						throw new IOException(MessageFormat.format(
+								JGitText.get().unknownObjectType, Integer.valueOf(typeCode)));
 				}
 			}
 
@@ -835,48 +835,48 @@ public final class DfsPackFile extends BlockBasedFile {
 
 	int getObjectType(DfsReader ctx, long pos) throws IOException {
 		final byte[] ib = ctx.tempId;
-		for (;;) {
+		for (; ; ) {
 			readFully(pos, ib, 0, 20, ctx);
 			int c = ib[0] & 0xff;
 			final int type = (c >> 4) & 7;
 
 			switch (type) {
-			case Constants.OBJ_COMMIT:
-			case Constants.OBJ_TREE:
-			case Constants.OBJ_BLOB:
-			case Constants.OBJ_TAG:
-				return type;
+				case Constants.OBJ_COMMIT:
+				case Constants.OBJ_TREE:
+				case Constants.OBJ_BLOB:
+				case Constants.OBJ_TAG:
+					return type;
 
-			case Constants.OBJ_OFS_DELTA: {
-				int p = 1;
-				while ((c & 0x80) != 0) {
+				case Constants.OBJ_OFS_DELTA: {
+					int p = 1;
+					while ((c & 0x80) != 0) {
+						c = ib[p++] & 0xff;
+					}
 					c = ib[p++] & 0xff;
+					long ofs = c & 127;
+					while ((c & 128) != 0) {
+						ofs += 1;
+						c = ib[p++] & 0xff;
+						ofs <<= 7;
+						ofs += (c & 127);
+					}
+					pos = pos - ofs;
+					continue;
 				}
-				c = ib[p++] & 0xff;
-				long ofs = c & 127;
-				while ((c & 128) != 0) {
-					ofs += 1;
-					c = ib[p++] & 0xff;
-					ofs <<= 7;
-					ofs += (c & 127);
-				}
-				pos = pos - ofs;
-				continue;
-			}
 
-			case Constants.OBJ_REF_DELTA: {
-				int p = 1;
-				while ((c & 0x80) != 0) {
-					c = ib[p++] & 0xff;
+				case Constants.OBJ_REF_DELTA: {
+					int p = 1;
+					while ((c & 0x80) != 0) {
+						c = ib[p++] & 0xff;
+					}
+					readFully(pos + p, ib, 0, 20, ctx);
+					pos = findDeltaBase(ctx, ObjectId.fromRaw(ib));
+					continue;
 				}
-				readFully(pos + p, ib, 0, 20, ctx);
-				pos = findDeltaBase(ctx, ObjectId.fromRaw(ib));
-				continue;
-			}
 
-			default:
-				throw new IOException(MessageFormat.format(
-						JGitText.get().unknownObjectType, Integer.valueOf(type)));
+				default:
+					throw new IOException(MessageFormat.format(
+							JGitText.get().unknownObjectType, Integer.valueOf(type)));
 			}
 		}
 	}
@@ -903,27 +903,27 @@ public final class DfsPackFile extends BlockBasedFile {
 
 		long deltaAt;
 		switch (type) {
-		case Constants.OBJ_COMMIT:
-		case Constants.OBJ_TREE:
-		case Constants.OBJ_BLOB:
-		case Constants.OBJ_TAG:
-			return sz;
+			case Constants.OBJ_COMMIT:
+			case Constants.OBJ_TREE:
+			case Constants.OBJ_BLOB:
+			case Constants.OBJ_TAG:
+				return sz;
 
-		case Constants.OBJ_OFS_DELTA:
-			c = ib[p++] & 0xff;
-			while ((c & 128) != 0) {
+			case Constants.OBJ_OFS_DELTA:
 				c = ib[p++] & 0xff;
-			}
-			deltaAt = pos + p;
-			break;
+				while ((c & 128) != 0) {
+					c = ib[p++] & 0xff;
+				}
+				deltaAt = pos + p;
+				break;
 
-		case Constants.OBJ_REF_DELTA:
-			deltaAt = pos + p + 20;
-			break;
+			case Constants.OBJ_REF_DELTA:
+				deltaAt = pos + p + 20;
+				break;
 
-		default:
-			throw new IOException(MessageFormat.format(
-					JGitText.get().unknownObjectType, Integer.valueOf(type)));
+			default:
+				throw new IOException(MessageFormat.format(
+						JGitText.get().unknownObjectType, Integer.valueOf(type)));
 		}
 
 		try {
@@ -952,41 +952,41 @@ public final class DfsPackFile extends BlockBasedFile {
 
 		long len = rev.findNextOffset(pos, length - 20) - pos;
 		switch (typeCode) {
-		case Constants.OBJ_COMMIT:
-		case Constants.OBJ_TREE:
-		case Constants.OBJ_BLOB:
-		case Constants.OBJ_TAG:
-			r.format = StoredObjectRepresentation.PACK_WHOLE;
-			r.baseId = null;
-			r.length = len - p;
-			return;
+			case Constants.OBJ_COMMIT:
+			case Constants.OBJ_TREE:
+			case Constants.OBJ_BLOB:
+			case Constants.OBJ_TAG:
+				r.format = StoredObjectRepresentation.PACK_WHOLE;
+				r.baseId = null;
+				r.length = len - p;
+				return;
 
-		case Constants.OBJ_OFS_DELTA: {
-			c = ib[p++] & 0xff;
-			long ofs = c & 127;
-			while ((c & 128) != 0) {
-				ofs += 1;
+			case Constants.OBJ_OFS_DELTA: {
 				c = ib[p++] & 0xff;
-				ofs <<= 7;
-				ofs += (c & 127);
+				long ofs = c & 127;
+				while ((c & 128) != 0) {
+					ofs += 1;
+					c = ib[p++] & 0xff;
+					ofs <<= 7;
+					ofs += (c & 127);
+				}
+				r.format = StoredObjectRepresentation.PACK_DELTA;
+				r.baseId = rev.findObject(pos - ofs);
+				r.length = len - p;
+				return;
 			}
-			r.format = StoredObjectRepresentation.PACK_DELTA;
-			r.baseId = rev.findObject(pos - ofs);
-			r.length = len - p;
-			return;
-		}
 
-		case Constants.OBJ_REF_DELTA: {
-			readFully(pos + p, ib, 0, 20, ctx);
-			r.format = StoredObjectRepresentation.PACK_DELTA;
-			r.baseId = ObjectId.fromRaw(ib);
-			r.length = len - p - 20;
-			return;
-		}
+			case Constants.OBJ_REF_DELTA: {
+				readFully(pos + p, ib, 0, 20, ctx);
+				r.format = StoredObjectRepresentation.PACK_DELTA;
+				r.baseId = ObjectId.fromRaw(ib);
+				r.length = len - p - 20;
+				return;
+			}
 
-		default:
-			throw new IOException(MessageFormat.format(
-					JGitText.get().unknownObjectType, Integer.valueOf(typeCode)));
+			default:
+				throw new IOException(MessageFormat.format(
+						JGitText.get().unknownObjectType, Integer.valueOf(typeCode)));
 		}
 	}
 

@@ -203,7 +203,7 @@ public class DirCacheEntry {
 			checkPath(path);
 		} catch (InvalidPathException e) {
 			CorruptObjectException p =
-				new CorruptObjectException(e.getMessage());
+					new CorruptObjectException(e.getMessage());
 			if (e.getCause() != null)
 				p.initCause(e.getCause());
 			throw p;
@@ -332,7 +332,7 @@ public class DirCacheEntry {
 	private int readNulTerminatedString(InputStream in, OutputStream out)
 			throws IOException {
 		int n = 0;
-		for (;;) {
+		for (; ; ) {
 			int c = in.read();
 			if (c < 0) {
 				throw new EOFException(JGitText.get().shortReadOfBlock);
@@ -619,10 +619,10 @@ public class DirCacheEntry {
 	 */
 	public void setFileMode(FileMode mode) {
 		switch (mode.getBits() & FileMode.TYPE_MASK) {
-		case FileMode.TYPE_MISSING:
-		case FileMode.TYPE_TREE:
-			throw new IllegalArgumentException(MessageFormat.format(
-					JGitText.get().invalidModeForPath, mode, getPathString()));
+			case FileMode.TYPE_MISSING:
+			case FileMode.TYPE_TREE:
+				throw new IllegalArgumentException(MessageFormat.format(
+						JGitText.get().invalidModeForPath, mode, getPathString()));
 		}
 		NB.encodeInt32(info, infoOffset + P_MODE, mode.getBits());
 	}

@@ -439,13 +439,13 @@ public class RawText extends Sequence {
 
 			byte[] data;
 			try {
-				data = new byte[(int)sz];
+				data = new byte[(int) sz];
 			} catch (OutOfMemoryError e) {
 				throw new LargeObjectException.OutOfMemory(e);
 			}
 
 			System.arraycopy(head, 0, data, 0, head.length);
-			IO.readFully(stream, data, off, (int) (sz-off));
+			IO.readFully(stream, data, off, (int) (sz - off));
 			return new RawText(data, RawParseUtils.lineMapOrBinary(data, 0, (int) sz));
 		}
 	}

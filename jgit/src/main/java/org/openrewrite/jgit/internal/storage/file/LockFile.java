@@ -499,9 +499,9 @@ public class LockFile {
 	private void saveStatInformation() {
 		if (needSnapshot) {
 			commitSnapshot = snapshotNoConfig ?
-				// don't use config in this snapshot to avoid endless recursion
-				FileSnapshot.saveNoConfig(lck)
-				: FileSnapshot.save(lck);
+					// don't use config in this snapshot to avoid endless recursion
+					FileSnapshot.saveNoConfig(lck)
+					: FileSnapshot.save(lck);
 		}
 	}
 

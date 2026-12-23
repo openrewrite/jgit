@@ -50,7 +50,7 @@ public class DefaultNoteMerger implements NoteMerger {
 		ObjectLoader lo = reader.open(ours.getData());
 		ObjectLoader lt = reader.open(theirs.getData());
 		try (UnionInputStream union = new UnionInputStream(lo.openStream(),
-				lt.openStream())) {
+					 lt.openStream())) {
 			ObjectId noteData = inserter.insert(Constants.OBJ_BLOB,
 					lo.getSize() + lt.getSize(), union);
 			return new Note(ours, noteData);

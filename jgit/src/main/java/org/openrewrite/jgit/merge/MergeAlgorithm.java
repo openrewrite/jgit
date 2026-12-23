@@ -110,20 +110,20 @@ public final class MergeAlgorithm {
 				if (!theirsEdits.isEmpty()) {
 					// we deleted, they modified
 					switch (strategy) {
-					case OURS:
-						result.add(1, 0, 0, ConflictState.NO_CONFLICT);
-						break;
-					case THEIRS:
-						result.add(2, 0, theirs.size(),
-								ConflictState.NO_CONFLICT);
-						break;
-					default:
-						// Let their complete content conflict with empty text
-						result.add(1, 0, 0,
-								ConflictState.FIRST_CONFLICTING_RANGE);
-						result.add(2, 0, theirs.size(),
-								ConflictState.NEXT_CONFLICTING_RANGE);
-						break;
+						case OURS:
+							result.add(1, 0, 0, ConflictState.NO_CONFLICT);
+							break;
+						case THEIRS:
+							result.add(2, 0, theirs.size(),
+									ConflictState.NO_CONFLICT);
+							break;
+						default:
+							// Let their complete content conflict with empty text
+							result.add(1, 0, 0,
+									ConflictState.FIRST_CONFLICTING_RANGE);
+							result.add(2, 0, theirs.size(),
+									ConflictState.NEXT_CONFLICTING_RANGE);
+							break;
 					}
 				} else {
 					// we deleted, they didn't modify -> Let our deletion win
@@ -139,18 +139,18 @@ public final class MergeAlgorithm {
 			if (!oursEdits.isEmpty()) {
 				// we modified, they deleted
 				switch (strategy) {
-				case OURS:
-					result.add(1, 0, ours.size(), ConflictState.NO_CONFLICT);
-					break;
-				case THEIRS:
-					result.add(2, 0, 0, ConflictState.NO_CONFLICT);
-					break;
-				default:
-					// Let our complete content conflict with empty text
-					result.add(1, 0, ours.size(),
-							ConflictState.FIRST_CONFLICTING_RANGE);
-					result.add(2, 0, 0, ConflictState.NEXT_CONFLICTING_RANGE);
-					break;
+					case OURS:
+						result.add(1, 0, ours.size(), ConflictState.NO_CONFLICT);
+						break;
+					case THEIRS:
+						result.add(2, 0, 0, ConflictState.NO_CONFLICT);
+						break;
+					default:
+						// Let our complete content conflict with empty text
+						result.add(1, 0, ours.size(),
+								ConflictState.FIRST_CONFLICTING_RANGE);
+						result.add(2, 0, 0, ConflictState.NEXT_CONFLICTING_RANGE);
+						break;
 				}
 			} else {
 				// they deleted, we didn't modify -> Let their deletion win
@@ -164,7 +164,7 @@ public final class MergeAlgorithm {
 		EditList theirsEdits = diffAlg.diff(cmp, base, theirs);
 		Iterator<Edit> baseToTheirs = theirsEdits.iterator();
 		int current = 0; // points to the next line (first line is 0) of base
-		                 // which was not handled yet
+		// which was not handled yet
 		Edit oursEdit = nextEdit(baseToOurs);
 		Edit theirsEdit = nextEdit(baseToTheirs);
 
@@ -247,7 +247,7 @@ public final class MergeAlgorithm {
 				// oursEdit and theirsEdit point to the last conflicting edit
 				Edit nextOursEdit = nextEdit(baseToOurs);
 				Edit nextTheirsEdit = nextEdit(baseToTheirs);
-				for (;;) {
+				for (; ; ) {
 					if (oursEdit.getEndA() >= nextTheirsEdit.getBeginA()) {
 						theirsEdit = nextTheirsEdit;
 						nextTheirsEdit = nextEdit(baseToTheirs);
@@ -286,13 +286,13 @@ public final class MergeAlgorithm {
 				int commonPrefix = 0;
 				while (commonPrefix < minBSize
 						&& cmp.equals(ours, oursBeginB + commonPrefix, theirs,
-								theirsBeginB + commonPrefix))
+						theirsBeginB + commonPrefix))
 					commonPrefix++;
 				minBSize -= commonPrefix;
 				int commonSuffix = 0;
 				while (commonSuffix < minBSize
 						&& cmp.equals(ours, oursEndB - commonSuffix - 1, theirs,
-								theirsEndB - commonSuffix - 1))
+						theirsEndB - commonSuffix - 1))
 					commonSuffix++;
 				minBSize -= commonSuffix;
 
@@ -304,24 +304,24 @@ public final class MergeAlgorithm {
 				// Add the conflict (Only if there is a conflict left to report)
 				if (minBSize > 0 || BSizeDelta != 0) {
 					switch (strategy) {
-					case OURS:
-						result.add(1, oursBeginB + commonPrefix,
-								oursEndB - commonSuffix,
-								ConflictState.NO_CONFLICT);
-						break;
-					case THEIRS:
-						result.add(2, theirsBeginB + commonPrefix,
-								theirsEndB - commonSuffix,
-								ConflictState.NO_CONFLICT);
-						break;
-					default:
-						result.add(1, oursBeginB + commonPrefix,
-								oursEndB - commonSuffix,
-								ConflictState.FIRST_CONFLICTING_RANGE);
-						result.add(2, theirsBeginB + commonPrefix,
-								theirsEndB - commonSuffix,
-								ConflictState.NEXT_CONFLICTING_RANGE);
-						break;
+						case OURS:
+							result.add(1, oursBeginB + commonPrefix,
+									oursEndB - commonSuffix,
+									ConflictState.NO_CONFLICT);
+							break;
+						case THEIRS:
+							result.add(2, theirsBeginB + commonPrefix,
+									theirsEndB - commonSuffix,
+									ConflictState.NO_CONFLICT);
+							break;
+						default:
+							result.add(1, oursBeginB + commonPrefix,
+									oursEndB - commonSuffix,
+									ConflictState.FIRST_CONFLICTING_RANGE);
+							result.add(2, theirsBeginB + commonPrefix,
+									theirsEndB - commonSuffix,
+									ConflictState.NEXT_CONFLICTING_RANGE);
+							break;
 					}
 				}
 

@@ -277,7 +277,7 @@ public class FsckPackParser extends PackParser {
 						ErrorType.MISSING_OBJ);
 			} else if (offs != entry.getOffset()) {
 				throw new CorruptPackIndexException(MessageFormat
-						.format(JGitText.get().mismatchOffset, entry.getName()),
+								.format(JGitText.get().mismatchOffset, entry.getName()),
 						ErrorType.MISMATCH_OFFSET);
 			}
 
@@ -302,7 +302,7 @@ public class FsckPackParser extends PackParser {
 		for (MutableEntry entry : idx) {
 			if (!inPack.contains(entry.toObjectId())) {
 				throw new CorruptPackIndexException(MessageFormat.format(
-						JGitText.get().unknownObjectInIndex, entry.name()),
+								JGitText.get().unknownObjectInIndex, entry.name()),
 						ErrorType.UNKNOWN_OBJ);
 			}
 		}

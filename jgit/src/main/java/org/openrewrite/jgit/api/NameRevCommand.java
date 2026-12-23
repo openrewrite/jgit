@@ -65,13 +65,13 @@ public class NameRevCommand extends GitCommand<Map<ObjectId, String>> {
 		@Override
 		public String toString() {
 			StringBuilder sb = new StringBuilder(getClass().getSimpleName())
-				.append('[');
+					.append('[');
 			if (tip != null)
 				sb.append(format());
 			else
 				sb.append((Object) null);
 			sb.append(',').append(cost).append(']').append(' ')
-				.append(super.toString()).toString();
+					.append(super.toString()).toString();
 			return sb.toString();
 		}
 	}
@@ -138,7 +138,7 @@ public class NameRevCommand extends GitCommand<Map<ObjectId, String>> {
 			}
 
 			Map<ObjectId, String> result =
-				new LinkedHashMap<>(revs.size());
+					new LinkedHashMap<>(revs.size());
 			for (ObjectId id : revs) {
 				RevObject o = walk.parseAny(id);
 				if (o instanceof NameRevCommit) {

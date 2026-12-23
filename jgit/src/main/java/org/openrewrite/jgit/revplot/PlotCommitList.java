@@ -193,7 +193,7 @@ public class PlotCommitList<L extends PlotLane> extends
 		for (PlotCommit child : currCommit.children) {
 			if (child == childOnLane)
 				continue; // simple continuations of lanes are handled by
-							// continueActiveLanes() calls in enter()
+			// continueActiveLanes() calls in enter()
 
 			// Is the child a merge or is it forking off?
 			boolean childIsMerge = child.getParent(0) != currCommit;
@@ -220,7 +220,7 @@ public class PlotCommitList<L extends PlotLane> extends
 		// find all blocked positions between currCommit and this child
 
 		int childIndex = index; // useless initialization, should
-								// always be set in the loop below
+		// always be set in the loop below
 		BitSet blockedPositions = new BitSet();
 		for (int r = index - 1; r >= 0; r--) {
 			final PlotCommit rObj = get(r);

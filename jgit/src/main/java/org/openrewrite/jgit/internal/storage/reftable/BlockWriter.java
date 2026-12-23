@@ -65,31 +65,31 @@ class BlockWriter {
 			int blockLimitBytes) {
 		double avgBytesPerEntry;
 		switch (blockType) {
-		case REF_BLOCK_TYPE:
-		default:
-			avgBytesPerEntry = 35.31;
-			break;
-
-		case OBJ_BLOCK_TYPE:
-			avgBytesPerEntry = 4.19;
-			break;
-
-		case LOG_BLOCK_TYPE:
-			avgBytesPerEntry = 101.14;
-			break;
-
-		case INDEX_BLOCK_TYPE:
-			switch (keyType) {
 			case REF_BLOCK_TYPE:
-			case LOG_BLOCK_TYPE:
 			default:
-				avgBytesPerEntry = 27.44;
+				avgBytesPerEntry = 35.31;
 				break;
 
 			case OBJ_BLOCK_TYPE:
-				avgBytesPerEntry = 11.57;
+				avgBytesPerEntry = 4.19;
 				break;
-			}
+
+			case LOG_BLOCK_TYPE:
+				avgBytesPerEntry = 101.14;
+				break;
+
+			case INDEX_BLOCK_TYPE:
+				switch (keyType) {
+					case REF_BLOCK_TYPE:
+					case LOG_BLOCK_TYPE:
+					default:
+						avgBytesPerEntry = 27.44;
+						break;
+
+					case OBJ_BLOCK_TYPE:
+						avgBytesPerEntry = 11.57;
+						break;
+				}
 		}
 
 		int cnt = (int) (Math.ceil(blockLimitBytes / avgBytesPerEntry));
@@ -285,8 +285,11 @@ class BlockWriter {
 		}
 
 		abstract byte blockType();
+
 		abstract int valueType();
+
 		abstract int valueSize();
+
 		abstract void writeValue(ReftableOutputStream os) throws IOException;
 	}
 
@@ -351,17 +354,17 @@ class BlockWriter {
 		int valueSize() {
 			int n = computeVarintSize(updateIndexDelta);
 			switch (valueType()) {
-			case VALUE_NONE:
-				return n;
-			case VALUE_1ID:
-				return n + OBJECT_ID_LENGTH;
-			case VALUE_2ID:
-				return n + 2 * OBJECT_ID_LENGTH;
-			case VALUE_SYMREF:
-				if (ref.isSymbolic()) {
-					int nameLen = nameUtf8(ref.getTarget()).length;
-					return n + computeVarintSize(nameLen) + nameLen;
-				}
+				case VALUE_NONE:
+					return n;
+				case VALUE_1ID:
+					return n + OBJECT_ID_LENGTH;
+				case VALUE_2ID:
+					return n + 2 * OBJECT_ID_LENGTH;
+				case VALUE_SYMREF:
+					if (ref.isSymbolic()) {
+						int nameLen = nameUtf8(ref.getTarget()).length;
+						return n + computeVarintSize(nameLen) + nameLen;
+					}
 			}
 			throw new IllegalStateException();
 		}
@@ -370,38 +373,38 @@ class BlockWriter {
 		void writeValue(ReftableOutputStream os) throws IOException {
 			os.writeVarint(updateIndexDelta);
 			switch (valueType()) {
-			case VALUE_NONE:
-				return;
+				case VALUE_NONE:
+					return;
 
-			case VALUE_1ID: {
-				ObjectId id1 = ref.getObjectId();
-				if (!ref.isPeeled()) {
-					throw new IOException(JGitText.get().peeledRefIsRequired);
-				} else if (id1 == null) {
-					throw new IOException(JGitText.get().invalidId0);
-				}
-				os.writeId(id1);
-				return;
-			}
-
-			case VALUE_2ID: {
-				ObjectId id1 = ref.getObjectId();
-				ObjectId id2 = ref.getPeeledObjectId();
-				if (!ref.isPeeled()) {
-					throw new IOException(JGitText.get().peeledRefIsRequired);
-				} else if (id1 == null || id2 == null) {
-					throw new IOException(JGitText.get().invalidId0);
-				}
-				os.writeId(id1);
-				os.writeId(id2);
-				return;
-			}
-
-			case VALUE_SYMREF:
-				if (ref.isSymbolic()) {
-					os.writeVarintString(ref.getTarget().getName());
+				case VALUE_1ID: {
+					ObjectId id1 = ref.getObjectId();
+					if (!ref.isPeeled()) {
+						throw new IOException(JGitText.get().peeledRefIsRequired);
+					} else if (id1 == null) {
+						throw new IOException(JGitText.get().invalidId0);
+					}
+					os.writeId(id1);
 					return;
 				}
+
+				case VALUE_2ID: {
+					ObjectId id1 = ref.getObjectId();
+					ObjectId id2 = ref.getPeeledObjectId();
+					if (!ref.isPeeled()) {
+						throw new IOException(JGitText.get().peeledRefIsRequired);
+					} else if (id1 == null || id2 == null) {
+						throw new IOException(JGitText.get().invalidId0);
+					}
+					os.writeId(id1);
+					os.writeId(id2);
+					return;
+				}
+
+				case VALUE_SYMREF:
+					if (ref.isSymbolic()) {
+						os.writeVarintString(ref.getTarget().getName());
+						return;
+					}
 			}
 			throw new IllegalStateException();
 		}

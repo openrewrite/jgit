@@ -87,10 +87,10 @@ class BouncyCastleGpgKeyPassphrasePrompt implements AutoCloseable {
 
 		if (passphrase.getValue() == null
 				&& !credentialsProvider.get(createURI(keyLocation),
-						new InformationalMessage(
-								MessageFormat.format(BCText.get().gpgKeyInfo,
-										Hex.toHexString(keyFingerprint))),
-						passphrase)) {
+				new InformationalMessage(
+						MessageFormat.format(BCText.get().gpgKeyInfo,
+								Hex.toHexString(keyFingerprint))),
+				passphrase)) {
 			throw new CanceledException(BCText.get().gpgSigningCancelled);
 		}
 		return passphrase.getValue();

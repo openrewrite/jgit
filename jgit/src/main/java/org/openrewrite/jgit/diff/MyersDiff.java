@@ -186,8 +186,10 @@ public class MyersDiff<S extends Sequence> {
 	 */
 	class MiddleEdit {
 		void initialize(int beginA, int endA, int beginB, int endB) {
-			this.beginA = beginA; this.endA = endA;
-			this.beginB = beginB; this.endB = endB;
+			this.beginA = beginA;
+			this.endA = endA;
+			this.beginB = beginB;
+			this.endB = endB;
 
 			// strip common parts on either end
 			int k = beginB - beginA;
@@ -213,8 +215,10 @@ public class MyersDiff<S extends Sequence> {
 		Edit calculate(int beginA, int endA, int beginB, int endB) {
 			if (beginA == endA || beginB == endB)
 				return new Edit(beginA, endA, beginB, endB);
-			this.beginA = beginA; this.endA = endA;
-			this.beginB = beginB; this.endB = endB;
+			this.beginA = beginA;
+			this.endA = endA;
+			this.beginB = beginB;
+			this.endB = endB;
 
 			/*
 			 * Following the conventions in Myers' paper, "k" is
@@ -285,22 +289,22 @@ public class MyersDiff<S extends Sequence> {
 
 			final int getIndex(int d, int k) {
 // TODO: remove
-if (((d + k - middleK) % 2) != 0)
-	throw new RuntimeException(MessageFormat.format(JGitText.get().unexpectedOddResult, Integer.valueOf(d), Integer.valueOf(k), Integer.valueOf(middleK)));
+				if (((d + k - middleK) % 2) != 0)
+					throw new RuntimeException(MessageFormat.format(JGitText.get().unexpectedOddResult, Integer.valueOf(d), Integer.valueOf(k), Integer.valueOf(middleK)));
 				return (d + k - middleK) / 2;
 			}
 
 			final int getX(int d, int k) {
 // TODO: remove
-if (k < beginK || k > endK)
-	throw new RuntimeException(MessageFormat.format(JGitText.get().kNotInRange, Integer.valueOf(k), Integer.valueOf(beginK), Integer.valueOf(endK)));
+				if (k < beginK || k > endK)
+					throw new RuntimeException(MessageFormat.format(JGitText.get().kNotInRange, Integer.valueOf(k), Integer.valueOf(beginK), Integer.valueOf(endK)));
 				return x.get(getIndex(d, k));
 			}
 
 			final long getSnake(int d, int k) {
 // TODO: remove
-if (k < beginK || k > endK)
-	throw new RuntimeException(MessageFormat.format(JGitText.get().kNotInRange, Integer.valueOf(k), Integer.valueOf(beginK), Integer.valueOf(endK)));
+				if (k < beginK || k > endK)
+					throw new RuntimeException(MessageFormat.format(JGitText.get().kNotInRange, Integer.valueOf(k), Integer.valueOf(beginK), Integer.valueOf(endK)));
 				return snake.get(getIndex(d, k));
 			}
 
@@ -324,10 +328,15 @@ if (k < beginK || k > endK)
 			}
 
 			abstract int snake(int k, int x);
+
 			abstract int getLeft(int x);
+
 			abstract int getRight(int x);
+
 			abstract boolean isBetter(int left, int right);
+
 			abstract void adjustMinMaxK(int k, int x);
+
 			abstract boolean meets(int d, int k, int x, long snake);
 
 			final long newSnake(int k, int x) {
@@ -387,8 +396,8 @@ if (k < beginK || k > endK)
 						left = x.get(i);
 						int end = snake(k - 1, left);
 						leftSnake = left != end ?
-							newSnake(k - 1, end) :
-							snake.get(i);
+								newSnake(k - 1, end) :
+								snake.get(i);
 						if (meets(d, k - 1, end, leftSnake))
 							return true;
 						left = getLeft(end);
@@ -398,8 +407,8 @@ if (k < beginK || k > endK)
 						right = x.get(i);
 						int end = snake(k + 1, right);
 						rightSnake = right != end ?
-							newSnake(k + 1, end) :
-							snake.get(i);
+								newSnake(k + 1, end) :
+								snake.get(i);
 						if (meets(d, k + 1, end, rightSnake))
 							return true;
 						right = getRight(end);
@@ -408,11 +417,10 @@ if (k < beginK || k > endK)
 					long newSnake;
 					if (k >= prevEndK ||
 							(k > prevBeginK &&
-							 isBetter(left, right))) {
+									isBetter(left, right))) {
 						newX = left;
 						newSnake = leftSnake;
-					}
-					else {
+					} else {
 						newX = right;
 						newSnake = rightSnake;
 					}

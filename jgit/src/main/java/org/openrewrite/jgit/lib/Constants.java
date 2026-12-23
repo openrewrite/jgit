@@ -504,17 +504,17 @@ public final class Constants {
 	 */
 	public static String typeString(int typeCode) {
 		switch (typeCode) {
-		case OBJ_COMMIT:
-			return TYPE_COMMIT;
-		case OBJ_TREE:
-			return TYPE_TREE;
-		case OBJ_BLOB:
-			return TYPE_BLOB;
-		case OBJ_TAG:
-			return TYPE_TAG;
-		default:
-			throw new IllegalArgumentException(MessageFormat.format(
-					JGitText.get().badObjectType, Integer.valueOf(typeCode)));
+			case OBJ_COMMIT:
+				return TYPE_COMMIT;
+			case OBJ_TREE:
+				return TYPE_TREE;
+			case OBJ_BLOB:
+				return TYPE_BLOB;
+			case OBJ_TAG:
+				return TYPE_TAG;
+			default:
+				throw new IllegalArgumentException(MessageFormat.format(
+						JGitText.get().badObjectType, Integer.valueOf(typeCode)));
 		}
 	}
 
@@ -529,17 +529,17 @@ public final class Constants {
 	 */
 	public static byte[] encodedTypeString(int typeCode) {
 		switch (typeCode) {
-		case OBJ_COMMIT:
-			return ENCODED_TYPE_COMMIT;
-		case OBJ_TREE:
-			return ENCODED_TYPE_TREE;
-		case OBJ_BLOB:
-			return ENCODED_TYPE_BLOB;
-		case OBJ_TAG:
-			return ENCODED_TYPE_TAG;
-		default:
-			throw new IllegalArgumentException(MessageFormat.format(
-					JGitText.get().badObjectType, Integer.valueOf(typeCode)));
+			case OBJ_COMMIT:
+				return ENCODED_TYPE_COMMIT;
+			case OBJ_TREE:
+				return ENCODED_TYPE_TREE;
+			case OBJ_BLOB:
+				return ENCODED_TYPE_BLOB;
+			case OBJ_TAG:
+				return ENCODED_TYPE_TAG;
+			default:
+				throw new IllegalArgumentException(MessageFormat.format(
+						JGitText.get().badObjectType, Integer.valueOf(typeCode)));
 		}
 	}
 
@@ -569,49 +569,49 @@ public final class Constants {
 		try {
 			int position = offset.value;
 			switch (typeString[position]) {
-			case 'b':
-				if (typeString[position + 1] != 'l'
-						|| typeString[position + 2] != 'o'
-						|| typeString[position + 3] != 'b'
-						|| typeString[position + 4] != endMark)
-					throw new CorruptObjectException(id, JGitText.get().corruptObjectInvalidType);
-				offset.value = position + 5;
-				return Constants.OBJ_BLOB;
-
-			case 'c':
-				if (typeString[position + 1] != 'o'
-						|| typeString[position + 2] != 'm'
-						|| typeString[position + 3] != 'm'
-						|| typeString[position + 4] != 'i'
-						|| typeString[position + 5] != 't'
-						|| typeString[position + 6] != endMark)
-					throw new CorruptObjectException(id, JGitText.get().corruptObjectInvalidType);
-				offset.value = position + 7;
-				return Constants.OBJ_COMMIT;
-
-			case 't':
-				switch (typeString[position + 1]) {
-				case 'a':
-					if (typeString[position + 2] != 'g'
-							|| typeString[position + 3] != endMark)
-						throw new CorruptObjectException(id, JGitText.get().corruptObjectInvalidType);
-					offset.value = position + 4;
-					return Constants.OBJ_TAG;
-
-				case 'r':
-					if (typeString[position + 2] != 'e'
-							|| typeString[position + 3] != 'e'
+				case 'b':
+					if (typeString[position + 1] != 'l'
+							|| typeString[position + 2] != 'o'
+							|| typeString[position + 3] != 'b'
 							|| typeString[position + 4] != endMark)
 						throw new CorruptObjectException(id, JGitText.get().corruptObjectInvalidType);
 					offset.value = position + 5;
-					return Constants.OBJ_TREE;
+					return Constants.OBJ_BLOB;
+
+				case 'c':
+					if (typeString[position + 1] != 'o'
+							|| typeString[position + 2] != 'm'
+							|| typeString[position + 3] != 'm'
+							|| typeString[position + 4] != 'i'
+							|| typeString[position + 5] != 't'
+							|| typeString[position + 6] != endMark)
+						throw new CorruptObjectException(id, JGitText.get().corruptObjectInvalidType);
+					offset.value = position + 7;
+					return Constants.OBJ_COMMIT;
+
+				case 't':
+					switch (typeString[position + 1]) {
+						case 'a':
+							if (typeString[position + 2] != 'g'
+									|| typeString[position + 3] != endMark)
+								throw new CorruptObjectException(id, JGitText.get().corruptObjectInvalidType);
+							offset.value = position + 4;
+							return Constants.OBJ_TAG;
+
+						case 'r':
+							if (typeString[position + 2] != 'e'
+									|| typeString[position + 3] != 'e'
+									|| typeString[position + 4] != endMark)
+								throw new CorruptObjectException(id, JGitText.get().corruptObjectInvalidType);
+							offset.value = position + 5;
+							return Constants.OBJ_TREE;
+
+						default:
+							throw new CorruptObjectException(id, JGitText.get().corruptObjectInvalidType);
+					}
 
 				default:
 					throw new CorruptObjectException(id, JGitText.get().corruptObjectInvalidType);
-				}
-
-			default:
-				throw new CorruptObjectException(id, JGitText.get().corruptObjectInvalidType);
 			}
 		} catch (ArrayIndexOutOfBoundsException bad) {
 			CorruptObjectException coe = new CorruptObjectException(id,

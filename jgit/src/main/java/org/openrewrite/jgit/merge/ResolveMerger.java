@@ -450,8 +450,8 @@ public class ResolveMerger extends ThreeWayMerger {
 		}
 
 		DirCache dc = nonNullRepo().readDirCache();
-		Iterator<String> mpathsIt=modifiedFiles.iterator();
-		while(mpathsIt.hasNext()) {
+		Iterator<String> mpathsIt = modifiedFiles.iterator();
+		while (mpathsIt.hasNext()) {
 			String mpath = mpathsIt.next();
 			DirCacheEntry entry = dc.getEntry(mpath);
 			if (entry != null) {
@@ -803,16 +803,16 @@ public class ResolveMerger extends ThreeWayMerger {
 			} else if (!attributes.canBeContentMerged()) {
 				// File marked as binary
 				switch (getContentMergeStrategy()) {
-				case OURS:
-					keep(ourDce);
-					return true;
-				case THEIRS:
-					DirCacheEntry theirEntry = add(tw.getRawPath(), theirs,
-							DirCacheEntry.STAGE_0, EPOCH, 0);
-					addToCheckout(tw.getPathString(), theirEntry, attributes);
-					return true;
-				default:
-					break;
+					case OURS:
+						keep(ourDce);
+						return true;
+					case THEIRS:
+						DirCacheEntry theirEntry = add(tw.getRawPath(), theirs,
+								DirCacheEntry.STAGE_0, EPOCH, 0);
+						addToCheckout(tw.getPathString(), theirEntry, attributes);
+						return true;
+					default:
+						break;
 				}
 				add(tw.getRawPath(), base, DirCacheEntry.STAGE_1, EPOCH, 0);
 				add(tw.getRawPath(), ours, DirCacheEntry.STAGE_2, EPOCH, 0);
@@ -834,18 +834,18 @@ public class ResolveMerger extends ThreeWayMerger {
 						getContentMergeStrategy());
 			} catch (BinaryBlobException e) {
 				switch (getContentMergeStrategy()) {
-				case OURS:
-					keep(ourDce);
-					return true;
-				case THEIRS:
-					DirCacheEntry theirEntry = add(tw.getRawPath(), theirs,
-							DirCacheEntry.STAGE_0, EPOCH, 0);
-					addToCheckout(tw.getPathString(), theirEntry, attributes);
-					return true;
-				default:
-					result = new MergeResult<>(Collections.emptyList());
-					result.setContainsConflicts(true);
-					break;
+					case OURS:
+						keep(ourDce);
+						return true;
+					case THEIRS:
+						DirCacheEntry theirEntry = add(tw.getRawPath(), theirs,
+								DirCacheEntry.STAGE_0, EPOCH, 0);
+						addToCheckout(tw.getPathString(), theirEntry, attributes);
+						return true;
+					default:
+						result = new MergeResult<>(Collections.emptyList());
+						result.setContainsConflicts(true);
+						break;
 				}
 			}
 			if (ignoreConflicts) {
@@ -1092,8 +1092,8 @@ public class ResolveMerger extends ThreeWayMerger {
 				attributes);
 		checkout.safeCreateParentDirectory(gitPath, of.getParentFile(), false);
 		try (OutputStream os = EolStreamTypeUtil.wrapOutputStream(
-				new BufferedOutputStream(new FileOutputStream(of)),
-				streamType)) {
+					 new BufferedOutputStream(new FileOutputStream(of)),
+					 streamType)) {
 			rawMerged.writeTo(os, null);
 		}
 		return of;
@@ -1121,8 +1121,8 @@ public class ResolveMerger extends ThreeWayMerger {
 			Attributes attributes) throws IOException {
 		InputStream in = buf.openInputStream();
 		try (LfsInputStream is = LfsFactory.getInstance().applyCleanFilter(
-				getRepository(), in,
-				buf.length(), attributes.get(Constants.ATTR_MERGE))) {
+					 getRepository(), in,
+					 buf.length(), attributes.get(Constants.ATTR_MERGE))) {
 			return getObjectInserter().insert(OBJ_BLOB, is.getLength(), is);
 		}
 	}

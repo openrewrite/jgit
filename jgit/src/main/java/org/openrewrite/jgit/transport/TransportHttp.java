@@ -495,33 +495,33 @@ public class TransportHttp extends HttpTransport implements WalkTransport,
 					AcceptEncoding.GZIP);
 			int status = HttpSupport.response(conn);
 			switch (status) {
-			case HttpConnection.HTTP_OK: {
-				try (BufferedReader br = toBufferedReader(
-						openInputStream(conn))) {
-					String line = br.readLine();
-					if (line != null && line.startsWith(RefDirectory.SYMREF)) {
-						String target = line.substring(RefDirectory.SYMREF.length());
-						Ref r = refs.get(target);
-						if (r == null)
-							r = new ObjectIdRef.Unpeeled(Ref.Storage.NEW, target, null);
-						r = new SymbolicRef(HEAD, r);
-						refs.put(r.getName(), r);
-					} else if (line != null && ObjectId.isId(line)) {
-						Ref r = new ObjectIdRef.Unpeeled(Ref.Storage.NETWORK,
-								HEAD, ObjectId.fromString(line));
-						refs.put(r.getName(), r);
+				case HttpConnection.HTTP_OK: {
+					try (BufferedReader br = toBufferedReader(
+								 openInputStream(conn))) {
+						String line = br.readLine();
+						if (line != null && line.startsWith(RefDirectory.SYMREF)) {
+							String target = line.substring(RefDirectory.SYMREF.length());
+							Ref r = refs.get(target);
+							if (r == null)
+								r = new ObjectIdRef.Unpeeled(Ref.Storage.NEW, target, null);
+							r = new SymbolicRef(HEAD, r);
+							refs.put(r.getName(), r);
+						} else if (line != null && ObjectId.isId(line)) {
+							Ref r = new ObjectIdRef.Unpeeled(Ref.Storage.NETWORK,
+									HEAD, ObjectId.fromString(line));
+							refs.put(r.getName(), r);
+						}
 					}
+					break;
 				}
-				break;
-			}
 
-			case HttpConnection.HTTP_NOT_FOUND:
-				break;
+				case HttpConnection.HTTP_NOT_FOUND:
+					break;
 
-			default:
-				throw new TransportException(uri, MessageFormat.format(
-						JGitText.get().cannotReadHEAD, Integer.valueOf(status),
-						conn.getResponseMessage()));
+				default:
+					throw new TransportException(uri, MessageFormat.format(
+							JGitText.get().cannotReadHEAD, Integer.valueOf(status),
+							conn.getResponseMessage()));
 			}
 		}
 
@@ -639,7 +639,7 @@ public class TransportHttp extends HttpTransport implements WalkTransport,
 		int authAttempts = 1;
 		int redirects = 0;
 		Collection<Type> ignoreTypes = null;
-		for (;;) {
+		for (; ; ) {
 			try {
 				final HttpConnection conn = httpOpen(METHOD_GET, u, AcceptEncoding.GZIP);
 				if (useSmartHttp) {
@@ -656,69 +656,69 @@ public class TransportHttp extends HttpTransport implements WalkTransport,
 				final int status = HttpSupport.response(conn);
 				processResponseCookies(conn);
 				switch (status) {
-				case HttpConnection.HTTP_OK:
-					// Check if HttpConnection did some authentication in the
-					// background (e.g Kerberos/SPNEGO).
-					// That may not work for streaming requests and jgit
-					// explicit authentication would be required
-					if (authMethod.getType() == HttpAuthMethod.Type.NONE
-							&& conn.getHeaderField(HDR_WWW_AUTHENTICATE) != null)
+					case HttpConnection.HTTP_OK:
+						// Check if HttpConnection did some authentication in the
+						// background (e.g Kerberos/SPNEGO).
+						// That may not work for streaming requests and jgit
+						// explicit authentication would be required
+						if (authMethod.getType() == HttpAuthMethod.Type.NONE
+								&& conn.getHeaderField(HDR_WWW_AUTHENTICATE) != null)
+							authMethod = HttpAuthMethod.scanResponse(conn, ignoreTypes);
+						return conn;
+
+					case HttpConnection.HTTP_NOT_FOUND:
+						throw createNotFoundException(uri, u,
+								conn.getResponseMessage());
+
+					case HttpConnection.HTTP_UNAUTHORIZED:
 						authMethod = HttpAuthMethod.scanResponse(conn, ignoreTypes);
-					return conn;
+						if (authMethod.getType() == HttpAuthMethod.Type.NONE)
+							throw new TransportException(uri, MessageFormat.format(
+									JGitText.get().authenticationNotSupported, uri));
+						CredentialsProvider credentialsProvider = getCredentialsProvider();
+						if (credentialsProvider == null)
+							throw new TransportException(uri,
+									JGitText.get().noCredentialsProvider);
+						if (authAttempts > 1)
+							credentialsProvider.reset(currentUri);
+						if (3 < authAttempts
+								|| !authMethod.authorize(currentUri,
+								credentialsProvider)) {
+							throw new TransportException(uri,
+									JGitText.get().notAuthorized);
+						}
+						authAttempts++;
+						continue;
 
-				case HttpConnection.HTTP_NOT_FOUND:
-					throw createNotFoundException(uri, u,
-							conn.getResponseMessage());
-
-				case HttpConnection.HTTP_UNAUTHORIZED:
-					authMethod = HttpAuthMethod.scanResponse(conn, ignoreTypes);
-					if (authMethod.getType() == HttpAuthMethod.Type.NONE)
-						throw new TransportException(uri, MessageFormat.format(
-								JGitText.get().authenticationNotSupported, uri));
-					CredentialsProvider credentialsProvider = getCredentialsProvider();
-					if (credentialsProvider == null)
-						throw new TransportException(uri,
-								JGitText.get().noCredentialsProvider);
-					if (authAttempts > 1)
-						credentialsProvider.reset(currentUri);
-					if (3 < authAttempts
-							|| !authMethod.authorize(currentUri,
-									credentialsProvider)) {
-						throw new TransportException(uri,
-								JGitText.get().notAuthorized);
-					}
-					authAttempts++;
-					continue;
-
-				case HttpConnection.HTTP_FORBIDDEN:
-					throw createHttpResponseException(conn, status,
-							MessageFormat.format(
-									JGitText.get().serviceNotPermitted, baseUrl,
-									service));
-
-				case HttpConnection.HTTP_MOVED_PERM:
-				case HttpConnection.HTTP_MOVED_TEMP:
-				case HttpConnection.HTTP_SEE_OTHER:
-				case HttpConnection.HTTP_11_MOVED_PERM:
-				case HttpConnection.HTTP_11_MOVED_TEMP:
-					// SEE_OTHER should actually never be sent by a git server,
-					// and in general should occur only on POST requests. But it
-					// doesn't hurt to accept it here as a redirect.
-					if (http.getFollowRedirects() == HttpRedirectMode.FALSE) {
-						throw new TransportException(uri,
+					case HttpConnection.HTTP_FORBIDDEN:
+						throw createHttpResponseException(conn, status,
 								MessageFormat.format(
-										JGitText.get().redirectsOff,
-										Integer.valueOf(status)));
-					}
-					URIish newUri = redirect(u,
-							conn.getHeaderField(HDR_LOCATION),
-							Constants.INFO_REFS, redirects++);
-					setURI(newUri);
-					u = getServiceURL(service);
-					authAttempts = 1;
-					break;
-				default:
-					throw createHttpResponseException(conn, status, null);
+										JGitText.get().serviceNotPermitted, baseUrl,
+										service));
+
+					case HttpConnection.HTTP_MOVED_PERM:
+					case HttpConnection.HTTP_MOVED_TEMP:
+					case HttpConnection.HTTP_SEE_OTHER:
+					case HttpConnection.HTTP_11_MOVED_PERM:
+					case HttpConnection.HTTP_11_MOVED_TEMP:
+						// SEE_OTHER should actually never be sent by a git server,
+						// and in general should occur only on POST requests. But it
+						// doesn't hurt to accept it here as a redirect.
+						if (http.getFollowRedirects() == HttpRedirectMode.FALSE) {
+							throw new TransportException(uri,
+									MessageFormat.format(
+											JGitText.get().redirectsOff,
+											Integer.valueOf(status)));
+						}
+						URIish newUri = redirect(u,
+								conn.getHeaderField(HDR_LOCATION),
+								Constants.INFO_REFS, redirects++);
+						setURI(newUri);
+						u = getServiceURL(service);
+						authAttempts = 1;
+						break;
+					default:
+						throw createHttpResponseException(conn, status, null);
 				}
 			} catch (NotSupportedException | TransportException e) {
 				throw e;
@@ -890,7 +890,7 @@ public class TransportHttp extends HttpTransport implements WalkTransport,
 		if (local != null) {
 			items.forRepo = new CredentialItem.YesNoType(
 					MessageFormat.format(JGitText.get().sslTrustForRepo,
-					local.getDirectory()));
+							local.getDirectory()));
 		}
 		items.always = new CredentialItem.YesNoType(
 				JGitText.get().sslTrustAlways);
@@ -1459,7 +1459,7 @@ public class TransportHttp extends HttpTransport implements WalkTransport,
 		Collection<String> getPackNames() throws IOException {
 			final Collection<String> packs = new ArrayList<>();
 			try (BufferedReader br = openReader(INFO_PACKS)) {
-				for (;;) {
+				for (; ; ) {
 					final String s = br.readLine();
 					if (s == null || s.length() == 0)
 						break;
@@ -1484,29 +1484,29 @@ public class TransportHttp extends HttpTransport implements WalkTransport,
 			final URL u = new URL(base, path);
 			final HttpConnection c = httpOpen(METHOD_GET, u, acceptEncoding);
 			switch (HttpSupport.response(c)) {
-			case HttpConnection.HTTP_OK:
-				final InputStream in = openInputStream(c);
-				// If content is being gzipped and then transferred, the content
-				// length in the header is the zipped content length, not the
-				// actual content length.
-				if (!isGzipContent(c)) {
-					final int len = c.getContentLength();
-					return new FileStream(in, len);
-				}
-				return new FileStream(in);
-			case HttpConnection.HTTP_NOT_FOUND:
-				throw new FileNotFoundException(u.toString());
-			default:
-				throw new IOException(u.toString() + ": " //$NON-NLS-1$
-						+ HttpSupport.response(c) + " " //$NON-NLS-1$
-						+ c.getResponseMessage());
+				case HttpConnection.HTTP_OK:
+					final InputStream in = openInputStream(c);
+					// If content is being gzipped and then transferred, the content
+					// length in the header is the zipped content length, not the
+					// actual content length.
+					if (!isGzipContent(c)) {
+						final int len = c.getContentLength();
+						return new FileStream(in, len);
+					}
+					return new FileStream(in);
+				case HttpConnection.HTTP_NOT_FOUND:
+					throw new FileNotFoundException(u.toString());
+				default:
+					throw new IOException(u.toString() + ": " //$NON-NLS-1$
+							+ HttpSupport.response(c) + " " //$NON-NLS-1$
+							+ c.getResponseMessage());
 			}
 		}
 
 		Map<String, Ref> readAdvertisedImpl(final BufferedReader br)
 				throws IOException, PackProtocolException {
 			final TreeMap<String, Ref> avail = new TreeMap<>();
-			for (;;) {
+			for (; ; ) {
 				String line = br.readLine();
 				if (line == null)
 					break;
@@ -1702,7 +1702,7 @@ public class TransportHttp extends HttpTransport implements WalkTransport,
 			// authentication scheme
 			int authAttempts = 1;
 			int redirects = 0;
-			for (;;) {
+			for (; ; ) {
 				try {
 					// The very first time we will try with the authentication
 					// method used on the initial GET request. This is a hint
@@ -1721,106 +1721,106 @@ public class TransportHttp extends HttpTransport implements WalkTransport,
 
 					final int status = HttpSupport.response(conn);
 					switch (status) {
-					case HttpConnection.HTTP_OK:
-						// We're done.
-						return;
-
-					case HttpConnection.HTTP_NOT_FOUND:
-						throw createNotFoundException(uri, conn.getURL(),
-								conn.getResponseMessage());
-
-					case HttpConnection.HTTP_FORBIDDEN:
-						throw createHttpResponseException(conn, status,
-								MessageFormat.format(
-										JGitText.get().serviceNotPermitted,
-										baseUrl, serviceName));
-
-					case HttpConnection.HTTP_MOVED_PERM:
-					case HttpConnection.HTTP_MOVED_TEMP:
-					case HttpConnection.HTTP_11_MOVED_PERM:
-					case HttpConnection.HTTP_11_MOVED_TEMP:
-						// SEE_OTHER after a POST doesn't make sense for a git
-						// server, so we don't handle it here and thus we'll
-						// report an error in openResponse() later on.
-						if (http.getFollowRedirects() != HttpRedirectMode.TRUE) {
-							// Let openResponse() issue an error
+						case HttpConnection.HTTP_OK:
+							// We're done.
 							return;
-						}
-						currentUri = redirect(conn.getURL(),
-								conn.getHeaderField(HDR_LOCATION),
-								'/' + serviceName, redirects++);
-						try {
-							baseUrl = toURL(currentUri);
-						} catch (MalformedURLException e) {
-							throw new TransportException(uri,
-									MessageFormat.format(
-											JGitText.get().invalidRedirectLocation,
-											baseUrl, currentUri),
-									e);
-						}
-						continue;
 
-					case HttpConnection.HTTP_UNAUTHORIZED:
-						HttpAuthMethod nextMethod = HttpAuthMethod
-								.scanResponse(conn, ignoreTypes);
-						switch (nextMethod.getType()) {
-						case NONE:
-							throw new TransportException(uri,
+						case HttpConnection.HTTP_NOT_FOUND:
+							throw createNotFoundException(uri, conn.getURL(),
+									conn.getResponseMessage());
+
+						case HttpConnection.HTTP_FORBIDDEN:
+							throw createHttpResponseException(conn, status,
 									MessageFormat.format(
-											JGitText.get().authenticationNotSupported,
-											conn.getURL()));
-						case NEGOTIATE:
-							// RFC 4559 states "When using the SPNEGO [...] with
-							// [...] POST, the authentication should be complete
-							// [...] before sending the user data." So in theory
-							// the initial GET should have been authenticated
-							// already. (Unless there was a redirect?)
-							//
-							// We try this only once:
-							ignoreTypes.add(HttpAuthMethod.Type.NEGOTIATE);
-							if (authenticator != null) {
-								ignoreTypes.add(authenticator.getType());
+											JGitText.get().serviceNotPermitted,
+											baseUrl, serviceName));
+
+						case HttpConnection.HTTP_MOVED_PERM:
+						case HttpConnection.HTTP_MOVED_TEMP:
+						case HttpConnection.HTTP_11_MOVED_PERM:
+						case HttpConnection.HTTP_11_MOVED_TEMP:
+							// SEE_OTHER after a POST doesn't make sense for a git
+							// server, so we don't handle it here and thus we'll
+							// report an error in openResponse() later on.
+							if (http.getFollowRedirects() != HttpRedirectMode.TRUE) {
+								// Let openResponse() issue an error
+								return;
 							}
-							authAttempts = 1;
-							// We only do the Kerberos part of SPNEGO, which
-							// requires only one round.
-							break;
+							currentUri = redirect(conn.getURL(),
+									conn.getHeaderField(HDR_LOCATION),
+									'/' + serviceName, redirects++);
+							try {
+								baseUrl = toURL(currentUri);
+							} catch (MalformedURLException e) {
+								throw new TransportException(uri,
+										MessageFormat.format(
+												JGitText.get().invalidRedirectLocation,
+												baseUrl, currentUri),
+										e);
+							}
+							continue;
+
+						case HttpConnection.HTTP_UNAUTHORIZED:
+							HttpAuthMethod nextMethod = HttpAuthMethod
+									.scanResponse(conn, ignoreTypes);
+							switch (nextMethod.getType()) {
+								case NONE:
+									throw new TransportException(uri,
+											MessageFormat.format(
+													JGitText.get().authenticationNotSupported,
+													conn.getURL()));
+								case NEGOTIATE:
+									// RFC 4559 states "When using the SPNEGO [...] with
+									// [...] POST, the authentication should be complete
+									// [...] before sending the user data." So in theory
+									// the initial GET should have been authenticated
+									// already. (Unless there was a redirect?)
+									//
+									// We try this only once:
+									ignoreTypes.add(HttpAuthMethod.Type.NEGOTIATE);
+									if (authenticator != null) {
+										ignoreTypes.add(authenticator.getType());
+									}
+									authAttempts = 1;
+									// We only do the Kerberos part of SPNEGO, which
+									// requires only one round.
+									break;
+								default:
+									// DIGEST or BASIC. Let's be sure we ignore
+									// NEGOTIATE; if it was available, we have tried it
+									// before.
+									ignoreTypes.add(HttpAuthMethod.Type.NEGOTIATE);
+									if (authenticator == null || authenticator
+											.getType() != nextMethod.getType()) {
+										if (authenticator != null) {
+											ignoreTypes.add(authenticator.getType());
+										}
+										authAttempts = 1;
+									}
+									break;
+							}
+							authMethod = nextMethod;
+							authenticator = nextMethod;
+							CredentialsProvider credentialsProvider = getCredentialsProvider();
+							if (credentialsProvider == null) {
+								throw new TransportException(uri,
+										JGitText.get().noCredentialsProvider);
+							}
+							if (authAttempts > 1) {
+								credentialsProvider.reset(currentUri);
+							}
+							if (3 < authAttempts || !authMethod
+									.authorize(currentUri, credentialsProvider)) {
+								throw new TransportException(uri,
+										JGitText.get().notAuthorized);
+							}
+							authAttempts++;
+							continue;
+
 						default:
-							// DIGEST or BASIC. Let's be sure we ignore
-							// NEGOTIATE; if it was available, we have tried it
-							// before.
-							ignoreTypes.add(HttpAuthMethod.Type.NEGOTIATE);
-							if (authenticator == null || authenticator
-									.getType() != nextMethod.getType()) {
-								if (authenticator != null) {
-									ignoreTypes.add(authenticator.getType());
-								}
-								authAttempts = 1;
-							}
-							break;
-						}
-						authMethod = nextMethod;
-						authenticator = nextMethod;
-						CredentialsProvider credentialsProvider = getCredentialsProvider();
-						if (credentialsProvider == null) {
-							throw new TransportException(uri,
-									JGitText.get().noCredentialsProvider);
-						}
-						if (authAttempts > 1) {
-							credentialsProvider.reset(currentUri);
-						}
-						if (3 < authAttempts || !authMethod
-								.authorize(currentUri, credentialsProvider)) {
-							throw new TransportException(uri,
-									JGitText.get().notAuthorized);
-						}
-						authAttempts++;
-						continue;
-
-					default:
-						// Just return here; openResponse() will report an
-						// appropriate error.
-						return;
+							// Just return here; openResponse() will report an
+							// appropriate error.
+							return;
 					}
 				} catch (SSLHandshakeException e) {
 					handleSslFailure(e);

@@ -75,9 +75,9 @@ public class FileReftableDatabase extends RefDatabase {
 	FileReftableDatabase(FileRepository repo, File refstackName) throws IOException {
 		this.fileRepository = repo;
 		this.reftableStack = new FileReftableStack(refstackName,
-			new File(fileRepository.getDirectory(), Constants.REFTABLE),
-			() -> fileRepository.fireEvent(new RefsChangedEvent()),
-			() -> fileRepository.getConfig());
+				new File(fileRepository.getDirectory(), Constants.REFTABLE),
+				() -> fileRepository.fireEvent(new RefsChangedEvent()),
+				() -> fileRepository.getConfig());
 		this.reftableDatabase = new ReftableDatabase() {
 
 			@Override
@@ -271,10 +271,10 @@ public class FileReftableDatabase extends RefDatabase {
 				for (String s : refnames) {
 					ObjectId old = (Constants.HEAD.equals(s)
 							|| s.equals(source.getName())) ? objId
-									: ObjectId.zeroId();
+							: ObjectId.zeroId();
 					ObjectId newId = (Constants.HEAD.equals(s)
 							|| s.equals(destination.getName())) ? objId
-									: ObjectId.zeroId();
+							: ObjectId.zeroId();
 
 					w.writeLog(s, idx, who, old, newId,
 							destination.getRefLogMessage());
@@ -603,9 +603,9 @@ public class FileReftableDatabase extends RefDatabase {
 			/* ignore this error and copy the dangling object ID into reftable too. */
 		}
 		if (peel != null) {
-				return new ObjectIdRef.PeeledTag(PACKED, r.getName(), newId,
-						peel.copy());
-			}
+			return new ObjectIdRef.PeeledTag(PACKED, r.getName(), newId,
+					peel.copy());
+		}
 
 		return new ObjectIdRef.PeeledNonTag(PACKED, r.getName(), newId);
 	}
@@ -632,7 +632,7 @@ public class FileReftableDatabase extends RefDatabase {
 			}
 
 			try (FileReftableStack stack = new FileReftableStack(reftableList,
-					reftableDir, null, () -> repo.getConfig())) {
+						 reftableDir, null, () -> repo.getConfig())) {
 				stack.addReftable(rw -> writeConvertTable(repo, rw, writeLogs));
 			}
 			reftableList = null;

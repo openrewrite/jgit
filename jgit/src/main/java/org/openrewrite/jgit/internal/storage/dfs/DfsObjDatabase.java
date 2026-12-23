@@ -173,7 +173,7 @@ public abstract class DfsObjDatabase extends ObjectDatabase {
 
 			private PackSourceComparator(Map<PackSource, Integer> ranks) {
 				if (!ranks.keySet().equals(
-							new HashSet<>(Arrays.asList(PackSource.values())))) {
+						new HashSet<>(Arrays.asList(PackSource.values())))) {
 					throw new IllegalArgumentException();
 				}
 				this.ranks = new HashMap<>(ranks);
@@ -691,6 +691,7 @@ public abstract class DfsObjDatabase extends ObjectDatabase {
 		}
 
 		abstract boolean dirty();
+
 		abstract void clearDirty();
 
 		/**

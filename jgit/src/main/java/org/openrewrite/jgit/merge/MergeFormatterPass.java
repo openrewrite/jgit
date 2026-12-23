@@ -32,7 +32,8 @@ class MergeFormatterPass {
 	private final boolean threeWayMerge;
 
 	private String lastConflictingName; // is set to non-null whenever we are in
-										// a conflict
+
+	// a conflict
 
 	/**
 	 * @param out

@@ -93,9 +93,9 @@ public class TransportGitSsh extends SshTransport implements PackTransport {
 			if (uri.getScheme() == null) {
 				// scp-style URI "host:path" does not have scheme.
 				return uri.getHost() != null
-					&& uri.getPath() != null
-					&& uri.getHost().length() != 0
-					&& uri.getPath().length() != 0;
+						&& uri.getPath() != null
+						&& uri.getHost().length() != 0
+						&& uri.getPath().length() != 0;
 			}
 			return super.canHandle(uri, local, remoteName);
 		}
@@ -285,7 +285,7 @@ public class TransportGitSsh extends SshTransport implements PackTransport {
 				}
 				if (session instanceof RemoteSession2
 						&& TransferConfig.ProtocolVersion.V2
-								.equals(gitProtocol)) {
+						.equals(gitProtocol)) {
 					process = ((RemoteSession2) session).exec(
 							commandFor(getOptionUploadPack()), Collections
 									.singletonMap(

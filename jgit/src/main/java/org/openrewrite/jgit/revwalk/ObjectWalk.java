@@ -103,16 +103,16 @@ public class ObjectWalk extends RevWalk {
 	 */
 	public static final VisitationPolicy SIMPLE_VISITATION_POLICY =
 			new VisitationPolicy() {
-		@Override
-		public boolean shouldVisit(RevObject o) {
-			return (o.flags & SEEN) == 0;
-		}
+				@Override
+				public boolean shouldVisit(RevObject o) {
+					return (o.flags & SEEN) == 0;
+				}
 
-		@Override
-		public void visited(RevObject o) {
-			o.flags |= SEEN;
-		}
-	};
+				@Override
+				public void visited(RevObject o) {
+					o.flags |= SEEN;
+				}
+			};
 
 	private List<RevObject> rootObjects;
 
@@ -357,7 +357,7 @@ public class ObjectWalk extends RevWalk {
 	@Override
 	public RevCommit next() throws MissingObjectException,
 			IncorrectObjectTypeException, IOException {
-		for (;;) {
+		for (; ; ) {
 			final RevCommit r = super.next();
 			if (r == null) {
 				return null;
@@ -413,7 +413,7 @@ public class ObjectWalk extends RevWalk {
 		TreeVisit tv = currVisit;
 		while (tv != null) {
 			byte[] buf = tv.buf;
-			for (int ptr = tv.ptr; ptr < buf.length;) {
+			for (int ptr = tv.ptr; ptr < buf.length; ) {
 				int startPtr = ptr;
 				ptr = findObjectId(buf, ptr);
 				idBuffer.fromRaw(buf, ptr);
@@ -429,49 +429,49 @@ public class ObjectWalk extends RevWalk {
 
 				int mode = parseMode(buf, startPtr, ptr, tv);
 				switch (mode >>> TYPE_SHIFT) {
-				case TYPE_FILE:
-				case TYPE_SYMLINK:
-					if (obj == null) {
-						obj = new RevBlob(idBuffer);
+					case TYPE_FILE:
+					case TYPE_SYMLINK:
+						if (obj == null) {
+							obj = new RevBlob(idBuffer);
+							visitationPolicy.visited(obj);
+							objects.add(obj);
+							return obj;
+						}
+						if (!(obj instanceof RevBlob))
+							throw new IncorrectObjectTypeException(obj, OBJ_BLOB);
 						visitationPolicy.visited(obj);
-						objects.add(obj);
-						return obj;
-					}
-					if (!(obj instanceof RevBlob))
-						throw new IncorrectObjectTypeException(obj, OBJ_BLOB);
-					visitationPolicy.visited(obj);
-					if ((obj.flags & UNINTERESTING) == 0)
-						return obj;
-					if (boundary)
-						return obj;
-					continue;
+						if ((obj.flags & UNINTERESTING) == 0)
+							return obj;
+						if (boundary)
+							return obj;
+						continue;
 
-				case TYPE_TREE:
-					if (obj == null) {
-						obj = new RevTree(idBuffer);
+					case TYPE_TREE:
+						if (obj == null) {
+							obj = new RevTree(idBuffer);
+							visitationPolicy.visited(obj);
+							objects.add(obj);
+							return pushTree(obj);
+						}
+						if (!(obj instanceof RevTree))
+							throw new IncorrectObjectTypeException(obj, OBJ_TREE);
 						visitationPolicy.visited(obj);
-						objects.add(obj);
-						return pushTree(obj);
-					}
-					if (!(obj instanceof RevTree))
-						throw new IncorrectObjectTypeException(obj, OBJ_TREE);
-					visitationPolicy.visited(obj);
-					if ((obj.flags & UNINTERESTING) == 0)
-						return pushTree(obj);
-					if (boundary)
-						return pushTree(obj);
-					continue;
+						if ((obj.flags & UNINTERESTING) == 0)
+							return pushTree(obj);
+						if (boundary)
+							return pushTree(obj);
+						continue;
 
-				case TYPE_GITLINK:
-					continue;
+					case TYPE_GITLINK:
+						continue;
 
-				default:
-					throw new CorruptObjectException(MessageFormat.format(
-							JGitText.get().corruptObjectInvalidMode3,
-							String.format("%o", Integer.valueOf(mode)), //$NON-NLS-1$
-							idBuffer.name(),
-							RawParseUtils.decode(buf, tv.namePtr, tv.nameEnd),
-							tv.obj));
+					default:
+						throw new CorruptObjectException(MessageFormat.format(
+								JGitText.get().corruptObjectInvalidMode3,
+								String.format("%o", Integer.valueOf(mode)), //$NON-NLS-1$
+								idBuffer.name(),
+								RawParseUtils.decode(buf, tv.namePtr, tv.nameEnd),
+								tv.obj));
 				}
 			}
 
@@ -480,7 +480,7 @@ public class ObjectWalk extends RevWalk {
 			tv = currVisit;
 		}
 
-		for (;;) {
+		for (; ; ) {
 			RevObject o = pendingObjects.next();
 			if (o == null) {
 				return null;
@@ -505,7 +505,7 @@ public class ObjectWalk extends RevWalk {
 	private static int findObjectId(byte[] buf, int ptr) {
 		// Skip over the mode and name until the NUL before the ObjectId
 		// can be located. Skip the NUL as the function returns.
-		for (;;) {
+		for (; ; ) {
 			if (buf[++ptr] == 0) return ++ptr;
 			if (buf[++ptr] == 0) return ++ptr;
 			if (buf[++ptr] == 0) return ++ptr;
@@ -530,7 +530,7 @@ public class ObjectWalk extends RevWalk {
 
 	private static int parseMode(byte[] buf, int startPtr, int recEndPtr, TreeVisit tv) {
 		int mode = buf[startPtr] - '0';
-		for (;;) {
+		for (; ; ) {
 			byte c = buf[++startPtr];
 			if (' ' == c)
 				break;
@@ -604,12 +604,12 @@ public class ObjectWalk extends RevWalk {
 	 */
 	public void checkConnectivity() throws MissingObjectException,
 			IncorrectObjectTypeException, IOException {
-		for (;;) {
+		for (; ; ) {
 			final RevCommit c = next();
 			if (c == null)
 				break;
 		}
-		for (;;) {
+		for (; ; ) {
 			final RevObject o = nextObject();
 			if (o == null)
 				break;
@@ -797,10 +797,10 @@ public class ObjectWalk extends RevWalk {
 		tree.flags |= UNINTERESTING;
 
 		byte[] raw = reader.open(tree, OBJ_TREE).getCachedBytes();
-		for (int ptr = 0; ptr < raw.length;) {
+		for (int ptr = 0; ptr < raw.length; ) {
 			byte c = raw[ptr];
 			int mode = c - '0';
-			for (;;) {
+			for (; ; ) {
 				c = raw[++ptr];
 				if (' ' == c)
 					break;
@@ -813,26 +813,26 @@ public class ObjectWalk extends RevWalk {
 			ptr++; // Skip NUL after entry name.
 
 			switch (mode >>> TYPE_SHIFT) {
-			case TYPE_FILE:
-			case TYPE_SYMLINK:
-				idBuffer.fromRaw(raw, ptr);
-				lookupBlob(idBuffer).flags |= UNINTERESTING;
-				break;
+				case TYPE_FILE:
+				case TYPE_SYMLINK:
+					idBuffer.fromRaw(raw, ptr);
+					lookupBlob(idBuffer).flags |= UNINTERESTING;
+					break;
 
-			case TYPE_TREE:
-				idBuffer.fromRaw(raw, ptr);
-				markTreeUninteresting(lookupTree(idBuffer));
-				break;
+				case TYPE_TREE:
+					idBuffer.fromRaw(raw, ptr);
+					markTreeUninteresting(lookupTree(idBuffer));
+					break;
 
-			case TYPE_GITLINK:
-				break;
+				case TYPE_GITLINK:
+					break;
 
-			default:
-				idBuffer.fromRaw(raw, ptr);
-				throw new CorruptObjectException(MessageFormat.format(
-						JGitText.get().corruptObjectInvalidMode3,
-						String.format("%o", Integer.valueOf(mode)), //$NON-NLS-1$
-						idBuffer.name(), "", tree)); //$NON-NLS-1$
+				default:
+					idBuffer.fromRaw(raw, ptr);
+					throw new CorruptObjectException(MessageFormat.format(
+							JGitText.get().corruptObjectInvalidMode3,
+							String.format("%o", Integer.valueOf(mode)), //$NON-NLS-1$
+							idBuffer.name(), "", tree)); //$NON-NLS-1$
 			}
 			ptr += ID_SZ;
 		}

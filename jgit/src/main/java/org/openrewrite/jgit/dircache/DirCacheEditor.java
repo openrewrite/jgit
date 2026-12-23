@@ -135,8 +135,8 @@ public class DirCacheEditor extends BaseDirCacheEditor {
 							ent.getPathString()));
 				}
 				lastIdx = e.replace
-					? deleteOverlappingSubtree(ent, eIdx)
-					: eIdx;
+						? deleteOverlappingSubtree(ent, eIdx)
+						: eIdx;
 				fastAdd(ent);
 			} else {
 				lastIdx = cache.nextEntry(eIdx);

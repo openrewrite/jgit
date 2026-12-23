@@ -27,11 +27,11 @@ public class CherryPickResult {
 	public enum CherryPickStatus {
 		/** */
 		OK {
-			@Override
-			public String toString() {
-				return "Ok"; //$NON-NLS-1$
-			}
-		},
+		@Override
+		public String toString() {
+			return "Ok"; //$NON-NLS-1$
+		}
+	},
 		/** */
 		FAILED {
 			@Override

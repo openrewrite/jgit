@@ -112,7 +112,7 @@ final class DeltaWindow {
 
 	void search() throws IOException {
 		try {
-			for (;;) {
+			for (; ; ) {
 				ObjectToPack next;
 				synchronized (this) {
 					if (end <= cur)
@@ -269,8 +269,8 @@ final class DeltaWindow {
 
 		try {
 			OutputStream delta = msz <= (8 << 10)
-				? new ArrayStream(msz)
-				: new TemporaryBuffer.Heap(msz);
+					? new ArrayStream(msz)
+					: new TemporaryBuffer.Heap(msz);
 			if (srcIndex.encode(delta, resBuf, msz))
 				selectDeltaBase(src, delta);
 		} catch (IOException deltaTooBig) {
@@ -417,7 +417,7 @@ final class DeltaWindow {
 
 		int finish() throws IOException {
 			deflater.finish();
-			for (;;) {
+			for (; ; ) {
 				if (outPtr == zbuf.length)
 					throw new EOFException();
 
@@ -434,7 +434,7 @@ final class DeltaWindow {
 		@Override
 		public void write(byte[] b, int off, int len) throws IOException {
 			deflater.setInput(b, off, len);
-			for (;;) {
+			for (; ; ) {
 				if (outPtr == zbuf.length)
 					throw new EOFException();
 

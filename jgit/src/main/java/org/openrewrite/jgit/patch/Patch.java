@@ -37,7 +37,7 @@ public class Patch {
 	private static final byte[] DIFF_COMBINED = encodeASCII("diff --combined "); //$NON-NLS-1$
 
 	private static final byte[][] BIN_HEADERS = new byte[][] {
-			encodeASCII("Binary files "), encodeASCII("Files "), }; //$NON-NLS-1$ //$NON-NLS-2$
+			encodeASCII("Binary files "), encodeASCII("Files ") , }; //$NON-NLS-1$ //$NON-NLS-2$
 
 	private static final byte[] BIN_TRAILER = encodeASCII(" differ\n"); //$NON-NLS-1$
 
@@ -271,13 +271,13 @@ public class Patch {
 				fh.addHunk(h);
 				if (c < end) {
 					switch (buf[c]) {
-					case '@':
-					case 'd':
-					case '\n':
-						break;
-					default:
-						if (match(buf, c, SIG_FOOTER) < 0)
-							warn(buf, c, JGitText.get().unexpectedHunkTrailer);
+						case '@':
+						case 'd':
+						case '\n':
+							break;
+						default:
+							if (match(buf, c, SIG_FOOTER) < 0)
+								warn(buf, c, JGitText.get().unexpectedHunkTrailer);
 					}
 				}
 				continue;

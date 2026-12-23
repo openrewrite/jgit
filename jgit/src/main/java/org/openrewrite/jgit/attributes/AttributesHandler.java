@@ -80,7 +80,7 @@ public class AttributesHandler {
 	 */
 	private static final List<Attribute> BINARY_RULE_ATTRIBUTES = new AttributesRule(
 			MACRO_PREFIX + BINARY_RULE_KEY, "-diff -merge -text") //$NON-NLS-1$
-					.getAttributes();
+			.getAttributes();
 
 	private final TreeWalk treeWalk;
 
@@ -101,7 +101,7 @@ public class AttributesHandler {
 	 */
 	public AttributesHandler(TreeWalk treeWalk) throws IOException {
 		this.treeWalk = treeWalk;
-		AttributesNodeProvider attributesNodeProvider =treeWalk.getAttributesNodeProvider();
+		AttributesNodeProvider attributesNodeProvider = treeWalk.getAttributesNodeProvider();
 		this.globalNode = attributesNodeProvider != null
 				? attributesNodeProvider.getGlobalAttributesNode() : null;
 		this.infoNode = attributesNodeProvider != null
@@ -124,7 +124,7 @@ public class AttributesHandler {
 			for (AttributesRule rule : node.getRules()) {
 				if (rule.getPattern().startsWith(MACRO_PREFIX)) {
 					expansions.put(rule.getPattern()
-							.substring(MACRO_PREFIX.length()).trim(),
+									.substring(MACRO_PREFIX.length()).trim(),
 							rule.getAttributes());
 				}
 			}
@@ -228,7 +228,7 @@ public class AttributesHandler {
 			@Nullable WorkingTreeIterator workingTreeIterator,
 			@Nullable DirCacheIterator dirCacheIterator,
 			@Nullable CanonicalTreeParser otherTree, Attributes result)
-					throws IOException {
+			throws IOException {
 		// Prevents infinite recurrence
 		if (workingTreeIterator != null || dirCacheIterator != null
 				|| otherTree != null) {
@@ -307,55 +307,55 @@ public class AttributesHandler {
 			return;
 		}
 		switch (attr.getState()) {
-		case UNSET: {
-			for (Attribute e : expansion) {
-				switch (e.getState()) {
-				case SET:
-					expandMacro(new Attribute(e.getKey(), State.UNSET), result);
-					break;
-				case UNSET:
-					expandMacro(new Attribute(e.getKey(), State.SET), result);
-					break;
-				case UNSPECIFIED:
+			case UNSET: {
+				for (Attribute e : expansion) {
+					switch (e.getState()) {
+						case SET:
+							expandMacro(new Attribute(e.getKey(), State.UNSET), result);
+							break;
+						case UNSET:
+							expandMacro(new Attribute(e.getKey(), State.SET), result);
+							break;
+						case UNSPECIFIED:
+							expandMacro(new Attribute(e.getKey(), State.UNSPECIFIED),
+									result);
+							break;
+						case CUSTOM:
+						default:
+							expandMacro(e, result);
+					}
+				}
+				break;
+			}
+			case CUSTOM: {
+				for (Attribute e : expansion) {
+					switch (e.getState()) {
+						case SET:
+						case UNSET:
+						case UNSPECIFIED:
+							expandMacro(e, result);
+							break;
+						case CUSTOM:
+						default:
+							expandMacro(new Attribute(e.getKey(), attr.getValue()),
+									result);
+					}
+				}
+				break;
+			}
+			case UNSPECIFIED: {
+				for (Attribute e : expansion) {
 					expandMacro(new Attribute(e.getKey(), State.UNSPECIFIED),
 							result);
-					break;
-				case CUSTOM:
-				default:
+				}
+				break;
+			}
+			case SET:
+			default:
+				for (Attribute e : expansion) {
 					expandMacro(e, result);
 				}
-			}
-			break;
-		}
-		case CUSTOM: {
-			for (Attribute e : expansion) {
-				switch (e.getState()) {
-				case SET:
-				case UNSET:
-				case UNSPECIFIED:
-					expandMacro(e, result);
-					break;
-				case CUSTOM:
-				default:
-					expandMacro(new Attribute(e.getKey(), attr.getValue()),
-							result);
-				}
-			}
-			break;
-		}
-		case UNSPECIFIED: {
-			for (Attribute e : expansion) {
-				expandMacro(new Attribute(e.getKey(), State.UNSPECIFIED),
-						result);
-			}
-			break;
-		}
-		case SET:
-		default:
-			for (Attribute e : expansion) {
-				expandMacro(e, result);
-			}
-			break;
+				break;
 		}
 	}
 
@@ -382,44 +382,44 @@ public class AttributesHandler {
 			@Nullable CanonicalTreeParser otherTree) throws IOException {
 		AttributesNode attributesNode = null;
 		switch (treeWalk.getOperationType()) {
-		case CHECKIN_OP:
-			if (workingTreeIterator != null) {
-				attributesNode = workingTreeIterator.getEntryAttributesNode();
-			}
-			if (attributesNode == null && dirCacheIterator != null) {
-				attributesNode = dirCacheIterator
-						.getEntryAttributesNode(treeWalk.getObjectReader());
-			}
-			if (attributesNode == null && otherTree != null) {
-				attributesNode = otherTree
-						.getEntryAttributesNode(treeWalk.getObjectReader());
-			}
-			break;
-		case CHECKOUT_OP:
-			if (otherTree != null) {
-				attributesNode = otherTree
-						.getEntryAttributesNode(treeWalk.getObjectReader());
-			}
-			if (attributesNode == null && dirCacheIterator != null) {
-				attributesNode = dirCacheIterator
-						.getEntryAttributesNode(treeWalk.getObjectReader());
-			}
-			if (attributesNode == null && workingTreeIterator != null) {
-				attributesNode = workingTreeIterator.getEntryAttributesNode();
-			}
-			break;
-		default:
-			throw new IllegalStateException(
-					"The only supported operation types are:" //$NON-NLS-1$
-							+ OperationType.CHECKIN_OP + "," //$NON-NLS-1$
-							+ OperationType.CHECKOUT_OP);
+			case CHECKIN_OP:
+				if (workingTreeIterator != null) {
+					attributesNode = workingTreeIterator.getEntryAttributesNode();
+				}
+				if (attributesNode == null && dirCacheIterator != null) {
+					attributesNode = dirCacheIterator
+							.getEntryAttributesNode(treeWalk.getObjectReader());
+				}
+				if (attributesNode == null && otherTree != null) {
+					attributesNode = otherTree
+							.getEntryAttributesNode(treeWalk.getObjectReader());
+				}
+				break;
+			case CHECKOUT_OP:
+				if (otherTree != null) {
+					attributesNode = otherTree
+							.getEntryAttributesNode(treeWalk.getObjectReader());
+				}
+				if (attributesNode == null && dirCacheIterator != null) {
+					attributesNode = dirCacheIterator
+							.getEntryAttributesNode(treeWalk.getObjectReader());
+				}
+				if (attributesNode == null && workingTreeIterator != null) {
+					attributesNode = workingTreeIterator.getEntryAttributesNode();
+				}
+				break;
+			default:
+				throw new IllegalStateException(
+						"The only supported operation types are:" //$NON-NLS-1$
+								+ OperationType.CHECKIN_OP + "," //$NON-NLS-1$
+								+ OperationType.CHECKOUT_OP);
 		}
 
 		return attributesNode;
 	}
 
 	private static <T extends AbstractTreeIterator> T parentOf(@Nullable T node) {
-		if(node==null) return null;
+		if (node == null) return null;
 		@SuppressWarnings("unchecked")
 		Class<T> type = (Class<T>) node.getClass();
 		AbstractTreeIterator parent = node.parent;
@@ -431,10 +431,10 @@ public class AttributesHandler {
 
 	private static <T extends AbstractTreeIterator> T rootOf(
 			@Nullable T node) {
-		if(node==null) return null;
-		AbstractTreeIterator t=node;
-		while (t!= null && t.parent != null) {
-			t= t.parent;
+		if (node == null) return null;
+		AbstractTreeIterator t = node;
+		while (t != null && t.parent != null) {
+			t = t.parent;
 		}
 		@SuppressWarnings("unchecked")
 		Class<T> type = (Class<T>) node.getClass();

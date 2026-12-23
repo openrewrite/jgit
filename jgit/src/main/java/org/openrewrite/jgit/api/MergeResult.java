@@ -33,16 +33,16 @@ public class MergeResult {
 	public enum MergeStatus {
 		/** */
 		FAST_FORWARD {
-			@Override
-			public String toString() {
-				return "Fast-forward"; //$NON-NLS-1$
-			}
+		@Override
+		public String toString() {
+			return "Fast-forward"; //$NON-NLS-1$
+		}
 
-			@Override
-			public boolean isSuccessful() {
-				return true;
-			}
-		},
+		@Override
+		public boolean isSuccessful() {
+			return true;
+		}
+	},
 		/**
 		 * @since 2.0
 		 */
@@ -428,7 +428,7 @@ public class MergeResult {
 			}
 		}
 		int currentConflict = -1;
-		int[][] ret=new int[nrOfConflicts][mergedCommits.length+1];
+		int[][] ret = new int[nrOfConflicts][mergedCommits.length + 1];
 		for (MergeChunk mergeChunk : lowLevelResult) {
 			// to store the end of this chunk (end of the last conflicting range)
 			int endOfChunk = 0;

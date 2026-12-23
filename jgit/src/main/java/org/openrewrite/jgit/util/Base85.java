@@ -26,7 +26,7 @@ public final class Base85 {
 			+ "ABCDEFGHIJKLMNOPQRSTUVWXYZ" //$NON-NLS-1$
 			+ "abcdefghijklmnopqrstuvwxyz" //$NON-NLS-1$
 			+ "!#$%&()*+-;<=>?@^_`{|}~") //$NON-NLS-1$
-					.getBytes(StandardCharsets.US_ASCII);
+			.getBytes(StandardCharsets.US_ASCII);
 
 	private static final int[] DECODE = new int[256];
 

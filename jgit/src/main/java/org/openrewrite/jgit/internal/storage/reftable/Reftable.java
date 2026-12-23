@@ -40,10 +40,10 @@ public abstract class Reftable {
 			cfg.setAlignBlocks(false);
 			ByteArrayOutputStream buf = new ByteArrayOutputStream();
 			new ReftableWriter(buf)
-				.setConfig(cfg)
-				.begin()
-				.sortAndWriteRefs(refs)
-				.finish();
+					.setConfig(cfg)
+					.begin()
+					.sortAndWriteRefs(refs)
+					.finish();
 			return new ReftableReader(BlockSource.from(buf.toByteArray()));
 		} catch (IOException e) {
 			throw new RuntimeException(e);

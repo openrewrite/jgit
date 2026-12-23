@@ -109,7 +109,7 @@ public class DfsFsck {
 
 	private void verifyPack(ProgressMonitor pm, FsckError errors, DfsReader ctx,
 			DfsPackFile pack, ReadableChannel ch)
-					throws IOException, CorruptPackIndexException {
+			throws IOException, CorruptPackIndexException {
 		FsckPackParser fpp = new FsckPackParser(objdb, ch);
 		fpp.setObjectChecker(objChecker);
 		fpp.overwriteObjectCount(pack.getPackDescription().getObjectCount());

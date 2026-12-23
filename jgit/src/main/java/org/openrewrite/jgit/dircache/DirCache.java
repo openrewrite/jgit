@@ -405,7 +405,7 @@ public class DirCache {
 			clear();
 		else if (snapshot == null || snapshot.isModified(liveFile)) {
 			try (SilentFileInputStream inStream = new SilentFileInputStream(
-					liveFile)) {
+						 liveFile)) {
 				clear();
 				readFrom(inStream);
 			} catch (FileNotFoundException fnfe) {
@@ -469,15 +469,15 @@ public class DirCache {
 		}
 		boolean extended = false;
 		switch (ver) {
-		case DIRC_VERSION_MINIMUM:
-			break;
-		case DIRC_VERSION_EXTENDED:
-		case DIRC_VERSION_PATHCOMPRESS:
-			extended = true;
-			break;
-		default:
-			throw new CorruptObjectException(MessageFormat
-					.format(JGitText.get().unknownDIRCVersion, ver));
+			case DIRC_VERSION_MINIMUM:
+				break;
+			case DIRC_VERSION_EXTENDED:
+			case DIRC_VERSION_PATHCOMPRESS:
+				extended = true;
+				break;
+			default:
+				throw new CorruptObjectException(MessageFormat
+						.format(JGitText.get().unknownDIRCVersion, ver));
 		}
 		version = ver;
 		entryCnt = NB.decodeInt32(hdr, 8);
@@ -501,7 +501,7 @@ public class DirCache {
 
 		// After the file entries are index extensions, and then a footer.
 		//
-		for (;;) {
+		for (; ; ) {
 			in.mark(21);
 			IO.readFully(in, hdr, 0, 20);
 			if (in.read() < 0) {
@@ -516,34 +516,34 @@ public class DirCache {
 
 			long sz = NB.decodeUInt32(hdr, 4);
 			switch (NB.decodeInt32(hdr, 0)) {
-			case EXT_TREE: {
-				if (Integer.MAX_VALUE < sz) {
-					throw new CorruptObjectException(MessageFormat.format(
-							JGitText.get().DIRCExtensionIsTooLargeAt,
-							formatExtensionName(hdr), Long.valueOf(sz)));
+				case EXT_TREE: {
+					if (Integer.MAX_VALUE < sz) {
+						throw new CorruptObjectException(MessageFormat.format(
+								JGitText.get().DIRCExtensionIsTooLargeAt,
+								formatExtensionName(hdr), Long.valueOf(sz)));
+					}
+					final byte[] raw = new byte[(int) sz];
+					IO.readFully(in, raw, 0, raw.length);
+					md.update(raw, 0, raw.length);
+					tree = new DirCacheTree(raw, new MutableInteger(), null);
+					break;
 				}
-				final byte[] raw = new byte[(int) sz];
-				IO.readFully(in, raw, 0, raw.length);
-				md.update(raw, 0, raw.length);
-				tree = new DirCacheTree(raw, new MutableInteger(), null);
-				break;
-			}
-			default:
-				if (hdr[0] >= 'A' && hdr[0] <= 'Z') {
-					// The extension is optional and is here only as
-					// a performance optimization. Since we do not
-					// understand it, we can safely skip past it, after
-					// we include its data in our checksum.
-					//
-					skipOptionalExtension(in, md, hdr, sz);
-				} else {
-					// The extension is not an optimization and is
-					// _required_ to understand this index format.
-					// Since we did not trap it above we must abort.
-					//
-					throw new CorruptObjectException(MessageFormat.format(JGitText.get().DIRCExtensionNotSupportedByThisVersion
-							, formatExtensionName(hdr)));
-				}
+				default:
+					if (hdr[0] >= 'A' && hdr[0] <= 'Z') {
+						// The extension is optional and is here only as
+						// a performance optimization. Since we do not
+						// understand it, we can safely skip past it, after
+						// we include its data in our checksum.
+						//
+						skipOptionalExtension(in, md, hdr, sz);
+					} else {
+						// The extension is not an optimization and is
+						// _required_ to understand this index format.
+						// Since we did not trap it above we must abort.
+						//
+						throw new CorruptObjectException(MessageFormat.format(JGitText.get().DIRCExtensionNotSupportedByThisVersion
+						, formatExtensionName(hdr)));
+					}
 			}
 		}
 
@@ -551,7 +551,7 @@ public class DirCache {
 		if (!(skipHash
 				|| Arrays.equals(readIndexChecksum, hdr)
 				|| Arrays.equals(NullMessageDigest.getInstance().digest(),
-						hdr))) {
+				hdr))) {
 			throw new CorruptObjectException(
 					JGitText.get().DIRCChecksumMismatch);
 		}
@@ -691,7 +691,7 @@ public class DirCache {
 
 		if (writeTree) {
 			@SuppressWarnings("resource") // Explicitly closed in try block, and
-											// destroyed in finally
+			// destroyed in finally
 			TemporaryBuffer bb = new TemporaryBuffer.LocalFile(dir, 5 << 20);
 			try {
 				tree.write(tmp, bb);
@@ -757,7 +757,7 @@ public class DirCache {
 			throw new IllegalStateException(JGitText.get().dirCacheIsNotLocked);
 		if (tmp == null)
 			throw new IllegalStateException(MessageFormat.format(JGitText.get().dirCacheFileIsNotLocked
-					, liveFile.getAbsolutePath()));
+			, liveFile.getAbsolutePath()));
 	}
 
 	/**

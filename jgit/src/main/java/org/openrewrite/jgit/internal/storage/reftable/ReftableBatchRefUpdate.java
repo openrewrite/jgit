@@ -256,7 +256,7 @@ public abstract class ReftableBatchRefUpdate extends BatchRefUpdate {
 	private static boolean matchOld(ReceiveCommand cmd, @Nullable Ref ref) {
 		if (ref == null) {
 			return AnyObjectId.isEqual(ObjectId.zeroId(), cmd.getOldId())
-				&& cmd.getOldSymref() == null;
+					&& cmd.getOldSymref() == null;
 		} else if (ref.isSymbolic()) {
 			return ref.getTarget().getName().equals(cmd.getOldSymref());
 		}
@@ -322,30 +322,30 @@ public abstract class ReftableBatchRefUpdate extends BatchRefUpdate {
 
 	private String toResultString(ReceiveCommand cmd) {
 		switch (cmd.getType()) {
-		case CREATE:
-			return ReflogEntry.PREFIX_CREATED;
-		case UPDATE:
-			// Match the behavior of a single RefUpdate. In that case, setting
-			// the force bit completely bypasses the potentially expensive
-			// isMergedInto check, by design, so the reflog message may be
-			// inaccurate.
-			//
-			// Similarly, this class bypasses the isMergedInto checks when the
-			// force bit is set, meaning we can't actually distinguish between
-			// UPDATE and UPDATE_NONFASTFORWARD when isAllowNonFastForwards()
-			// returns true.
-			return isAllowNonFastForwards() ? ReflogEntry.PREFIX_FORCED_UPDATE
-					: ReflogEntry.PREFIX_FAST_FORWARD;
-		case UPDATE_NONFASTFORWARD:
-			return ReflogEntry.PREFIX_FORCED_UPDATE;
-		default:
-			return null;
+			case CREATE:
+				return ReflogEntry.PREFIX_CREATED;
+			case UPDATE:
+				// Match the behavior of a single RefUpdate. In that case, setting
+				// the force bit completely bypasses the potentially expensive
+				// isMergedInto check, by design, so the reflog message may be
+				// inaccurate.
+				//
+				// Similarly, this class bypasses the isMergedInto checks when the
+				// force bit is set, meaning we can't actually distinguish between
+				// UPDATE and UPDATE_NONFASTFORWARD when isAllowNonFastForwards()
+				// returns true.
+				return isAllowNonFastForwards() ? ReflogEntry.PREFIX_FORCED_UPDATE
+						: ReflogEntry.PREFIX_FAST_FORWARD;
+			case UPDATE_NONFASTFORWARD:
+				return ReflogEntry.PREFIX_FORCED_UPDATE;
+			default:
+				return null;
 		}
 	}
 
 	// Extracts and peels the refs out of the ReceiveCommands
 	private static List<Ref> toNewRefs(RevWalk rw, List<ReceiveCommand> pending)
-		throws IOException {
+			throws IOException {
 		List<Ref> refs = new ArrayList<>(pending.size());
 		for (ReceiveCommand cmd : pending) {
 			if (cmd.getResult() != NOT_ATTEMPTED) {
@@ -356,12 +356,12 @@ public abstract class ReftableBatchRefUpdate extends BatchRefUpdate {
 			ObjectId newId = cmd.getNewId();
 			String newSymref = cmd.getNewSymref();
 			if (AnyObjectId.isEqual(ObjectId.zeroId(), newId)
-				&& newSymref == null) {
+					&& newSymref == null) {
 				refs.add(new ObjectIdRef.Unpeeled(NEW, name, null));
 				continue;
 			} else if (newSymref != null) {
 				refs.add(new SymbolicRef(name,
-					new ObjectIdRef.Unpeeled(NEW, newSymref, null)));
+						new ObjectIdRef.Unpeeled(NEW, newSymref, null)));
 				continue;
 			}
 
@@ -372,7 +372,7 @@ public abstract class ReftableBatchRefUpdate extends BatchRefUpdate {
 			}
 			if (peel != null) {
 				refs.add(new ObjectIdRef.PeeledTag(PACKED, name, newId,
-					peel.copy()));
+						peel.copy()));
 			} else {
 				refs.add(new ObjectIdRef.PeeledNonTag(PACKED, name, newId));
 			}

@@ -36,18 +36,18 @@ public abstract class SubStringRevFilter extends RevFilter {
 		for (int i = 0; i < pattern.length(); i++) {
 			final char c = pattern.charAt(i);
 			switch (c) {
-			case '.':
-			case '?':
-			case '*':
-			case '+':
-			case '{':
-			case '}':
-			case '(':
-			case ')':
-			case '[':
-			case ']':
-			case '\\':
-				return false;
+				case '.':
+				case '?':
+				case '*':
+				case '+':
+				case '{':
+				case '}':
+				case '(':
+				case ')':
+				case '[':
+				case ']':
+				case '\\':
+					return false;
 			}
 		}
 		return true;

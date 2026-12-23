@@ -30,7 +30,7 @@ final class FetchV0Request extends FetchRequest {
 			@NonNull FilterSpec filterSpec,
 			@NonNull Set<String> clientCapabilities, @Nullable String agent) {
 		super(wantIds, depth, clientShallowCommits, filterSpec,
-				clientCapabilities, 0, Collections.emptyList(),	agent);
+				clientCapabilities, 0, Collections.emptyList(), agent);
 	}
 
 	static final class Builder {

@@ -101,7 +101,7 @@ final class WindowCursor extends ObjectReader implements ObjectReuseAsIs {
 		for (Pack pack : db.getPacks()) {
 			PackBitmapIndex index = pack.getBitmapIndex();
 			if (needBitmap.removeAllOrNone(index))
-				return Collections.<CachedPack> singletonList(
+				return Collections.<CachedPack>singletonList(
 						new LocalCachedPack(Collections.singletonList(pack)));
 		}
 		return Collections.emptyList();
@@ -280,7 +280,7 @@ final class WindowCursor extends ObjectReader implements ObjectReuseAsIs {
 		prepareInflater();
 		pin(pack, position);
 		position += window.setInput(position, inf);
-		for (int dstoff = 0;;) {
+		for (int dstoff = 0; ; ) {
 			int n = inf.inflate(dstbuf, dstoff, dstbuf.length - dstoff);
 			dstoff += n;
 			if (inf.finished() || (headerOnly && dstoff == dstbuf.length))

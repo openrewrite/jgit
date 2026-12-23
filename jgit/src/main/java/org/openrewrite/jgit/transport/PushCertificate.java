@@ -216,8 +216,8 @@ public class PushCertificate {
 				.append('\n');
 		for (ReceiveCommand cmd : commands) {
 			sb.append(cmd.getOldId().name())
-				.append(' ').append(cmd.getNewId().name())
-				.append(' ').append(cmd.getRefName()).append('\n');
+					.append(' ').append(cmd.getNewId().name())
+					.append(' ').append(cmd.getRefName()).append('\n');
 		}
 		return sb;
 	}
@@ -263,6 +263,6 @@ public class PushCertificate {
 	@Override
 	public String toString() {
 		return getClass().getSimpleName() + '['
-				 + toTextWithSignature() + ']';
+				+ toTextWithSignature() + ']';
 	}
 }

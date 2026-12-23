@@ -101,14 +101,14 @@ class RefDirectoryUpdate extends RefUpdate {
 
 	private String toResultString(Result status) {
 		switch (status) {
-		case FORCED:
-			return ReflogEntry.PREFIX_FORCED_UPDATE;
-		case FAST_FORWARD:
-			return ReflogEntry.PREFIX_FAST_FORWARD;
-		case NEW:
-			return ReflogEntry.PREFIX_CREATED;
-		default:
-			return null;
+			case FORCED:
+				return ReflogEntry.PREFIX_FORCED_UPDATE;
+			case FAST_FORWARD:
+				return ReflogEntry.PREFIX_FAST_FORWARD;
+			case NEW:
+				return ReflogEntry.PREFIX_CREATED;
+			default:
+				return null;
 		}
 	}
 

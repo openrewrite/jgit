@@ -117,8 +117,8 @@ class BlockReader {
 		if (matchIsPrefix) {
 			return len >= match.length
 					&& compare(
-							match, 0, match.length,
-							nameBuf, 0, match.length) == 0;
+					match, 0, match.length,
+					nameBuf, 0, match.length) == 0;
 		}
 		return compare(match, 0, match.length, nameBuf, 0, len) == 0;
 	}
@@ -142,27 +142,27 @@ class BlockReader {
 		long updateIndex = minUpdateIndex + readUpdateIndexDelta();
 		String name = RawParseUtils.decode(UTF_8, nameBuf, 0, nameLen);
 		switch (valueType & VALUE_TYPE_MASK) {
-		case VALUE_NONE: // delete
-			return newRef(name, updateIndex);
+			case VALUE_NONE: // delete
+				return newRef(name, updateIndex);
 
-		case VALUE_1ID:
-			return new ObjectIdRef.PeeledNonTag(PACKED, name, readValueId(),
-					updateIndex);
+			case VALUE_1ID:
+				return new ObjectIdRef.PeeledNonTag(PACKED, name, readValueId(),
+						updateIndex);
 
-		case VALUE_2ID: { // annotated tag
-			ObjectId id1 = readValueId();
-			ObjectId id2 = readValueId();
-			return new ObjectIdRef.PeeledTag(PACKED, name, id1, id2,
-					updateIndex);
-		}
+			case VALUE_2ID: { // annotated tag
+				ObjectId id1 = readValueId();
+				ObjectId id2 = readValueId();
+				return new ObjectIdRef.PeeledTag(PACKED, name, id1, id2,
+						updateIndex);
+			}
 
-		case VALUE_SYMREF: {
-			String val = readValueString();
-			return new SymbolicRef(name, newRef(val, updateIndex), updateIndex);
-		}
+			case VALUE_SYMREF: {
+				String val = readValueString();
+				return new SymbolicRef(name, newRef(val, updateIndex), updateIndex);
+			}
 
-		default:
-			throw invalidBlock();
+			default:
+				throw invalidBlock();
 		}
 	}
 
@@ -323,7 +323,7 @@ class BlockReader {
 		Inflater inf = InflaterCache.get();
 		try {
 			inf.setInput(buf, ptr, bufLen - ptr);
-			for (int o = 4;;) {
+			for (int o = 4; ; ) {
 				int n = inf.inflate(dst, o, dst.length - o);
 				o += n;
 				if (inf.finished()) {
@@ -388,7 +388,7 @@ class BlockReader {
 	int seekKey(byte[] key) {
 		int low = 0;
 		int end = restartCnt;
-		for (;;) {
+		for (; ; ) {
 			int mid = (low + end) >>> 1;
 			int p = NB.decodeUInt24(buf, restartTbl + mid * 3);
 			ptr = p + 1; // skip 0 prefix length
@@ -400,8 +400,8 @@ class BlockReader {
 				ptr = p;
 				return 0;
 			} else /* if (cmp > 0) */ {
-				low = mid + 1;
-			}
+					low = mid + 1;
+				}
 			if (low >= end) {
 				return scanToKey(key, p, low, cmp);
 			}
@@ -456,50 +456,50 @@ class BlockReader {
 
 	void skipValue() {
 		switch (blockType) {
-		case REF_BLOCK_TYPE:
-			readVarint64(); // update_index_delta
-			switch (valueType & VALUE_TYPE_MASK) {
-			case VALUE_NONE:
-				return;
-			case VALUE_1ID:
-				ptr += OBJECT_ID_LENGTH;
-				return;
-			case VALUE_2ID:
-				ptr += 2 * OBJECT_ID_LENGTH;
-				return;
-			case VALUE_SYMREF:
-				skipString();
-				return;
-			}
-			break;
+			case REF_BLOCK_TYPE:
+				readVarint64(); // update_index_delta
+				switch (valueType & VALUE_TYPE_MASK) {
+					case VALUE_NONE:
+						return;
+					case VALUE_1ID:
+						ptr += OBJECT_ID_LENGTH;
+						return;
+					case VALUE_2ID:
+						ptr += 2 * OBJECT_ID_LENGTH;
+						return;
+					case VALUE_SYMREF:
+						skipString();
+						return;
+				}
+				break;
 
-		case OBJ_BLOCK_TYPE: {
-			int n = valueType & VALUE_TYPE_MASK;
-			if (n == 0) {
-				n = readVarint32();
+			case OBJ_BLOCK_TYPE: {
+				int n = valueType & VALUE_TYPE_MASK;
+				if (n == 0) {
+					n = readVarint32();
+				}
+				while (n-- > 0) {
+					readVarint32();
+				}
+				return;
 			}
-			while (n-- > 0) {
+
+			case INDEX_BLOCK_TYPE:
 				readVarint32();
-			}
-			return;
-		}
-
-		case INDEX_BLOCK_TYPE:
-			readVarint32();
-			return;
-
-		case LOG_BLOCK_TYPE:
-			if ((valueType & VALUE_TYPE_MASK) == LOG_NONE) {
 				return;
-			} else if ((valueType & VALUE_TYPE_MASK) == LOG_DATA) {
-				ptr += 2 * OBJECT_ID_LENGTH; // oldId, newId
-				skipString(); // name
-				skipString(); // email
-				readVarint64(); // time
-				ptr += 2; // tz
-				skipString(); // msg
-				return;
-			}
+
+			case LOG_BLOCK_TYPE:
+				if ((valueType & VALUE_TYPE_MASK) == LOG_NONE) {
+					return;
+				} else if ((valueType & VALUE_TYPE_MASK) == LOG_DATA) {
+					ptr += 2 * OBJECT_ID_LENGTH; // oldId, newId
+					skipString(); // name
+					skipString(); // email
+					readVarint64(); // time
+					ptr += 2; // tz
+					skipString(); // msg
+					return;
+				}
 		}
 
 		throw new IllegalStateException();
@@ -511,7 +511,7 @@ class BlockReader {
 	}
 
 	private short readInt16() {
-		short result =(short) NB.decodeUInt16(buf, ptr);
+		short result = (short) NB.decodeUInt16(buf, ptr);
 		ptr += 2;
 		return result;
 	}

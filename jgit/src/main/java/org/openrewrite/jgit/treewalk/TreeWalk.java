@@ -178,8 +178,8 @@ public class TreeWalk implements AutoCloseable, AttributesProvider {
 	public static TreeWalk forPath(final @Nullable Repository repo,
 			final ObjectReader reader, final String path,
 			final AnyObjectId... trees)
-					throws MissingObjectException, IncorrectObjectTypeException,
-					CorruptObjectException, IOException {
+			throws MissingObjectException, IncorrectObjectTypeException,
+			CorruptObjectException, IOException {
 		TreeWalk tw = new TreeWalk(repo, reader);
 		PathFilter f = PathFilter.create(path);
 		tw.setFilter(f);
@@ -599,7 +599,7 @@ public class TreeWalk implements AutoCloseable, AttributesProvider {
 			return null;
 		return EolStreamTypeUtil.detectStreamType(
 				opType != null ? opType : operationType,
-					config.get(WorkingTreeOptions.KEY), getAttributes());
+				config.get(WorkingTreeOptions.KEY), getAttributes());
 	}
 
 	/**
@@ -799,7 +799,7 @@ public class TreeWalk implements AutoCloseable, AttributesProvider {
 				popEntriesEqual();
 			}
 
-			for (;;) {
+			for (; ; ) {
 				attrs = null;
 				final AbstractTreeIterator t = min();
 				if (t.eof()) {

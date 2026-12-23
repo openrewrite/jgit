@@ -105,7 +105,7 @@ public class DfsReftableBatchRefUpdate extends ReftableBatchRefUpdate {
 			DfsReftable last = stack.files().get(lastIdx);
 			DfsPackDescription desc = last.getPackDescription();
 			if (desc.getPackSource() != PackSource.INSERT
-				|| !packOnlyContainsReftable(desc)) {
+					|| !packOnlyContainsReftable(desc)) {
 				return false;
 			}
 

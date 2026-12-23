@@ -59,7 +59,7 @@ public final class FooterLine {
 		int bPtr = keyStart;
 		if (keyEnd - bPtr != len)
 			return false;
-		for (int kPtr = 0; kPtr < len;) {
+		for (int kPtr = 0; kPtr < len; ) {
 			byte b = buffer[bPtr++];
 			if ('A' <= b && b <= 'Z')
 				b += (byte) ('a' - 'A');

@@ -671,10 +671,10 @@ public class UploadPack {
 		this.transferConfig = tc != null ? tc : new TransferConfig(db);
 		if (transferConfig.isAllowTipSha1InWant()) {
 			setRequestPolicy(transferConfig.isAllowReachableSha1InWant()
-				? RequestPolicy.REACHABLE_COMMIT_TIP : RequestPolicy.TIP);
+					? RequestPolicy.REACHABLE_COMMIT_TIP : RequestPolicy.TIP);
 		} else {
 			setRequestPolicy(transferConfig.isAllowReachableSha1InWant()
-				? RequestPolicy.REACHABLE_COMMIT : RequestPolicy.ADVERTISED);
+					? RequestPolicy.REACHABLE_COMMIT : RequestPolicy.ADVERTISED);
 		}
 	}
 
@@ -726,7 +726,7 @@ public class UploadPack {
 
 	private boolean useProtocolV2() {
 		return (transferConfig.protocolVersion == null
-			|| ProtocolVersion.V2.equals(transferConfig.protocolVersion))
+				|| ProtocolVersion.V2.equals(transferConfig.protocolVersion))
 				&& clientRequestedV2;
 	}
 
@@ -883,7 +883,7 @@ public class UploadPack {
 	}
 
 	private Map<String, Ref> getFilteredRefs(Collection<String> refPrefixes)
-					throws IOException {
+			throws IOException {
 		if (refPrefixes.isEmpty()) {
 			return getAdvertisedOrDefaultRefs();
 		}
@@ -929,8 +929,8 @@ public class UploadPack {
 			Map<String, Ref> refs, List<String> names) {
 		return unmodifiableMap(
 				names.stream()
-					.map(refs::get)
-					.filter(Objects::nonNull)
+						.map(refs::get)
+						.filter(Objects::nonNull)
 						.collect(toRefMap((a, b) -> b)));
 	}
 
@@ -1045,7 +1045,7 @@ public class UploadPack {
 
 			if (req.getDepth() != 0 || req.getDeepenSince() != 0) {
 				computeShallowsAndUnshallows(req, shallow ->
-					pckOut.writeString("shallow " + shallow.name() + '\n'), unshallow -> {
+						pckOut.writeString("shallow " + shallow.name() + '\n'), unshallow -> {
 					pckOut.writeString("unshallow " + unshallow.name() + '\n'); //$NON-NLS-1$
 					unshallowCommits.add(unshallow);
 				}, Collections.emptyList());
@@ -1259,8 +1259,8 @@ public class UploadPack {
 			sendPack(accumulator,
 					req,
 					req.getClientCapabilities().contains(OPTION_INCLUDE_TAG)
-						? db.getRefDatabase().getRefsByPrefix(R_TAGS)
-						: null,
+							? db.getRefDatabase().getRefsByPrefix(R_TAGS)
+							: null,
 					unshallowCommits, deepenNots, pckOut);
 			// sendPack invokes pckOut.end() for us, so we do not
 			// need to invoke it here.
@@ -1337,17 +1337,17 @@ public class UploadPack {
 		caps.add(COMMAND_LS_REFS);
 		boolean advertiseRefInWant = transferConfig.isAllowRefInWant()
 				&& db.getConfig().getBoolean("uploadpack", null,
-						"advertiserefinwant", true);
+				"advertiserefinwant", true);
 		caps.add(COMMAND_FETCH + '='
 				+ (transferConfig.isAllowFilter() ? OPTION_FILTER + ' ' : "")
 				+ (advertiseRefInWant ? CAPABILITY_REF_IN_WANT + ' ' : "")
 				+ (transferConfig.isAdvertiseSidebandAll()
-						? OPTION_SIDEBAND_ALL + ' '
-						: "")
+				? OPTION_SIDEBAND_ALL + ' '
+				: "")
 				+ (cachedPackUriProvider != null ? "packfile-uris " : "")
 				+ (transferConfig.isAdvertiseWaitForDone()
-						? OPTION_WAIT_FOR_DONE + ' '
-						: "")
+				? OPTION_WAIT_FOR_DONE + ' '
+				: "")
 				+ OPTION_SHALLOW);
 		caps.add(CAPABILITY_SERVER_OPTION);
 		return caps;
@@ -1414,7 +1414,7 @@ public class UploadPack {
 		int walkDepth = req.getDepth() == 0 ? Integer.MAX_VALUE
 				: req.getDepth() - 1;
 		try (DepthWalk.RevWalk depthWalk = new DepthWalk.RevWalk(
-				walk.getObjectReader(), walkDepth)) {
+					 walk.getObjectReader(), walkDepth)) {
 
 			depthWalk.setDeepenSince(req.getDeepenSince());
 
@@ -1451,7 +1451,7 @@ public class UploadPack {
 			}
 			if (!atLeastOne) {
 				throw new PackProtocolException(
-					JGitText.get().noCommitsSelectedForShallow);
+						JGitText.get().noCommitsSelectedForShallow);
 			}
 		}
 	}
@@ -1465,7 +1465,7 @@ public class UploadPack {
 			throws IOException, PackProtocolException {
 		AsyncRevObjectQueue q = walk.parseAny(shallowCommits, true);
 		try {
-			for (;;) {
+			for (; ; ) {
 				try {
 					// Shallow objects named by the client must be commits.
 					RevObject o = q.next();
@@ -1474,9 +1474,9 @@ public class UploadPack {
 					}
 					if (!(o instanceof RevCommit)) {
 						throw new PackProtocolException(
-							MessageFormat.format(
-								JGitText.get().invalidShallowObject,
-								o.name()));
+								MessageFormat.format(
+										JGitText.get().invalidShallowObject,
+										o.name()));
 					}
 				} catch (MissingObjectException notCommit) {
 					// shallow objects not known at the server are ignored
@@ -1676,7 +1676,7 @@ public class UploadPack {
 
 		ObjectId last = ObjectId.zeroId();
 		List<ObjectId> peerHas = new ArrayList<>(64);
-		for (;;) {
+		for (; ; ) {
 			String line;
 			try {
 				line = pckIn.readString();
@@ -1743,7 +1743,7 @@ public class UploadPack {
 		walk.getObjectReader().setAvoidUnreachableObjects(true);
 		AsyncRevObjectQueue q = walk.parseAny(peerHas, false);
 		try {
-			for (;;) {
+			for (; ; ) {
 				RevObject obj;
 				try {
 					obj = q.next();
@@ -1773,16 +1773,16 @@ public class UploadPack {
 				// If both sides have the same object; let the client know.
 				//
 				switch (multiAck) {
-				case OFF:
-					if (commonBase.size() == 1)
-						out.writeString("ACK " + obj.name() + "\n"); //$NON-NLS-1$ //$NON-NLS-2$
-					break;
-				case CONTINUE:
-					out.writeString("ACK " + obj.name() + " continue\n"); //$NON-NLS-1$ //$NON-NLS-2$
-					break;
-				case DETAILED:
-					out.writeString("ACK " + obj.name() + " common\n"); //$NON-NLS-1$ //$NON-NLS-2$
-					break;
+					case OFF:
+						if (commonBase.size() == 1)
+							out.writeString("ACK " + obj.name() + "\n"); //$NON-NLS-1$ //$NON-NLS-2$
+						break;
+					case CONTINUE:
+						out.writeString("ACK " + obj.name() + " continue\n"); //$NON-NLS-1$ //$NON-NLS-2$
+						break;
+					case DETAILED:
+						out.writeString("ACK " + obj.name() + " common\n"); //$NON-NLS-1$ //$NON-NLS-2$
+						break;
 				}
 			}
 		} finally {
@@ -1816,17 +1816,17 @@ public class UploadPack {
 					didOkToGiveUp = true;
 					if (okToGiveUp()) {
 						switch (multiAck) {
-						case OFF:
-							break;
-						case CONTINUE:
-							out.writeString(
-									"ACK " + id.name() + " continue\n"); //$NON-NLS-1$ //$NON-NLS-2$
-							break;
-						case DETAILED:
-							out.writeString(
-									"ACK " + id.name() + " ready\n"); //$NON-NLS-1$ //$NON-NLS-2$
-							sentReady = true;
-							break;
+							case OFF:
+								break;
+							case CONTINUE:
+								out.writeString(
+										"ACK " + id.name() + " continue\n"); //$NON-NLS-1$ //$NON-NLS-2$
+								break;
+							case DETAILED:
+								out.writeString(
+										"ACK " + id.name() + " ready\n"); //$NON-NLS-1$ //$NON-NLS-2$
+								sentReady = true;
+								break;
 						}
 					}
 					break;
@@ -2166,7 +2166,7 @@ public class UploadPack {
 		walk.markStart((RevCommit) want);
 		if (oldestTime != 0)
 			walk.setRevFilter(CommitTimeRevFilter.after(oldestTime * 1000L));
-		for (;;) {
+		for (; ; ) {
 			final RevCommit c = walk.next();
 			if (c == null)
 				break;
@@ -2278,7 +2278,7 @@ public class UploadPack {
 		if (cfg == null)
 			cfg = new PackConfig(db);
 		@SuppressWarnings("resource") // PackWriter is referenced in the finally
-										// block, and is closed there
+		// block, and is closed there
 		final PackWriter pw = new PackWriter(cfg, walk.getObjectReader(),
 				accumulator);
 		try {

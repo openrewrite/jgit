@@ -55,8 +55,8 @@ public class BlockList<T> extends AbstractList<T> {
 	 * Initialize an empty list.
 	 */
 	public BlockList() {
-		directory = BlockList.<T> newDirectory(256);
-		directory[0] = BlockList.<T> newBlock();
+		directory = BlockList.<T>newDirectory(256);
+		directory[0] = BlockList.<T>newBlock();
 		tailBlock = directory[0];
 	}
 
@@ -70,8 +70,8 @@ public class BlockList<T> extends AbstractList<T> {
 		int dirSize = toDirectoryIndex(capacity);
 		if ((capacity & BLOCK_MASK) != 0 || dirSize == 0)
 			dirSize++;
-		directory = BlockList.<T> newDirectory(dirSize);
-		directory[0] = BlockList.<T> newBlock();
+		directory = BlockList.<T>newDirectory(dirSize);
+		directory[0] = BlockList.<T>newBlock();
 		tailBlock = directory[0];
 	}
 
@@ -174,14 +174,14 @@ public class BlockList<T> extends AbstractList<T> {
 
 		// Slow path: Move to the next block, expanding if necessary.
 		if (++tailDirIdx == directory.length) {
-			T[][] newDir = BlockList.<T> newDirectory(directory.length << 1);
+			T[][] newDir = BlockList.<T>newDirectory(directory.length << 1);
 			System.arraycopy(directory, 0, newDir, 0, directory.length);
 			directory = newDir;
 		}
 
 		T[] blockRef = directory[tailDirIdx];
 		if (blockRef == null) {
-			blockRef = BlockList.<T> newBlock();
+			blockRef = BlockList.<T>newBlock();
 			directory[tailDirIdx] = blockRef;
 		}
 		blockRef[0] = element;

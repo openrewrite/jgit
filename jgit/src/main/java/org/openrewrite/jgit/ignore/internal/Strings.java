@@ -211,7 +211,7 @@ public class Strings {
 	// [:word:] XXX I don't see it in
 	// http://man7.org/linux/man-pages/man7/glob.7.html
 	// but this was in org.openrewrite.jgit.fnmatch.GroupHead.java ???
-			);
+	);
 
 	private static final String DL = "\\p{javaDigit}\\p{javaLetter}"; //$NON-NLS-1$
 
@@ -223,7 +223,7 @@ public class Strings {
 					"\\p{Punct}", "\\p{Space}", "\\p{Lu}", "\\p{XDigit}", //$NON-NLS-1$ //$NON-NLS-2$ //$NON-NLS-3$ //$NON-NLS-4$
 					// [:punct:] [:space:] [:upper:] [:xdigit:]
 					"[" + DL + "_]" //$NON-NLS-1$ //$NON-NLS-2$
-							// [:word:]
+			// [:word:]
 			);
 
 	// Collating symbols [[.a.]] or equivalence class expressions [[=a=]] are
@@ -262,143 +262,143 @@ public class Strings {
 			final char c = pattern.charAt(i);
 			switch (c) {
 
-			case '*':
-				if (seenEscape || in_brackets > 0)
-					sb.append(c);
-				else
-					sb.append('.').append(c);
-				break;
-
-			case '(': // fall-through
-			case ')': // fall-through
-			case '{': // fall-through
-			case '}': // fall-through
-			case '+': // fall-through
-			case '$': // fall-through
-			case '^': // fall-through
-			case '|':
-				if (seenEscape || in_brackets > 0)
-					sb.append(c);
-				else
-					sb.append('\\').append(c);
-				break;
-
-			case '.':
-				if (seenEscape)
-					sb.append(c);
-				else
-					sb.append('\\').append('.');
-				break;
-
-			case '?':
-				if (seenEscape || in_brackets > 0)
-					sb.append(c);
-				else
-					sb.append('.');
-				break;
-
-			case ':':
-				if (in_brackets > 0)
-					if (lookBehind(sb) == '['
-							&& isLetter(lookAhead(pattern, i)))
-						in_char_class = true;
-				sb.append(':');
-				break;
-
-			case '-':
-				if (in_brackets > 0) {
-					if (lookAhead(pattern, i) == ']')
-						sb.append('\\').append(c);
-					else
+				case '*':
+					if (seenEscape || in_brackets > 0)
 						sb.append(c);
-				} else
-					sb.append('-');
-				break;
+					else
+						sb.append('.').append(c);
+					break;
 
-			case '\\':
-				if (in_brackets > 0) {
-					char lookAhead = lookAhead(pattern, i);
-					if (lookAhead == ']' || lookAhead == '[')
+				case '(': // fall-through
+				case ')': // fall-through
+				case '{': // fall-through
+				case '}': // fall-through
+				case '+': // fall-through
+				case '$': // fall-through
+				case '^': // fall-through
+				case '|':
+					if (seenEscape || in_brackets > 0)
+						sb.append(c);
+					else
+						sb.append('\\').append(c);
+					break;
+
+				case '.':
+					if (seenEscape)
+						sb.append(c);
+					else
+						sb.append('\\').append('.');
+					break;
+
+				case '?':
+					if (seenEscape || in_brackets > 0)
+						sb.append(c);
+					else
+						sb.append('.');
+					break;
+
+				case ':':
+					if (in_brackets > 0)
+						if (lookBehind(sb) == '['
+								&& isLetter(lookAhead(pattern, i)))
+							in_char_class = true;
+					sb.append(':');
+					break;
+
+				case '-':
+					if (in_brackets > 0) {
+						if (lookAhead(pattern, i) == ']')
+							sb.append('\\').append(c);
+						else
+							sb.append(c);
+					} else
+						sb.append('-');
+					break;
+
+				case '\\':
+					if (in_brackets > 0) {
+						char lookAhead = lookAhead(pattern, i);
+						if (lookAhead == ']' || lookAhead == '[')
+							ignoreLastBracket = true;
+					} else {
+						//
+						char lookAhead = lookAhead(pattern, i);
+						if (lookAhead != '\\' && lookAhead != '['
+								&& lookAhead != '?' && lookAhead != '*'
+								&& lookAhead != ' ' && lookBehind(sb) != '\\') {
+							break;
+						}
+					}
+					sb.append(c);
+					break;
+
+				case '[':
+					if (in_brackets > 0) {
+						if (!seenEscape) {
+							sb.append('\\');
+						}
+						sb.append('[');
 						ignoreLastBracket = true;
-				} else {
-					//
-					char lookAhead = lookAhead(pattern, i);
-					if (lookAhead != '\\' && lookAhead != '['
-							&& lookAhead != '?' && lookAhead != '*'
-							&& lookAhead != ' ' && lookBehind(sb) != '\\') {
+					} else {
+						if (!seenEscape) {
+							in_brackets++;
+							ignoreLastBracket = false;
+						}
+						sb.append('[');
+					}
+					break;
+
+				case ']':
+					if (seenEscape) {
+						sb.append(']');
+						ignoreLastBracket = true;
 						break;
 					}
-				}
-				sb.append(c);
-				break;
-
-			case '[':
-				if (in_brackets > 0) {
-					if (!seenEscape) {
+					if (in_brackets <= 0) {
+						sb.append('\\').append(']');
+						ignoreLastBracket = true;
+						break;
+					}
+					char lookBehind = lookBehind(sb);
+					if ((lookBehind == '[' && !ignoreLastBracket)
+							|| lookBehind == '^') {
 						sb.append('\\');
-					}
-					sb.append('[');
-					ignoreLastBracket = true;
-				} else {
-					if (!seenEscape) {
-						in_brackets++;
-						ignoreLastBracket = false;
-					}
-					sb.append('[');
-				}
-				break;
-
-			case ']':
-				if (seenEscape) {
-					sb.append(']');
-					ignoreLastBracket = true;
-					break;
-				}
-				if (in_brackets <= 0) {
-					sb.append('\\').append(']');
-					ignoreLastBracket = true;
-					break;
-				}
-				char lookBehind = lookBehind(sb);
-				if ((lookBehind == '[' && !ignoreLastBracket)
-						|| lookBehind == '^') {
-					sb.append('\\');
-					sb.append(']');
-					ignoreLastBracket = true;
-				} else {
-					ignoreLastBracket = false;
-					if (!in_char_class) {
-						in_brackets--;
 						sb.append(']');
+						ignoreLastBracket = true;
 					} else {
-						in_char_class = false;
-						String charCl = checkPosixCharClass(charClass);
-						// delete last \[:: chars and set the pattern
-						if (charCl != null) {
-							sb.setLength(sb.length() - 4);
-							sb.append(charCl);
+						ignoreLastBracket = false;
+						if (!in_char_class) {
+							in_brackets--;
+							sb.append(']');
+						} else {
+							in_char_class = false;
+							String charCl = checkPosixCharClass(charClass);
+							// delete last \[:: chars and set the pattern
+							if (charCl != null) {
+								sb.setLength(sb.length() - 4);
+								sb.append(charCl);
+							}
+							reset(charClass);
 						}
-						reset(charClass);
 					}
-				}
-				break;
+					break;
 
-			case '!':
-				if (in_brackets > 0) {
-					if (lookBehind(sb) == '[')
-						sb.append('^');
+				case '!':
+					if (in_brackets > 0) {
+						if (lookBehind(sb) == '[')
+							sb.append('^');
+						else
+							sb.append(c);
+					} else
+						sb.append(c);
+					break;
+
+				default:
+					if (in_char_class)
+						setNext(charClass, c);
 					else
 						sb.append(c);
-				} else
-					sb.append(c);
-				break;
-
-			default:
-				if (in_char_class)
-					setNext(charClass, c);
-				else
-					sb.append(c);
-				break;
+					break;
 			} // end switch
 
 			seenEscape = c == '\\';

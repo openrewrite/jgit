@@ -291,7 +291,7 @@ public class FileUtils {
 	 */
 	public static void rename(final File src, final File dst,
 			CopyOption... options)
-					throws AtomicMoveNotSupportedException, IOException {
+			throws AtomicMoveNotSupportedException, IOException {
 		int attempts = FS.DETECTED.retryFailedLockFileCommit() ? 10 : 1;
 		while (--attempts >= 0) {
 			try {
@@ -601,7 +601,7 @@ public class FileUtils {
 				commonPrefix++;
 			else if (!caseSensitive
 					&& baseSegments[commonPrefix]
-							.equalsIgnoreCase(otherSegments[commonPrefix]))
+					.equalsIgnoreCase(otherSegments[commonPrefix]))
 				commonPrefix++;
 			else
 				break;
@@ -630,7 +630,7 @@ public class FileUtils {
 		String msg = ioe.getMessage();
 		return msg != null
 				&& msg.toLowerCase(Locale.ROOT)
-						.matches("stale .*file .*handle"); //$NON-NLS-1$
+				.matches("stale .*file .*handle"); //$NON-NLS-1$
 	}
 
 	/**
@@ -989,7 +989,7 @@ public class FileUtils {
 	 */
 	public static void touch(Path f) throws IOException {
 		try (FileChannel fc = FileChannel.open(f, StandardOpenOption.CREATE,
-				StandardOpenOption.APPEND, StandardOpenOption.SYNC)) {
+					 StandardOpenOption.APPEND, StandardOpenOption.SYNC)) {
 			// touch
 		}
 		Files.setLastModifiedTime(f, FileTime.from(Instant.now()));

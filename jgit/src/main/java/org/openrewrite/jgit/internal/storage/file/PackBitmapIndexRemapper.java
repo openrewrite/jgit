@@ -108,7 +108,7 @@ public class PackBitmapIndexRemapper extends PackBitmapIndex
 	@Override
 	public Iterator<Entry> iterator() {
 		if (oldPackIndex == null)
-			return Collections.<Entry> emptyList().iterator();
+			return Collections.<Entry>emptyList().iterator();
 
 		final Iterator<StoredBitmap> it = oldPackIndex.getBitmaps().iterator();
 		return new Iterator<Entry>() {
@@ -157,7 +157,7 @@ public class PackBitmapIndexRemapper extends PackBitmapIndex
 
 		inflated.clear();
 		for (IntIterator i = oldBitmap.getBitmapWithoutCaching()
-				.intIterator(); i.hasNext();)
+				.intIterator(); i.hasNext(); )
 			inflated.set(prevToNewMapping[i.next()]);
 		bitmap = inflated.toEWAHCompressedBitmap();
 		bitmap.trim();

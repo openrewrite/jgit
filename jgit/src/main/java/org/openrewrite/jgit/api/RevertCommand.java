@@ -183,8 +183,8 @@ public class RevertCommand extends GitCommand<RevCommit> {
 								merger.getMergeResults(), failingPaths, null);
 					if (!merger.failed() && !unmergedPaths.isEmpty()) {
 						String message = new MergeMessageFormatter()
-						.formatWithConflicts(newMessage,
-								merger.getUnmergedPaths());
+								.formatWithConflicts(newMessage,
+										merger.getUnmergedPaths());
 						repo.writeRevertHead(srcCommit.getId());
 						repo.writeMergeCommitMsg(message);
 					}
@@ -194,7 +194,7 @@ public class RevertCommand extends GitCommand<RevCommit> {
 		} catch (IOException e) {
 			throw new JGitInternalException(
 					MessageFormat.format(
-									JGitText.get().exceptionCaughtDuringExecutionOfRevertCommand,
+							JGitText.get().exceptionCaughtDuringExecutionOfRevertCommand,
 							e), e);
 		}
 		return newHead;

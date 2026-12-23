@@ -62,7 +62,7 @@ class PackWriterBitmapPreparer {
 
 	private static final Comparator<RevCommit> ORDER_BY_REVERSE_TIMESTAMP = (
 			RevCommit a, RevCommit b) -> Integer
-					.signum(b.getCommitTime() - a.getCommitTime());
+			.signum(b.getCommitTime() - a.getCommitTime());
 
 	private final ObjectReader reader;
 	private final ProgressMonitor pm;
@@ -82,7 +82,7 @@ class PackWriterBitmapPreparer {
 	PackWriterBitmapPreparer(ObjectReader reader,
 			PackBitmapIndexBuilder writeBitmaps, ProgressMonitor pm,
 			Set<? extends ObjectId> want, PackConfig config)
-					throws IOException {
+			throws IOException {
 		this.reader = reader;
 		this.writeBitmaps = writeBitmaps;
 		this.pm = pm;
@@ -236,7 +236,7 @@ class PackWriterBitmapPreparer {
 						// c) we are at a branch tip
 						boolean mustPick = (nextIn <= -recentCommitSpan)
 								|| (isActiveBranch
-										&& (distanceFromTip <= contiguousCommitCount))
+								&& (distanceFromTip <= contiguousCommitCount))
 								|| (distanceFromTip == 1); // most recent commit
 						if (!mustPick && (stillInSpan || !isMergeCommit)) {
 							continue;
@@ -272,7 +272,7 @@ class PackWriterBitmapPreparer {
 						if (bitmap.contains(mostRecentCommit)) {
 							if (longestAncestorChain == null
 									|| longestAncestorChain.size() < chain
-											.size()) {
+									.size()) {
 								longestAncestorChain = chain;
 							}
 						}

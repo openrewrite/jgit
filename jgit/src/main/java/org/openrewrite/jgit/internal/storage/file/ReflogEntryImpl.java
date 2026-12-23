@@ -57,7 +57,7 @@ public class ReflogEntryImpl implements Serializable, ReflogEntry {
 		}
 	}
 
-	/* (non-Javadoc)
+	/*(non-Javadoc)
 	 * @see org.openrewrite.jgit.internal.storage.file.ReflogEntry#getOldId()
 	 */
 	/** {@inheritDoc} */
@@ -66,7 +66,7 @@ public class ReflogEntryImpl implements Serializable, ReflogEntry {
 		return oldId;
 	}
 
-	/* (non-Javadoc)
+	/*(non-Javadoc)
 	 * @see org.openrewrite.jgit.internal.storage.file.ReflogEntry#getNewId()
 	 */
 	/** {@inheritDoc} */
@@ -75,7 +75,7 @@ public class ReflogEntryImpl implements Serializable, ReflogEntry {
 		return newId;
 	}
 
-	/* (non-Javadoc)
+	/*(non-Javadoc)
 	 * @see org.openrewrite.jgit.internal.storage.file.ReflogEntry#getWho()
 	 */
 	/** {@inheritDoc} */
@@ -84,7 +84,7 @@ public class ReflogEntryImpl implements Serializable, ReflogEntry {
 		return who;
 	}
 
-	/* (non-Javadoc)
+	/*(non-Javadoc)
 	 * @see org.openrewrite.jgit.internal.storage.file.ReflogEntry#getComment()
 	 */
 	/** {@inheritDoc} */
@@ -101,7 +101,7 @@ public class ReflogEntryImpl implements Serializable, ReflogEntry {
 				+ ", " + getComment() + "]";
 	}
 
-	/* (non-Javadoc)
+	/*(non-Javadoc)
 	 * @see org.openrewrite.jgit.internal.storage.file.ReflogEntry#parseCheckout()
 	 */
 	/** {@inheritDoc} */

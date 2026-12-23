@@ -95,9 +95,9 @@ public class DiffConfig {
 		else if (StringUtils.equalsIgnoreCase(
 				ConfigConstants.CONFIG_RENAMELIMIT_COPY, renameString)
 				|| StringUtils
-						.equalsIgnoreCase(
-								ConfigConstants.CONFIG_RENAMELIMIT_COPIES,
-								renameString))
+				.equalsIgnoreCase(
+						ConfigConstants.CONFIG_RENAMELIMIT_COPIES,
+						renameString))
 			return RenameDetectionType.COPY;
 		else {
 			final Boolean renameBoolean = StringUtils

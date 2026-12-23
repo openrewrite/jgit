@@ -472,17 +472,17 @@ public class BatchRefUpdate {
 					}
 					cmd.updateType(walk);
 					switch (cmd.getType()) {
-					case CREATE:
-						commands2.add(cmd);
-						break;
-					case UPDATE:
-					case UPDATE_NONFASTFORWARD:
-						commands2.add(cmd);
-						break;
-					case DELETE:
-						RefUpdate rud = newUpdate(cmd);
-						monitor.update(1);
-						cmd.setResult(rud.delete(walk));
+						case CREATE:
+							commands2.add(cmd);
+							break;
+						case UPDATE:
+						case UPDATE_NONFASTFORWARD:
+							commands2.add(cmd);
+							break;
+						case DELETE:
+							RefUpdate rud = newUpdate(cmd);
+							monitor.update(1);
+							cmd.setResult(rud.delete(walk));
 					}
 				}
 			} catch (IOException err) {
@@ -636,20 +636,20 @@ public class BatchRefUpdate {
 		}
 		ru.setPushCertificate(pushCert);
 		switch (cmd.getType()) {
-		case DELETE:
-			if (!ObjectId.zeroId().equals(cmd.getOldId()))
-				ru.setExpectedOldObjectId(cmd.getOldId());
-			ru.setForceUpdate(true);
-			return ru;
+			case DELETE:
+				if (!ObjectId.zeroId().equals(cmd.getOldId()))
+					ru.setExpectedOldObjectId(cmd.getOldId());
+				ru.setForceUpdate(true);
+				return ru;
 
-		case CREATE:
-		case UPDATE:
-		case UPDATE_NONFASTFORWARD:
-		default:
-			ru.setForceUpdate(isAllowNonFastForwards());
-			ru.setExpectedOldObjectId(cmd.getOldId());
-			ru.setNewObjectId(cmd.getNewId());
-			return ru;
+			case CREATE:
+			case UPDATE:
+			case UPDATE_NONFASTFORWARD:
+			default:
+				ru.setForceUpdate(isAllowNonFastForwards());
+				ru.setExpectedOldObjectId(cmd.getOldId());
+				ru.setNewObjectId(cmd.getNewId());
+				return ru;
 		}
 	}
 

@@ -73,21 +73,21 @@ public class PackBitmapIndexBuilder extends BasePackBitmapIndex {
 		for (int i = 0; i < objects.size(); i++) {
 			int type = objects.get(i).getType();
 			switch (type) {
-			case Constants.OBJ_COMMIT:
-				commits.set(i);
-				break;
-			case Constants.OBJ_TREE:
-				trees.set(i);
-				break;
-			case Constants.OBJ_BLOB:
-				blobs.set(i);
-				break;
-			case Constants.OBJ_TAG:
-				tags.set(i);
-				break;
-			default:
-				throw new IllegalArgumentException(MessageFormat.format(
-						JGitText.get().badObjectType, String.valueOf(type)));
+				case Constants.OBJ_COMMIT:
+					commits.set(i);
+					break;
+				case Constants.OBJ_TREE:
+					trees.set(i);
+					break;
+				case Constants.OBJ_BLOB:
+					blobs.set(i);
+					break;
+				case Constants.OBJ_TAG:
+					tags.set(i);
+					break;
+				default:
+					throw new IllegalArgumentException(MessageFormat.format(
+							JGitText.get().badObjectType, String.valueOf(type)));
 			}
 		}
 		commits.trim();
@@ -219,14 +219,14 @@ public class PackBitmapIndexBuilder extends BasePackBitmapIndex {
 	public EWAHCompressedBitmap ofObjectType(
 			EWAHCompressedBitmap bitmap, int type) {
 		switch (type) {
-		case Constants.OBJ_BLOB:
-			return getBlobs().and(bitmap);
-		case Constants.OBJ_TREE:
-			return getTrees().and(bitmap);
-		case Constants.OBJ_COMMIT:
-			return getCommits().and(bitmap);
-		case Constants.OBJ_TAG:
-			return getTags().and(bitmap);
+			case Constants.OBJ_BLOB:
+				return getBlobs().and(bitmap);
+			case Constants.OBJ_TREE:
+				return getTrees().and(bitmap);
+			case Constants.OBJ_COMMIT:
+				return getCommits().and(bitmap);
+			case Constants.OBJ_TAG:
+				return getTags().and(bitmap);
 		}
 		throw new IllegalArgumentException();
 	}

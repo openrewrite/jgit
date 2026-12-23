@@ -31,12 +31,12 @@ final class DfsRefRename extends RefRename {
 		destination.setExpectedOldObjectId(ObjectId.zeroId());
 		destination.setNewObjectId(source.getRef().getObjectId());
 		switch (destination.update()) {
-		case NEW:
-			source.delete();
-			return Result.RENAMED;
+			case NEW:
+				source.delete();
+				return Result.RENAMED;
 
-		default:
-			return destination.getResult();
+			default:
+				return destination.getResult();
 		}
 	}
 }

@@ -142,39 +142,39 @@ public class Base64 {
 
 		int inBuff = 0;
 		switch (numSigBytes) {
-		case 3:
-			inBuff |= (source[srcOffset + 2] << 24) >>> 24;
+			case 3:
+				inBuff |= (source[srcOffset + 2] << 24) >>> 24;
 			//$FALL-THROUGH$
 
-		case 2:
-			inBuff |= (source[srcOffset + 1] << 24) >>> 16;
+			case 2:
+				inBuff |= (source[srcOffset + 1] << 24) >>> 16;
 			//$FALL-THROUGH$
 
-		case 1:
-			inBuff |= (source[srcOffset] << 24) >>> 8;
+			case 1:
+				inBuff |= (source[srcOffset] << 24) >>> 8;
 		}
 
 		switch (numSigBytes) {
-		case 3:
-			destination[destOffset] = ENC[(inBuff >>> 18)];
-			destination[destOffset + 1] = ENC[(inBuff >>> 12) & 0x3f];
-			destination[destOffset + 2] = ENC[(inBuff >>> 6) & 0x3f];
-			destination[destOffset + 3] = ENC[(inBuff) & 0x3f];
-			break;
+			case 3:
+				destination[destOffset] = ENC[(inBuff >>> 18)];
+				destination[destOffset + 1] = ENC[(inBuff >>> 12) & 0x3f];
+				destination[destOffset + 2] = ENC[(inBuff >>> 6) & 0x3f];
+				destination[destOffset + 3] = ENC[(inBuff) & 0x3f];
+				break;
 
-		case 2:
-			destination[destOffset] = ENC[(inBuff >>> 18)];
-			destination[destOffset + 1] = ENC[(inBuff >>> 12) & 0x3f];
-			destination[destOffset + 2] = ENC[(inBuff >>> 6) & 0x3f];
-			destination[destOffset + 3] = EQUALS_SIGN;
-			break;
+			case 2:
+				destination[destOffset] = ENC[(inBuff >>> 18)];
+				destination[destOffset + 1] = ENC[(inBuff >>> 12) & 0x3f];
+				destination[destOffset + 2] = ENC[(inBuff >>> 6) & 0x3f];
+				destination[destOffset + 3] = EQUALS_SIGN;
+				break;
 
-		case 1:
-			destination[destOffset] = ENC[(inBuff >>> 18)];
-			destination[destOffset + 1] = ENC[(inBuff >>> 12) & 0x3f];
-			destination[destOffset + 2] = EQUALS_SIGN;
-			destination[destOffset + 3] = EQUALS_SIGN;
-			break;
+			case 1:
+				destination[destOffset] = ENC[(inBuff >>> 18)];
+				destination[destOffset + 1] = ENC[(inBuff >>> 12) & 0x3f];
+				destination[destOffset + 2] = EQUALS_SIGN;
+				destination[destOffset + 3] = EQUALS_SIGN;
+				break;
 		}
 	}
 

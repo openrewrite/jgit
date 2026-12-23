@@ -280,7 +280,7 @@ public class DfsPackCompactor {
 
 		initOutDesc(objdb);
 		try (DfsReftableStack stack = DfsReftableStack.open(ctx, srcReftables);
-		     DfsOutputStream out = objdb.writeFile(outDesc, REFTABLE)) {
+				DfsOutputStream out = objdb.writeFile(outDesc, REFTABLE)) {
 			ReftableCompactor compact = new ReftableCompactor(out);
 			compact.addAll(stack.readers());
 			compact.setIncludeDeletes(true);
@@ -348,7 +348,7 @@ public class DfsPackCompactor {
 			reftables.add(table.getPackDescription());
 		}
 
-		for (Iterator<DfsPackDescription> i = packs.iterator(); i.hasNext();) {
+		for (Iterator<DfsPackDescription> i = packs.iterator(); i.hasNext(); ) {
 			DfsPackDescription d = i.next();
 			if (d.hasFileExt(REFTABLE) && !reftables.contains(d)) {
 				i.remove();
@@ -356,7 +356,7 @@ public class DfsPackCompactor {
 		}
 
 		for (Iterator<DfsPackDescription> i = reftables.iterator();
-				i.hasNext();) {
+				i.hasNext(); ) {
 			DfsPackDescription d = i.next();
 			if (d.hasFileExt(PACK) && !packs.contains(d)) {
 				i.remove();

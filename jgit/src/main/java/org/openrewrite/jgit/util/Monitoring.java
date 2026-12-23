@@ -53,7 +53,7 @@ public class Monitoring {
 			for (Class<?> i : interfaces) {
 				register = SystemReader.getInstance().getUserConfig()
 						.getBoolean(
-					ConfigConstants.CONFIG_JMX_SECTION,
+								ConfigConstants.CONFIG_JMX_SECTION,
 								i.getSimpleName(), false);
 				if (register) {
 					break;

@@ -154,16 +154,16 @@ public class CreateBranchCommand extends GitCommand<Ref> {
 
 			boolean ok = false;
 			switch (updateResult) {
-			case NEW:
-				ok = !exists;
-				break;
-			case NO_CHANGE:
-			case FAST_FORWARD:
-			case FORCED:
-				ok = exists;
-				break;
-			default:
-				break;
+				case NEW:
+					ok = !exists;
+					break;
+				case NO_CHANGE:
+				case FAST_FORWARD:
+				case FORCED:
+					ok = exists;
+					break;
+				default:
+					break;
 			}
 
 			if (!ok)

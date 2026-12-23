@@ -21,5 +21,6 @@ public class BinaryBlobException extends Exception {
 	/**
 	 * Construct a BinaryBlobException.
 	 */
-	public BinaryBlobException() {}
+	public BinaryBlobException() {
+	}
 }

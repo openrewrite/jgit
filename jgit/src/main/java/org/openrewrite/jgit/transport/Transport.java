@@ -78,7 +78,7 @@ public abstract class Transport implements AutoCloseable {
 	}
 
 	private static final List<WeakReference<TransportProtocol>> protocols =
-		new CopyOnWriteArrayList<>();
+			new CopyOnWriteArrayList<>();
 
 	static {
 		// Registration goes backwards in order of priority.
@@ -114,7 +114,7 @@ public abstract class Transport implements AutoCloseable {
 
 	private static void scan(ClassLoader ldr, URL url) {
 		try (BufferedReader br = new BufferedReader(
-				new InputStreamReader(url.openStream(), UTF_8))) {
+					 new InputStreamReader(url.openStream(), UTF_8))) {
 			String line;
 			while ((line = br.readLine()) != null) {
 				line = line.trim();
@@ -457,16 +457,16 @@ public abstract class Transport implements AutoCloseable {
 	private static List<URIish> getURIs(final RemoteConfig cfg,
 			final Operation op) {
 		switch (op) {
-		case FETCH:
-			return cfg.getURIs();
-		case PUSH: {
-			List<URIish> uris = cfg.getPushURIs();
-			if (uris.isEmpty())
-				uris = cfg.getURIs();
-			return uris;
-		}
-		default:
-			throw new IllegalArgumentException(op.toString());
+			case FETCH:
+				return cfg.getURIs();
+			case PUSH: {
+				List<URIish> uris = cfg.getPushURIs();
+				if (uris.isEmpty())
+					uris = cfg.getURIs();
+				return uris;
+			}
+			default:
+				throw new IllegalArgumentException(op.toString());
 		}
 	}
 
@@ -616,7 +616,7 @@ public abstract class Transport implements AutoCloseable {
 			final String localName = findTrackingRefName(destSpec, fetchSpecs);
 			final RefLeaseSpec leaseSpec = leases.get(destSpec);
 			final ObjectId expected = leaseSpec == null ? null :
-				db.resolve(leaseSpec.getExpected());
+					db.resolve(leaseSpec.getExpected());
 			final RemoteRefUpdate rru = new RemoteRefUpdate(db, srcSpec,
 					destSpec, forceUpdate, localName, expected);
 			result.add(rru);
@@ -650,7 +650,7 @@ public abstract class Transport implements AutoCloseable {
 			final Repository db, final Collection<RefSpec> specs,
 			Collection<RefSpec> fetchSpecs) throws IOException {
 		return findRemoteRefUpdatesFor(db, specs, Collections.emptyMap(),
-					       fetchSpecs);
+				fetchSpecs);
 	}
 
 	private static Collection<RefSpec> expandPushWildcardsFor(
@@ -1481,7 +1481,7 @@ public abstract class Transport implements AutoCloseable {
 	public Collection<RemoteRefUpdate> findRemoteRefUpdatesFor(
 			final Collection<RefSpec> specs) throws IOException {
 		return findRemoteRefUpdatesFor(local, specs, Collections.emptyMap(),
-					       fetch);
+				fetch);
 	}
 
 	/**
@@ -1511,7 +1511,7 @@ public abstract class Transport implements AutoCloseable {
 			final Collection<RefSpec> specs,
 			final Map<String, RefLeaseSpec> leases) throws IOException {
 		return findRemoteRefUpdatesFor(local, specs, leases,
-					       fetch);
+				fetch);
 	}
 
 	/**

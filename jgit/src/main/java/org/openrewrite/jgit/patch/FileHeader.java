@@ -236,7 +236,7 @@ public class FileHeader extends DiffEntry {
 		// in a C style escape if any character has the high-bit set.
 		//
 		final int hdrEnd = getHunks().get(0).getStartOffset();
-		for (int ptr = startOffset; ptr < hdrEnd;) {
+		for (int ptr = startOffset; ptr < hdrEnd; ) {
 			final int eol = Math.min(hdrEnd, nextLF(buf, ptr));
 			r.append(extractBinaryString(buf, ptr, eol));
 			ptr = eol;

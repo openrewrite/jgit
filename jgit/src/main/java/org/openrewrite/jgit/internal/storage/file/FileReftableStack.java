@@ -271,7 +271,7 @@ public class FileReftableStack implements AutoCloseable {
 		List<String> names = new ArrayList<>(stack.size() + 1);
 
 		try (BufferedReader br = new BufferedReader(
-				new InputStreamReader(new FileInputStream(stackPath), UTF_8))) {
+					 new InputStreamReader(new FileInputStream(stackPath), UTF_8))) {
 			String line;
 			while ((line = br.readLine()) != null) {
 				if (!line.isEmpty()) {
@@ -326,7 +326,7 @@ public class FileReftableStack implements AutoCloseable {
 	private long nextUpdateIndex() throws IOException {
 		return stack.size() > 0
 				? stack.get(stack.size() - 1).reftableReader.maxUpdateIndex()
-						+ 1
+				+ 1
 				: 1;
 	}
 

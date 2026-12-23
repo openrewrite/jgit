@@ -319,7 +319,7 @@ public class ReftableWriter {
 	 */
 	public void writeLog(String ref, long updateIndex, PersonIdent who,
 			ObjectId oldId, ObjectId newId, @Nullable String message)
-					throws IOException {
+			throws IOException {
 		String msg = message != null ? message : ""; //$NON-NLS-1$
 		beginLog();
 		LogEntry entry = new LogEntry(ref, updateIndex, who, oldId, newId, msg);
@@ -673,7 +673,7 @@ public class ReftableWriter {
 		// Estimate minimum number of bytes necessary for unique abbreviations.
 		int bytes = Math.max(2, (int) (log(in.size()) / log(8)));
 		Set<AbbreviatedObjectId> tmp = new HashSet<>((int) (in.size() * 0.75f));
-		retry: for (;;) {
+		retry: for (; ; ) {
 			int hexLen = bytes * 2;
 			for (ObjectId id : in) {
 				AbbreviatedObjectId a = id.abbreviate(hexLen);

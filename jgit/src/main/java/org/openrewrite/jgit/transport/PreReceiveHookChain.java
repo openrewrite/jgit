@@ -37,12 +37,12 @@ public class PreReceiveHookChain implements PreReceiveHook {
 			if (hook != PreReceiveHook.NULL)
 				newHooks[i++] = hook;
 		switch (i) {
-		case 0:
-			return PreReceiveHook.NULL;
-		case 1:
-			return newHooks[0];
-		default:
-			return new PreReceiveHookChain(newHooks, i);
+			case 0:
+				return PreReceiveHook.NULL;
+			case 1:
+				return newHooks[0];
+			default:
+				return new PreReceiveHookChain(newHooks, i);
 		}
 	}
 

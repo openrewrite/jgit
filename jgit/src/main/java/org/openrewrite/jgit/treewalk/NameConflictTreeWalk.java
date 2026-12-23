@@ -95,7 +95,7 @@ public class NameConflictTreeWalk extends TreeWalk {
 
 	@Override
 	AbstractTreeIterator min() throws CorruptObjectException {
-		for (;;) {
+		for (; ; ) {
 			final AbstractTreeIterator minRef = fastMin();
 			if (fastMinHasMatch)
 				return minRef;
@@ -203,7 +203,7 @@ public class NameConflictTreeWalk extends TreeWalk {
 				continue;
 
 			int stepsBack = 0;
-			for (;;) {
+			for (; ; ) {
 				stepsBack++;
 				t.back(1);
 
@@ -238,7 +238,7 @@ public class NameConflictTreeWalk extends TreeWalk {
 			if (t.matches == minRef || t.eof())
 				continue;
 
-			for (;;) {
+			for (; ; ) {
 				final int cmp = t.pathCompare(minRef, TREE_MODE);
 				if (cmp < 0) {
 					// The "$path/" may still appear later.
@@ -337,7 +337,7 @@ public class NameConflictTreeWalk extends TreeWalk {
 		// during the file version step) requires popping up the stack and
 		// finishing out each subtree that the walker dove into. Siblings in
 		// parents do not need to be recursed into, bounding the cost.
-		for (;;) {
+		for (; ; ) {
 			AbstractTreeIterator t = min();
 			if (t.eof()) {
 				if (depth > 0) {

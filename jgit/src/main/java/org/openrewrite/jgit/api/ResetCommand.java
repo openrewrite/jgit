@@ -344,7 +344,7 @@ public class ResetCommand extends GitCommand<Ref> {
 						CanonicalTreeParser.class);
 				// only keep file in index if it's in the commit
 				if (tree != null) {
-				    // revert index to commit
+					// revert index to commit
 					DirCacheEntry entry = new DirCacheEntry(tw.getRawPath());
 					entry.setFileMode(tree.getEntryFileMode());
 					entry.setObjectId(tree.getEntryObjectId());

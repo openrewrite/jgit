@@ -266,7 +266,7 @@ public class ReceivedPackStatistics {
 				default:
 					throw new IllegalArgumentException(
 							"delta should be a delta to a whole object. " + //$NON-NLS-1$
-							type + " cannot be a whole object"); //$NON-NLS-1$
+									type + " cannot be a whole object"); //$NON-NLS-1$
 			}
 			return this;
 		}
